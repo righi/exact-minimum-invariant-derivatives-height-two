@@ -1,0 +1,63 @@
+theorem P2.theorem1Honda (p : Nat) : P2.Theorem1HondaSpec p := _
+
+theorem P2.mainStatement_honda (p : Nat) (hp : Nat.Prime p) (R : Type 0) :
+  forall [inst._@.P2.Theorem1.3344043659._hygCtx._hyg.11 : CommRing R],
+  P2.IsZpLocal p R → (forall (x : R),
+    Eq (HMul.hMul (Nat.cast p) x) (OfNat.ofNat 0) → Eq x (OfNat.ofNat 0)) →
+  Not (IsUnit (Nat.cast p)) → P2.MainStatement p (TauCeti.hondaFormalGroup p (OfNat.ofNat 2) R) :=
+  _
+
+theorem P2.mainStatement_honda_padicInt (p : Nat) :
+  forall [hp : Fact (Nat.Prime p)],
+  P2.MainStatement p (TauCeti.hondaFormalGroup p (OfNat.ofNat 2) (PadicInt p)) :=
+  _
+
+theorem P2.theorem2 (p : Nat) : P2.Theorem2Spec p := _
+
+theorem P2.theorem3 (p : Nat) : P2.Theorem3Spec p := _
+
+theorem FidelityBridge.A_general_iff (p : Nat) :
+  Iff (P2FidelityA.KatzMinQuestion_general p) (P2.Theorem3Spec p) :=
+  _
+
+theorem FidelityBridge.B_general_iff (p : Nat) (hp : Nat.Prime p) :
+  Iff (P2FidelityB.Q_general p) (P2.Theorem3Spec p) :=
+  _
+
+theorem FidelityBridge.A_katzMinQuestion_Honda_Zp (p : Nat) :
+  forall [hp : Fact (Nat.Prime p)], P2FidelityA.KatzMinQuestion_Honda_Zp p :=
+  _
+
+theorem FidelityBridge.B_Q_Honda (p : Nat) :
+  forall [hp : Fact (Nat.Prime p)], P2FidelityB.Q_Honda p :=
+  _
+
+theorem FidelityBridge.A_katzMinQuestion_general_proved (p : Nat) :
+  P2FidelityA.KatzMinQuestion_general p :=
+  _
+
+theorem FidelityBridge.B_Q_general_proved (p : Nat) (hp : Nat.Prime p) : P2FidelityB.Q_general p :=
+  _
+
+theorem FidelityBridge.A_katzMinQuestion_W_proved (p : Nat) :
+  forall [inst._@.FidelityBridge.Corollaries.2952058608._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  P2FidelityA.KatzMinQuestion_W p :=
+  _
+
+theorem FidelityBridge.B_Q_proved (p : Nat) :
+  forall [inst._@.FidelityBridge.Corollaries.632719115._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  P2FidelityB.Q p :=
+  _
+
+theorem FidelityBridge.B_Q_Zp_proved (p : Nat) :
+  forall [inst._@.FidelityBridge.Corollaries.509865551._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  P2FidelityB.Q_Zp p :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

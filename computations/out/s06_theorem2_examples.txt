@@ -1,0 +1,56 @@
+==============================================================================
+s06_theorem2_examples   (Python 3.14.4)
+==============================================================================
+PASS  G(alpha) p=2 alpha=1: law p-integral to total degree 40  [[]]
+PASS  G(alpha) p=2 alpha=1: e(pL) = pX + alpha X^q to degree 60
+PASS  G(alpha) p=2 alpha=1: (L2) m L_m in pZ_(p) (m <= 81) and L_m = 0 for 2 <= m < q
+PASS  G(alpha) p=2 alpha=1: min_k ord X(n,k) = A(n), n <= 80  [[]]
+PASS  G(alpha) p=2 alpha=1: witness t^r(n) (z = t), n <= 80  [[]]
+PASS  G(alpha) p=2 alpha=1: U(n) = (-alpha)^j r!/p^[r/p] mod p, n <= 80  [[]]
+PASS  G(alpha) p=2 alpha=3: law p-integral to total degree 40  [[]]
+PASS  G(alpha) p=2 alpha=3: e(pL) = pX + alpha X^q to degree 60
+PASS  G(alpha) p=2 alpha=3: (L2) m L_m in pZ_(p) (m <= 81) and L_m = 0 for 2 <= m < q
+PASS  G(alpha) p=2 alpha=3: min_k ord X(n,k) = A(n), n <= 80  [[]]
+PASS  G(alpha) p=2 alpha=3: witness t^r(n) (z = t), n <= 80  [[]]
+PASS  G(alpha) p=2 alpha=3: U(n) = (-alpha)^j r!/p^[r/p] mod p, n <= 80  [[]]
+PASS  G(alpha) p=3 alpha=1: law p-integral to total degree 40  [[]]
+PASS  G(alpha) p=3 alpha=1: e(pL) = pX + alpha X^q to degree 60
+PASS  G(alpha) p=3 alpha=1: (L2) m L_m in pZ_(p) (m <= 81) and L_m = 0 for 2 <= m < q
+PASS  G(alpha) p=3 alpha=1: min_k ord X(n,k) = A(n), n <= 80  [[]]
+PASS  G(alpha) p=3 alpha=1: witness t^r(n) (z = t), n <= 80  [[]]
+PASS  G(alpha) p=3 alpha=1: U(n) = (-alpha)^j r!/p^[r/p] mod p, n <= 80  [[]]
+      G(alpha) p=3 alpha=1: mutation -alpha -> +alpha fails at 40 orders n <= 80
+PASS  G(alpha) p=3 alpha=1: mutation +alpha is detected
+PASS  G(alpha) p=3 alpha=2: law p-integral to total degree 40  [[]]
+PASS  G(alpha) p=3 alpha=2: e(pL) = pX + alpha X^q to degree 60
+PASS  G(alpha) p=3 alpha=2: (L2) m L_m in pZ_(p) (m <= 81) and L_m = 0 for 2 <= m < q
+PASS  G(alpha) p=3 alpha=2: min_k ord X(n,k) = A(n), n <= 80  [[]]
+PASS  G(alpha) p=3 alpha=2: witness t^r(n) (z = t), n <= 80  [[]]
+PASS  G(alpha) p=3 alpha=2: U(n) = (-alpha)^j r!/p^[r/p] mod p, n <= 80  [[]]
+      G(alpha) p=3 alpha=2: mutation -alpha -> +alpha fails at 40 orders n <= 80
+PASS  G(alpha) p=3 alpha=2: mutation +alpha is detected
+PASS  G(alpha) p=5 alpha=2: law p-integral to total degree 60  [[]]
+PASS  G(alpha) p=5 alpha=2: e(pL) = pX + alpha X^q to degree 60
+PASS  G(alpha) p=5 alpha=2: (L2) m L_m in pZ_(p) (m <= 81) and L_m = 0 for 2 <= m < q
+PASS  G(alpha) p=5 alpha=2: min_k ord X(n,k) = A(n), n <= 80  [[]]
+PASS  G(alpha) p=5 alpha=2: witness t^r(n) (z = t), n <= 80  [[]]
+PASS  G(alpha) p=5 alpha=2: U(n) = (-alpha)^j r!/p^[r/p] mod p, n <= 80  [[]]
+      G(alpha) p=5 alpha=2: mutation -alpha -> +alpha fails at 32 orders n <= 80
+PASS  G(alpha) p=5 alpha=2: mutation +alpha is detected
+PASS  G(alpha) p=5 alpha=3: law p-integral to total degree 60  [[]]
+PASS  G(alpha) p=5 alpha=3: e(pL) = pX + alpha X^q to degree 60
+PASS  G(alpha) p=5 alpha=3: (L2) m L_m in pZ_(p) (m <= 81) and L_m = 0 for 2 <= m < q
+PASS  G(alpha) p=5 alpha=3: min_k ord X(n,k) = A(n), n <= 80  [[]]
+PASS  G(alpha) p=5 alpha=3: witness t^r(n) (z = t), n <= 80  [[]]
+PASS  G(alpha) p=5 alpha=3: U(n) = (-alpha)^j r!/p^[r/p] mod p, n <= 80  [[]]
+      G(alpha) p=5 alpha=3: mutation -alpha -> +alpha fails at 32 orders n <= 80
+PASS  G(alpha) p=5 alpha=3: mutation +alpha is detected
+      LT p=3 f=3X^1+3X^2+1X^9: (L2) fails
+PASS  LT p=3 f=3X^1+3X^2+1X^9: (L2) fails
+PASS  LT p=3 f=3X^1+3X^2+1X^9: min_k ord X(n,k) = A(n), n <= 60  [[]]
+      LT p=3 f=3X^1+3X^3+3X^5+1X^9: (L2) fails
+PASS  LT p=3 f=3X^1+3X^3+3X^5+1X^9: min_k ord X(n,k) = A(n), n <= 60  [[]]
+      LT p=2 f=2X^1+2X^3+1X^4: (L2) fails
+PASS  LT p=2 f=2X^1+2X^3+1X^4: min_k ord X(n,k) = A(n), n <= 60  [[]]
+------------------------------------------------------------------------------
+SUMMARY s06_theorem2_examples: 44 PASS, 0 FAIL, 0.6 s

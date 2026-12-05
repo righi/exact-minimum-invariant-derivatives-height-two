@@ -1,0 +1,18 @@
+==============================================================================
+s01_arithmetic   (Python 3.14.4)
+==============================================================================
+PASS  Lemma 2.2: (p^2)!/p^(p+1) integral and = 1 mod p, all p < 60  [failures []]
+PASS  Lemma 2.2 displayed values 4!/2^3 = 3 and 9!/3^4 = 4480  [got 3, 4480]
+PASS  Lemma 2.3 base: A(n) = floor(n/p) = v_p(n!) for 1 <= n < q, all p < 60  [[]]
+PASS  c(r) = r!/p^floor(r/p) prime to p for 1 <= r < q, all p < 60  [[]]
+PASS  Claim 2.4(i): p + A(n-q+1) = A(n), q <= n <= 3000, all p < 60  [[]]
+PASS  Claim 2.4(ii): p + 1 + A(n-q) >= A(n), q <= n <= 3000, all p < 60  [[]]
+PASS  Claim 2.4(ii): equality iff n >= q+1 and n mod (q-1) in T  [[]]
+PASS  Key Lemma Step 2: A(m-1) = A(m) at ties (r = 1, or p odd), n <= 3000  [[]]
+PASS  Key Lemma Step 3 (p = 2, r = 2): A(m) = 2s, A(3s-1) = 2s-1  [[]]
+PASS  Remark 2.5: E_2 = c_2 n - delta, delta > 0, E_2 <= A, a_2 = A (p <= 19, n <= 3000)  [[]]
+PASS  Corollary 1 arithmetic: A(n) = Katz exponent iff (q-1) does not divide n, else one less  [[]]
+PASS  v_p(k!) >= kp/(q-1) - 1 and v_p(k!) >= A(k), k <= 3000, p <= 29  [[]]
+PASS  equality v_p(k!) = kp/(q-1) - 1 exactly at k = q-1  [equalities [(2, 3), (3, 8), (5, 24), (7, 48), (11, 120), (13, 168), (17, 288), (19, 360), (23, 528), (29, 840)]]
+------------------------------------------------------------------------------
+SUMMARY s01_arithmetic: 13 PASS, 0 FAIL, 1.2 s

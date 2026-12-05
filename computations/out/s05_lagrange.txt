@@ -1,0 +1,12 @@
+==============================================================================
+s05_lagrange   (Python 3.14.4)
+==============================================================================
+PASS  Phi = 1 + y mod p^(q-1), p=2
+PASS  Lemma 7.1 agrees with direct D-iteration, p=2, n<=300 (mod p^329)  [[]]
+PASS  Phi = 1 + y mod p^(q-1), p=3
+PASS  Lemma 7.1 agrees with direct D-iteration, p=3, n<=200 (mod p^129)  [[]]
+PASS  Phi = 1 + y mod p^(q-1), p=5
+PASS  Lemma 7.1 agrees with direct D-iteration, p=5, n<=150 (mod p^67)  [[]]
+PASS  Remark 4.3: no leading-term witness at 93 orders n <= 300 (p=2), first n = 46  [count 93, first [46, 47, 58]]
+------------------------------------------------------------------------------
+SUMMARY s05_lagrange: 7 PASS, 0 FAIL, 2.6 s

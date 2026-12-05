@@ -1,0 +1,62 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below. The lower bound A(n) is due to Alderliefste (Theorem B of hexagon:2611.00938, Version 1, 23 November 2026); please cite that preprint for the bound."
+type: article
+title: "The exact minimum valuation of invariant derivatives on formal groups of height two"
+version: "3.5"
+date-released: 2026-12-05
+doi: 10.5281/zenodo.24875317
+license: CC-BY-4.0
+authors:
+  - family-names: Righi
+    given-names: Michael Amor
+    orcid: "https://orcid.org/0009-0006-3170-9540"
+abstract: >-
+  Let F be a one-dimensional formal group law over a p-torsion-free Z_(p)-algebra R with
+  pR != R, D its normalised invariant derivation, and q = p^2. Alderliefste (hexagon:2611.00938,
+  Theorem B, first version 23 November 2026) proved that if [p]_F lies in pR[[t]] + t^q R[[t]],
+  then ord_p (D^n f)(0) >= A(n) = ceil(np/(p^2-1)) - 1 for every integral f; for Lubin-Tate
+  groups over unramified bases this lower bound already follows from Bannai and Kobayashi (2016).
+  Every version of that preprint leaves the exact minimum undetermined. We prove that if in
+  addition the t^q-coefficient a_q of [p]_F is a unit mod p, the lower bound is attained: the
+  minimum over integral f of ord_p (D^n f)(0) equals A(n) for every n >= 1 and every prime p,
+  with explicit minimisers t^{r(n)} for the Honda group and psi^{r(n)} in general (psi built from
+  Cartier p-typification), and a unit law for the normalised values. This covers every formal
+  group law of exact height two over W(k), k perfect. As a corollary, Katz's bound
+  floor(np/(p^2-1)) is the exact minimum over integral functions exactly when (p^2-1) does not
+  divide n. Theorems 1 and 2 (except the clauses listed in Table 1 of Section 9.1) and the
+  exact-minimum claim of Theorem 3 are formally verified in Lean 4; the witness psi^{r(n)}, the
+  unit law of Theorem 3 and Corollary 1 are not. Preprint,
+  not peer reviewed; written with substantial AI assistance; no human expert has reviewed the
+  mathematics.
+keywords:
+  - formal groups
+  - height two
+  - invariant derivation
+  - p-adic valuation
+  - Katz congruences
+  - Honda formal group
+  - p-typification
+  - Lean 4
+  - formal verification
+references:
+  - type: article
+    title: "Divisibility of invariant derivatives on formal groups of every height, on a question of Katz"
+    authors:
+      - family-names: Alderliefste
+        given-names: Floris
+    url: "https://hexagonmath.org/2611.00938"
+    notes: "Hexagon preprint hexagon:2611.00938; Version 1 23 November 2026, Version 2 24 November 2026, Version 3 posted 3 December 2026 (PDF dated 2 December 2026). Theorem B: the lower bound A(n)."
+  - type: article
+    title: "Integral structures on p-adic Fourier theory"
+    authors:
+      - family-names: Bannai
+        given-names: Kenichi
+      - family-names: Kobayashi
+        given-names: Shinichi
+    journal: "Annales de l'Institut Fourier"
+    volume: 66
+    issue: 2
+    start: 521
+    end: 550
+    year: 2016
+    doi: 10.5802/aif.3018

@@ -1,0 +1,20 @@
+==============================================================================
+s02_honda_law   (Python 3.14.4)
+==============================================================================
+PASS  (I1) Honda law p=2 integral to total degree 60  [572 nonzero coefficients, non-integral: []]
+PASS  (I1) Honda law p=2 symmetric, F(X,0) = X
+PASS  e(z) = z - z^4/2 + z^7 + ... (p = 2)  [e_4 = -1/2, e_7 = 1]
+PASS  Lemma 2.1 from the group law, p=2: Delta_j t^k (k <= q, j <= q), t-degree <= 60 - j  [mismatches []]
+PASS  (I1) Honda law p=3 integral to total degree 60  [226 nonzero coefficients, non-integral: []]
+PASS  (I1) Honda law p=3 symmetric, F(X,0) = X
+PASS  Lemma 2.1 from the group law, p=3: Delta_j t^k (k <= q, j <= q), t-degree <= 60 - j  [mismatches []]
+PASS  (I5) v = 1/l' in 1 + pZ[[t]] for Honda, p=2, degree <= 400
+PASS  (I5) v = 1/l' in 1 + pZ[[t]] for Honda, p=3, degree <= 400
+PASS  (I5) v = 1/l' in 1 + pZ[[t]] for Honda, p=5, degree <= 400
+PASS  (I5) v = 1/l' in 1 + pZ[[t]] for Honda, p=7, degree <= 400
+PASS  Remark 2.6 identity P(F(t,u)) dF/du = P(u), Honda p=2, total degree <= 39
+PASS  Remark 2.6 identity P(F(t,u)) dF/du = P(u), Honda p=3, total degree <= 39
+PASS  Remark 2.6 identity P(F(t,u)) dF/du = P(u), G(3) p=2, total degree <= 29
+PASS  Remark 2.6 identity P(F(t,u)) dF/du = P(u), G(2) p=3, total degree <= 29
+------------------------------------------------------------------------------
+SUMMARY s02_honda_law: 15 PASS, 0 FAIL, 0.8 s

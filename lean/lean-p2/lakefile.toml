@@ -1,0 +1,17 @@
+name = "P2"
+defaultTargets = ["P2"]
+
+# TauCeti (Apache-2.0), pinned to commit 7b5e8b3fe214415f72518501b9849f00d27d83ab.
+# Source: the public TauCeti repository (release copy; the audited build used a
+# local clone of the same commit, tree 321cd64f). See NOTICE.
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "7b5e8b3fe214415f72518501b9849f00d27d83ab"
+
+[[lean_lib]]
+name = "P2"
+
+# Work in progress (contains `sorry`); not a default target.
+[[lean_lib]]
+name = "P2WIP"

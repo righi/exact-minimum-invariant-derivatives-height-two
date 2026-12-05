@@ -1,0 +1,75 @@
+info: TauCeti: materializing new dependency
+info: TauCeti: fetching revision '7b5e8b3fe214415f72518501b9849f00d27d83ab' from https://github.com/TauCetiProject/TauCeti
+info: TauCeti: checking out revision '7b5e8b3fe214415f72518501b9849f00d27d83ab'
+info: mathlib: materializing new dependency
+info: mathlib: fetching revision '9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52' from https://github.com/leanprover-community/mathlib4
+info: mathlib: checking out revision '9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52'
+info: plausible: materializing new dependency
+info: plausible: fetching revision '0d8633efc105d6b15b59a8103614ae0291ee8827' from https://github.com/leanprover-community/plausible
+info: plausible: checking out revision '0d8633efc105d6b15b59a8103614ae0291ee8827'
+info: LeanSearchClient: materializing new dependency
+info: LeanSearchClient: fetching revision '146200e1ecbf7397e361475b5c0905adc5fe0670' from https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision '146200e1ecbf7397e361475b5c0905adc5fe0670'
+info: importGraph: materializing new dependency
+info: importGraph: fetching revision 'cf947504529b8e2ee114e852133d13e4ac923e9b' from https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision 'cf947504529b8e2ee114e852133d13e4ac923e9b'
+info: proofwidgets: materializing new dependency
+info: proofwidgets: fetching revision '197b8bdfd8bbfea6dff6ac04170a710b231c3aaa' from https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision '197b8bdfd8bbfea6dff6ac04170a710b231c3aaa'
+info: aesop: materializing new dependency
+info: aesop: fetching revision '637fdbb8689a3387a82568b07355231f892144d7' from https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '637fdbb8689a3387a82568b07355231f892144d7'
+info: Qq: materializing new dependency
+info: Qq: fetching revision 'ad0c9f87cfe7b41b93446472004724a1646a22f4' from https://github.com/leanprover-community/quote4
+info: Qq: checking out revision 'ad0c9f87cfe7b41b93446472004724a1646a22f4'
+info: batteries: materializing new dependency
+info: batteries: fetching revision '3b21c69529339a002bf23da058d8b9b541d0a785' from https://github.com/leanprover-community/batteries
+info: batteries: checking out revision '3b21c69529339a002bf23da058d8b9b541d0a785'
+info: Cli: materializing new dependency
+info: Cli: fetching revision 'c830de39b67d5d447d854a4e390fff9bb0a9c897' from https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision 'c830de39b67d5d447d854a4e390fff9bb0a9c897'
+✔ [3/10] Built Cache.Cli (187ms)
+✔ [5/10] Built Cache.Lean (258ms)
+✔ [13/64] Built Cache.Env (199ms)
+✔ [15/64] Built Cache.Cli:c.o (343ms)
+✔ [16/64] Built Cache.Lean:c.o (344ms)
+✔ [17/64] Built Cache.Env:c.o (155ms)
+✔ [18/64] Built Cache.Infra (276ms)
+✔ [20/64] Built Cache.Infra:c.o (146ms)
+✔ [21/64] Built Cache.Location (285ms)
+✔ [23/64] Built Cache.IO (955ms)
+✔ [25/64] Built Cache.Location:c.o (205ms)
+✔ [26/64] Built Batteries.Tactic.OpenPrivate:c.o (1.1s)
+✔ [27/64] Built Cache.Hashing (421ms)
+✔ [29/64] Built Cache.Hashing:c.o (481ms)
+✔ [30/64] Built Cache.IO:c.o (1.4s)
+✔ [31/64] Built Cache.Requests (1.5s)
+✔ [33/64] Built Cache.Marker (216ms)
+✔ [35/64] Built Cache.Marker:c.o (142ms)
+✔ [36/64] Built Cache.Upload.Curl (265ms)
+✔ [38/64] Built Cache.Upload.Rclone (296ms)
+✔ [40/64] Built Cache.Query (322ms)
+✔ [42/64] Built Cache.Upload.Azure (199ms)
+✔ [44/64] Built Cache.Upload.Curl:c.o (174ms)
+✔ [45/64] Built Cache.Upload.Azure:c.o (112ms)
+✔ [46/64] Built Cache.Upload.Rclone:c.o (219ms)
+✔ [47/64] Built Cache.Query:c.o (246ms)
+✔ [48/64] Built Cache.Upload.S3 (325ms)
+✔ [50/64] Built Cache.Warning (316ms)
+✔ [52/64] Built Cache.Upload.Defs (232ms)
+✔ [54/64] Built Cache.Upload.S3:c.o (247ms)
+✔ [55/64] Built Cache.Upload.Defs:c.o (142ms)
+✔ [56/64] Built Cache.Warning:c.o (278ms)
+✔ [57/64] Built Cache.Upload (197ms)
+✔ [59/64] Built Cache.Upload:c.o (98ms)
+✔ [60/64] Built Cache.Main (642ms)
+✔ [62/64] Built Cache.Requests:c.o (2.6s)
+✔ [63/64] Built Cache.Main:c.o (898ms)
+✔ [64/64] Built cache:exe (2.1s)
+Note: curl 8.18 runs parallel downloads without retries.
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Decompressing 8967 already-cached file(s) (199 already decompressed)
+No files to download
+Decompressed 8967 already-cached file(s)
+Completed successfully in 15738 ms!

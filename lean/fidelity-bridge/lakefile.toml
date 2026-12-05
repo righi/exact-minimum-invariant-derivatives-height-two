@@ -1,0 +1,17 @@
+name = "FidelityBridge"
+defaultTargets = ["P2FidelityA", "P2FidelityB", "FidelityBridge"]
+
+# Path dependency on the frozen lean-p2 project (TauCeti-pinned, Mathlib 9a422c5b).
+[[require]]
+name = "P2"
+path = "../lean-p2"
+
+# Verbatim copies of formalizer A's / B's files (module names unchanged).
+[[lean_lib]]
+name = "P2FidelityA"
+
+[[lean_lib]]
+name = "P2FidelityB"
+
+[[lean_lib]]
+name = "FidelityBridge"

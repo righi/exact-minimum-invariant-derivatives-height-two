@@ -1,0 +1,4 @@
+./LeanSearchClient.olean
+./LeanSearchClient/Basic.olean
+./LeanSearchClient/LoogleSyntax.olean
+./LeanSearchClient/Syntax.olean

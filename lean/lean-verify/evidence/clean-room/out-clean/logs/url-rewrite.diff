@@ -1,0 +1,12 @@
+8c8
+< git = "<RESEARCH_ROOT>/tauceti-src"
+---
+> git = "<VERIFY_DIR>/tauceti-src"
+15c15
+<    "url": "<RESEARCH_ROOT>/tauceti-src"
+---
+>    "url": "<VERIFY_DIR>/tauceti-src"
+24c24
+<    "url": "<RESEARCH_ROOT>/tauceti-src"
+---
+>    "url": "<VERIFY_DIR>/tauceti-src"

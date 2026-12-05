@@ -1,0 +1,19 @@
+This repository is dual-licensed by content type.
+
+1. Code: Apache License, Version 2.0 (full text: LICENSES/Apache-2.0.txt)
+   - lean/ (Lean sources, Lake configuration, audit scripts)
+   - computations/ (Python package and shell scripts)
+   - evidence/referee4/check_r4.py, evidence/thm2-fidelity/Check.lean
+   Copyright 2026 Michael Amor Righi.
+
+2. Paper and documentation: Creative Commons Attribution 4.0 International
+   (CC BY 4.0) (full text: LICENSES/CC-BY-4.0.txt)
+   - paper/ (main.tex, refs.bib, p2refs.bst, main.pdf, build.log)
+   - CITATION.cff
+   - README.md, SCOPE.md, VERIFICATION.md, and the Markdown reports in evidence/
+     and lean/ (VERIFICATION.md, REPORT.md files)
+   Copyright 2026 Michael Amor Righi.
+
+Third-party material: none is redistributed. TauCeti (Apache-2.0) and Mathlib
+(Apache-2.0) are Lake dependencies fetched at build time; see NOTICE and
+lean/lean-p2/NOTICE, lean/lean-p2/LICENSE-TauCeti.

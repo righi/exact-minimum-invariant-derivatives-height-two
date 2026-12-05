@@ -1,0 +1,52 @@
+FidelityBridge.A_katzMinQuestion_general_proved : ∀ (p : ℕ), P2FidelityA.KatzMinQuestion_general p
+FidelityBridge.B_Q_general_proved : ∀ (p : ℕ), Nat.Prime p → P2FidelityB.Q_general p
+FidelityBridge.A_katzMinQuestion_W_proved : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)], P2FidelityA.KatzMinQuestion_W p
+FidelityBridge.B_Q_proved : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)], P2FidelityB.Q p
+FidelityBridge.B_Q_Zp_proved : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)], P2FidelityB.Q_Zp p
+'FidelityBridge.A_katzMinQuestion_general_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FidelityBridge.B_Q_general_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FidelityBridge.A_katzMinQuestion_W_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FidelityBridge.B_Q_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FidelityBridge.B_Q_Zp_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P2.Theorem3Spec : ℕ → Prop :=
+fun p =>
+  Nat.Prime p →
+    ∀ (R : Type) [inst : CommRing R],
+      P2.IsZpLocal p R →
+        (∀ (x : R), ↑p * x = 0 → x = 0) →
+          ¬IsUnit ↑p → ∀ (F : FormalGroup R) [F.IsComm], P2.H2 p F → P2.AqUnitModP p F → P2.MainStatement p F
+def P2FidelityA.KatzMinQuestion_general.{u} : ℕ → Prop :=
+fun p =>
+  ∀ (R : Type u) [inst : CommRing R] (F : FormalGroup R),
+    P2FidelityA.HeightTwoSetting p F → ∀ (n : ℕ), 1 ≤ n → P2FidelityA.MinIsKatzA p F n
+structure P2FidelityA.HeightTwoSetting.{u_1} {R : Type u_1} [CommRing R] (p : ℕ) (F : FormalGroup R) : Prop
+number of parameters: 4
+fields:
+  P2FidelityA.HeightTwoSetting.prime : Nat.Prime p
+  P2FidelityA.HeightTwoSetting.ring : P2FidelityA.IsPTorsionFreeZpAlgebra p R
+  P2FidelityA.HeightTwoSetting.pR_ne_top : Ideal.span {↑p} ≠ ⊤
+  P2FidelityA.HeightTwoSetting.comm : F.IsComm
+  P2FidelityA.HeightTwoSetting.H2 : P2FidelityA.Hh p 2 F
+  P2FidelityA.HeightTwoSetting.exactHeight : P2FidelityA.CoeffUnitModP p 2 F
+constructor:
+  P2FidelityA.HeightTwoSetting.mk.{u_1} {R : Type u_1} [CommRing R] {p : ℕ} {F : FormalGroup R} (prime : Nat.Prime p)
+    (ring : P2FidelityA.IsPTorsionFreeZpAlgebra p R) (pR_ne_top : Ideal.span {↑p} ≠ ⊤) (comm : F.IsComm)
+    (H2 : P2FidelityA.Hh p 2 F) (exactHeight : P2FidelityA.CoeffUnitModP p 2 F) : P2FidelityA.HeightTwoSetting p F
+def P2FidelityA.KatzMinQuestion_W.{u} : (p : ℕ) → [Fact (Nat.Prime p)] → Prop :=
+fun p [Fact (Nat.Prime p)] =>
+  ∀ (k : Type u) [inst_1 : Field k] [CharP k p] [PerfectRing k p] (F : FormalGroup (WittVector p k)),
+    F.IsComm → P2FidelityA.Hh p 2 F → P2FidelityA.CoeffUnitModP p 2 F → ∀ (n : ℕ), 1 ≤ n → P2FidelityA.MinIsKatzA p F n
+def P2FidelityB.Q_general : ℕ → Prop :=
+fun p =>
+  ∀ (R : Type) [inst : CommRing R],
+    P2FidelityB.PTorsionFreeZpAlg p R →
+      ∀ (F : FormalGroup R) [F.IsComm],
+        P2FidelityB.H2 p F → P2FidelityB.ExactHeight2 p F → ∀ (n : ℕ), P2FidelityB.ExactMinAt p F n
+def P2FidelityB.Q : (p : ℕ) → [Fact (Nat.Prime p)] → Prop :=
+fun p [Fact (Nat.Prime p)] =>
+  ∀ (k : Type) [inst_1 : Field k] [CharP k p] [PerfectRing k p] (F : FormalGroup (WittVector p k)) [F.IsComm],
+    P2FidelityB.H2 p F → P2FidelityB.ExactHeight2 p F → ∀ (n : ℕ), P2FidelityB.ExactMinAt p F n
+def P2FidelityB.Q_Zp : (p : ℕ) → [Fact (Nat.Prime p)] → Prop :=
+fun p [Fact (Nat.Prime p)] =>
+  ∀ (F : FormalGroup ℤ_[p]) [F.IsComm],
+    P2FidelityB.H2 p F → P2FidelityB.ExactHeight2 p F → ∀ (n : ℕ), P2FidelityB.ExactMinAt p F n

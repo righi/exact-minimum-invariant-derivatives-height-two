@@ -1,0 +1,15 @@
+P2: exact minimum valuation of invariant derivatives on formal groups of height two
+Copyright 2026 Michael Amor Righi
+
+This product depends on (but does not include) the following, fetched by Lake:
+
+TauCeti (https://github.com/TauCetiProject/TauCeti), commit
+7b5e8b3fe214415f72518501b9849f00d27d83ab.
+Copyright (c) 2026 The Tau Ceti contributors. Licensed under the Apache License,
+Version 2.0; see lean/lean-p2/LICENSE-TauCeti and lean/lean-p2/NOTICE.
+
+Mathlib (https://github.com/leanprover-community/mathlib4), commit
+9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52. Copyright the Mathlib contributors.
+Licensed under the Apache License, Version 2.0.
+
+No TauCeti or Mathlib source file is modified or redistributed in this repository.

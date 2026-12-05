@@ -1,0 +1,118 @@
+==============================================================================
+s07_theorem3   (Python 3.14.4)
+==============================================================================
+PASS  Thm 3 p=2 L1 id n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=2 L1 s+s^2 n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=2 L1 s+s^(2q-1) n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=2 L1 s+s^2+3s^3+s^5-s^7 n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=2 L1 dense n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=2 L2 id n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=2 L2 s+s^2 n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=2 L2 s+s^(2q-1) n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=2 L2 s+s^2+3s^3+s^5-s^7 n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=2 L2 dense n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=2 L3 id n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=2 L3 s+s^2 n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=2 L3 s+s^(2q-1) n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=2 L3 s+s^2+3s^3+s^5-s^7 n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=2 L3 dense n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=2 L4 id n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=2 L4 s+s^2 n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=2 L4 s+s^(2q-1) n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=2 L4 s+s^2+3s^3+s^5-s^7 n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=2 L4 dense n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=3 L1 id n<=90: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=3 L1 s+s^2 n<=90: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=3 L1 s+s^(2q-1) n<=90: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=3 L1 s+s^2+3s^3+s^5-s^7 n<=90: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=3 L1 dense n<=90: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=3 L2 id n<=90: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=3 L2 s+s^2 n<=90: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=3 L2 s+s^(2q-1) n<=90: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=3 L2 s+s^2+3s^3+s^5-s^7 n<=90: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=3 L2 dense n<=90: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=3 L3 id n<=90: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 2]
+PASS  Thm 3 p=3 L3 s+s^2 n<=90: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 2]
+PASS  Thm 3 p=3 L3 s+s^(2q-1) n<=90: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 2]
+PASS  Thm 3 p=3 L3 s+s^2+3s^3+s^5-s^7 n<=90: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 2]
+PASS  Thm 3 p=3 L3 dense n<=90: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 2]
+PASS  Thm 3 p=3 L4 id n<=90: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=3 L4 s+s^2 n<=90: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=3 L4 s+s^(2q-1) n<=90: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=3 L4 s+s^2+3s^3+s^5-s^7 n<=90: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=3 L4 dense n<=90: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=5 L1 id n<=80: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=5 L1 s+s^2 n<=80: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=5 L1 s+s^(2q-1) n<=80: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=5 L1 s+s^2+3s^3+s^5-s^7 n<=80: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=5 L1 dense n<=80: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=5 L2 id n<=80: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=5 L2 s+s^2 n<=80: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=5 L2 s+s^(2q-1) n<=80: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=5 L2 s+s^2+3s^3+s^5-s^7 n<=80: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=5 L2 dense n<=80: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=5 L3 id n<=80: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 4]
+PASS  Thm 3 p=5 L3 s+s^2 n<=80: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 4]
+PASS  Thm 3 p=5 L3 s+s^(2q-1) n<=80: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 4]
+PASS  Thm 3 p=5 L3 s+s^2+3s^3+s^5-s^7 n<=80: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 4]
+PASS  Thm 3 p=5 L3 dense n<=80: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 4]
+PASS  Thm 3 p=5 L4 id n<=80: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=5 L4 s+s^2 n<=80: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=5 L4 s+s^(2q-1) n<=80: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=5 L4 s+s^2+3s^3+s^5-s^7 n<=80: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=5 L4 dense n<=80: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=7 L1 id n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=7 L1 s+s^2 n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=7 L1 s+s^(2q-1) n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=7 L1 s+s^2+3s^3+s^5-s^7 n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=7 L1 dense n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=7 L2 id n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=7 L2 s+s^2 n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=7 L2 s+s^(2q-1) n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=7 L2 s+s^2+3s^3+s^5-s^7 n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=7 L2 dense n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=7 L3 id n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 6]
+PASS  Thm 3 p=7 L3 s+s^2 n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 6]
+PASS  Thm 3 p=7 L3 s+s^(2q-1) n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 6]
+PASS  Thm 3 p=7 L3 s+s^2+3s^3+s^5-s^7 n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 6]
+PASS  Thm 3 p=7 L3 dense n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 6]
+PASS  Thm 3 p=7 L4 id n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=7 L4 s+s^2 n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=7 L4 s+s^(2q-1) n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=7 L4 s+s^2+3s^3+s^5-s^7 n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+PASS  Thm 3 p=7 L4 dense n<=100: (H2), a_q unit, Thm3(1), theta integral, min = A, psi^r witness, unit law  [ a_q mod p = 1]
+      combinations with l_p a unit (so theta != psi mod p): 46 of 80
+PASS  Remark 6.3 observation: theta^r(n) a witness in all 80 combinations  [0 combinations with a failure]
+      naive witness t^r(n) fails at 16 orders (residues r = [1]): p=2 L1 s+s^(2q-1)
+      naive witness t^r(n) fails at 16 orders (residues r = [1]): p=2 L1 s+s^2+3s^3+s^5-s^7
+      naive witness t^r(n) fails at 16 orders (residues r = [1]): p=2 L1 dense
+      naive witness t^r(n) fails at 16 orders (residues r = [1]): p=2 L2 s+s^(2q-1)
+      naive witness t^r(n) fails at 16 orders (residues r = [1]): p=2 L2 s+s^2+3s^3+s^5-s^7
+      naive witness t^r(n) fails at 16 orders (residues r = [1]): p=2 L3 s+s^(2q-1)
+      naive witness t^r(n) fails at 16 orders (residues r = [1]): p=2 L3 s+s^2+3s^3+s^5-s^7
+      naive witness t^r(n) fails at 16 orders (residues r = [1]): p=2 L4 s+s^(2q-1)
+      naive witness t^r(n) fails at 16 orders (residues r = [1]): p=2 L4 s+s^2+3s^3+s^5-s^7
+      naive witness t^r(n) fails at 4 orders (residues r = [1]): p=3 L1 s+s^(2q-1)
+      naive witness t^r(n) fails at 4 orders (residues r = [1]): p=3 L2 s+s^(2q-1)
+      naive witness t^r(n) fails at 3 orders (residues r = [1]): p=3 L2 dense
+      naive witness t^r(n) fails at 4 orders (residues r = [1]): p=3 L3 s+s^(2q-1)
+      naive witness t^r(n) fails at 4 orders (residues r = [1]): p=3 L3 dense
+      naive witness t^r(n) fails at 4 orders (residues r = [1]): p=3 L4 s+s^(2q-1)
+      naive witness t^r(n) fails at 1 orders (residues r = [1]): p=5 L1 s+s^(2q-1)
+      naive witness t^r(n) fails at 1 orders (residues r = [1]): p=5 L1 dense
+      naive witness t^r(n) fails at 1 orders (residues r = [1]): p=5 L2 s+s^(2q-1)
+      naive witness t^r(n) fails at 1 orders (residues r = [1]): p=5 L2 dense
+      naive witness t^r(n) fails at 1 orders (residues r = [1]): p=5 L3 s+s^(2q-1)
+      naive witness t^r(n) fails at 1 orders (residues r = [1]): p=5 L4 s+s^(2q-1)
+      naive witness t^r(n) fails at 1 orders (residues r = [1]): p=7 L1 s+s^(2q-1)
+      naive witness t^r(n) fails at 1 orders (residues r = [1]): p=7 L2 s+s^(2q-1)
+      naive witness t^r(n) fails at 1 orders (residues r = [1]): p=7 L3 s+s^(2q-1)
+      naive witness t^r(n) fails at 1 orders (residues r = [1]): p=7 L4 s+s^(2q-1)
+      naive witness: failures in 25 of 80 combinations; residues r(n) seen: [1]
+PASS  control p=2 height 1 (v1=1): min != A(n) at some n <= 60  [59 orders]
+PASS  control p=2 height 3 (v1=v2=p, v3=1): min != A(n) at some n <= 60  [55 orders]
+PASS  control p=3 height 1 (v1=1): min != A(n) at some n <= 60  [58 orders]
+PASS  control p=3 height 3 (v1=v2=p, v3=1): min != A(n) at some n <= 60  [49 orders]
+PASS  control p=3: mutation -a_q -> +a_q detected  [28 orders]
+------------------------------------------------------------------------------
+SUMMARY s07_theorem3: 86 PASS, 0 FAIL, 6.5 s

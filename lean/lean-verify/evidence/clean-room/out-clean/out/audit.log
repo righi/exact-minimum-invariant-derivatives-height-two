@@ -1,0 +1,1497 @@
+audit roots (14): [P2.theorem1Honda,
+ P2.mainStatement_honda,
+ P2.mainStatement_honda_padicInt,
+ P2.theorem2,
+ P2.theorem3,
+ FidelityBridge.A_general_iff,
+ FidelityBridge.B_general_iff,
+ FidelityBridge.A_katzMinQuestion_Honda_Zp,
+ FidelityBridge.B_Q_Honda,
+ FidelityBridge.A_katzMinQuestion_general_proved,
+ FidelityBridge.B_Q_general_proved,
+ FidelityBridge.A_katzMinQuestion_W_proved,
+ FidelityBridge.B_Q_proved,
+ FidelityBridge.B_Q_Zp_proved]
+closure of P2.theorem1Honda (theorem, module P2.HondaKatz): 22215 constants in 913 modules
+  statement: P2.theorem1Honda.[] : ∀ (p : ℕ), P2.Theorem1HondaSpec p
+  Batteries: 139 constants, 11 modules
+  Mathlib: 15169 constants, 729 modules
+  P2: 211 constants, 12 modules
+  TauCeti: 316 constants, 27 modules
+  core (Init/Std/Lean): 6379 constants, 133 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/TauCeti/P2/fidelity bridge: []
+  axioms in closure: [Classical.choice, Quot.sound, propext]
+  axioms exactly [Classical.choice, Quot.sound, propext]: true
+  unpermitted axioms in closure: []
+  forbidden constants present: []
+  sorryAx in closure: false
+  Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+  partial defs in closure (0): []
+  unsafe constants in closure (0): []
+  opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+  @[extern] constants in closure (58): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.log2,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.powMod,
+ Nat.powMod._unary,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+  @[implemented_by] constants in closure (17): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx,
+ Sum.ctorIdx]
+  @[extern]/@[implemented_by]/opaque constants outside core (Init/Std/Lean): []
+closure of P2.mainStatement_honda (theorem, module P2.Theorem1): 22229 constants in 914 modules
+  statement: P2.mainStatement_honda.[] : ∀ (p : ℕ) (hp : Nat.Prime p) (R : Type) [inst : CommRing R],
+  P2.IsZpLocal p R → (∀ (x : R), ↑p * x = 0 → x = 0) → ¬IsUnit ↑p → P2.MainStatement p (TauCeti.hondaFormalGroup p 2 R)
+  Batteries: 139 constants, 11 modules
+  Mathlib: 15170 constants, 729 modules
+  P2: 224 constants, 13 modules
+  TauCeti: 316 constants, 27 modules
+  core (Init/Std/Lean): 6379 constants, 133 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/TauCeti/P2/fidelity bridge: []
+  axioms in closure: [Classical.choice, Quot.sound, propext]
+  axioms exactly [Classical.choice, Quot.sound, propext]: true
+  unpermitted axioms in closure: []
+  forbidden constants present: []
+  sorryAx in closure: false
+  Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+  partial defs in closure (0): []
+  unsafe constants in closure (0): []
+  opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+  @[extern] constants in closure (58): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.log2,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.powMod,
+ Nat.powMod._unary,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+  @[implemented_by] constants in closure (17): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx,
+ Sum.ctorIdx]
+  @[extern]/@[implemented_by]/opaque constants outside core (Init/Std/Lean): []
+closure of P2.mainStatement_honda_padicInt (theorem, module P2.Theorem1): 25468 constants in 1009 modules
+  statement: P2.mainStatement_honda_padicInt.[] : ∀ (p : ℕ) [hp : Fact (Nat.Prime p)],
+  P2.MainStatement p (TauCeti.hondaFormalGroup p 2 ℤ_[p])
+  Batteries: 139 constants, 11 modules
+  Mathlib: 18115 constants, 822 modules
+  P2: 226 constants, 13 modules
+  TauCeti: 316 constants, 27 modules
+  core (Init/Std/Lean): 6671 constants, 135 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/TauCeti/P2/fidelity bridge: []
+  axioms in closure: [Classical.choice, Quot.sound, propext]
+  axioms exactly [Classical.choice, Quot.sound, propext]: true
+  unpermitted axioms in closure: []
+  forbidden constants present: []
+  sorryAx in closure: false
+  Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+  partial defs in closure (0): []
+  unsafe constants in closure (0): []
+  opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+  @[extern] constants in closure (58): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.log2,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.powMod,
+ Nat.powMod._unary,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+  @[implemented_by] constants in closure (17): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx,
+ Sum.ctorIdx]
+  @[extern]/@[implemented_by]/opaque constants outside core (Init/Std/Lean): []
+closure of P2.theorem2 (theorem, module P2.Theorem2): 19776 constants in 834 modules
+  statement: P2.theorem2.[] : ∀ (p : ℕ), P2.Theorem2Spec p
+  Batteries: 137 constants, 11 modules
+  Mathlib: 13510 constants, 672 modules
+  P2: 238 constants, 12 modules
+  TauCeti: 133 constants, 9 modules
+  core (Init/Std/Lean): 5757 constants, 129 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/TauCeti/P2/fidelity bridge: []
+  axioms in closure: [Classical.choice, Quot.sound, propext]
+  axioms exactly [Classical.choice, Quot.sound, propext]: true
+  unpermitted axioms in closure: []
+  forbidden constants present: []
+  sorryAx in closure: false
+  Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+  partial defs in closure (0): []
+  unsafe constants in closure (0): []
+  opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+  @[extern] constants in closure (54): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.log2,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.powMod,
+ Nat.powMod._unary,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+  @[implemented_by] constants in closure (16): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx,
+ Sum.ctorIdx]
+  @[extern]/@[implemented_by]/opaque constants outside core (Init/Std/Lean): []
+closure of P2.theorem3 (theorem, module P2.Theorem3): 31694 constants in 1216 modules
+  statement: P2.theorem3.[] : ∀ (p : ℕ), P2.Theorem3Spec p
+  Batteries: 144 constants, 11 modules
+  Mathlib: 22917 constants, 969 modules
+  P2: 272 constants, 15 modules
+  TauCeti: 1492 constants, 83 modules
+  core (Init/Std/Lean): 6868 constants, 137 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/TauCeti/P2/fidelity bridge: []
+  axioms in closure: [Classical.choice, Quot.sound, propext]
+  axioms exactly [Classical.choice, Quot.sound, propext]: true
+  unpermitted axioms in closure: []
+  forbidden constants present: []
+  sorryAx in closure: false
+  Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+  partial defs in closure (0): []
+  unsafe constants in closure (0): []
+  opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+  @[extern] constants in closure (58): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.log2,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.powMod,
+ Nat.powMod._unary,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+  @[implemented_by] constants in closure (17): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx,
+ Sum.ctorIdx]
+  @[extern]/@[implemented_by]/opaque constants outside core (Init/Std/Lean): []
+closure of FidelityBridge.A_general_iff (theorem, module FidelityBridge.General): 16838 constants in 686 modules
+  statement: FidelityBridge.A_general_iff.[] : ∀ (p : ℕ), P2FidelityA.KatzMinQuestion_general p ↔ P2.Theorem3Spec p
+  Batteries: 131 constants, 10 modules
+  Mathlib: 10522 constants, 541 modules
+  P2: 22 constants, 3 modules
+  TauCeti: 7 constants, 2 modules
+  core (Init/Std/Lean): 6096 constants, 125 modules
+  fidelity bridge: 59 constants, 4 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/TauCeti/P2/fidelity bridge: []
+  axioms in closure: [Classical.choice, Quot.sound, propext]
+  axioms exactly [Classical.choice, Quot.sound, propext]: true
+  unpermitted axioms in closure: []
+  forbidden constants present: []
+  sorryAx in closure: false
+  Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+  partial defs in closure (0): []
+  unsafe constants in closure (0): []
+  opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+  @[extern] constants in closure (56): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.log2,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+  @[implemented_by] constants in closure (16): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx]
+  @[extern]/@[implemented_by]/opaque constants outside core (Init/Std/Lean): []
+closure of FidelityBridge.B_general_iff (theorem, module FidelityBridge.General): 17116 constants in 691 modules
+  statement: FidelityBridge.B_general_iff.[] : ∀ (p : ℕ), Nat.Prime p → (P2FidelityB.Q_general p ↔ P2.Theorem3Spec p)
+  Batteries: 131 constants, 10 modules
+  Mathlib: 10789 constants, 547 modules
+  P2: 23 constants, 3 modules
+  core (Init/Std/Lean): 6107 constants, 125 modules
+  fidelity bridge: 65 constants, 5 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/TauCeti/P2/fidelity bridge: []
+  axioms in closure: [Classical.choice, Quot.sound, propext]
+  axioms exactly [Classical.choice, Quot.sound, propext]: true
+  unpermitted axioms in closure: []
+  forbidden constants present: []
+  sorryAx in closure: false
+  Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+  partial defs in closure (0): []
+  unsafe constants in closure (0): []
+  opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+  @[extern] constants in closure (56): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.log2,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+  @[implemented_by] constants in closure (16): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx]
+  @[extern]/@[implemented_by]/opaque constants outside core (Init/Std/Lean): []
+closure of FidelityBridge.A_katzMinQuestion_Honda_Zp (theorem, module FidelityBridge.Honda): 26054 constants in 1028 modules
+  statement: FidelityBridge.A_katzMinQuestion_Honda_Zp.[] : ∀ (p : ℕ) [hp : Fact (Nat.Prime p)],
+  P2FidelityA.KatzMinQuestion_Honda_Zp p
+  Batteries: 139 constants, 11 modules
+  Mathlib: 18618 constants, 838 modules
+  P2: 230 constants, 13 modules
+  TauCeti: 326 constants, 27 modules
+  core (Init/Std/Lean): 6687 constants, 135 modules
+  fidelity bridge: 53 constants, 3 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/TauCeti/P2/fidelity bridge: []
+  axioms in closure: [Classical.choice, Quot.sound, propext]
+  axioms exactly [Classical.choice, Quot.sound, propext]: true
+  unpermitted axioms in closure: []
+  forbidden constants present: []
+  sorryAx in closure: false
+  Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+  partial defs in closure (0): []
+  unsafe constants in closure (0): []
+  opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+  @[extern] constants in closure (58): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.log2,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.powMod,
+ Nat.powMod._unary,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+  @[implemented_by] constants in closure (17): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx,
+ Sum.ctorIdx]
+  @[extern]/@[implemented_by]/opaque constants outside core (Init/Std/Lean): []
+closure of FidelityBridge.B_Q_Honda (theorem, module FidelityBridge.Honda): 25733 constants in 1025 modules
+  statement: FidelityBridge.B_Q_Honda.[] : ∀ (p : ℕ) [hp : Fact (Nat.Prime p)], P2FidelityB.Q_Honda p
+  Batteries: 139 constants, 11 modules
+  Mathlib: 18287 constants, 834 modules
+  P2: 231 constants, 13 modules
+  TauCeti: 326 constants, 27 modules
+  core (Init/Std/Lean): 6690 constants, 135 modules
+  fidelity bridge: 59 constants, 4 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/TauCeti/P2/fidelity bridge: []
+  axioms in closure: [Classical.choice, Quot.sound, propext]
+  axioms exactly [Classical.choice, Quot.sound, propext]: true
+  unpermitted axioms in closure: []
+  forbidden constants present: []
+  sorryAx in closure: false
+  Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+  partial defs in closure (0): []
+  unsafe constants in closure (0): []
+  opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+  @[extern] constants in closure (58): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.log2,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.powMod,
+ Nat.powMod._unary,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+  @[implemented_by] constants in closure (17): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx,
+ Sum.ctorIdx]
+  @[extern]/@[implemented_by]/opaque constants outside core (Init/Std/Lean): []
+closure of FidelityBridge.A_katzMinQuestion_general_proved (theorem, module FidelityBridge.Corollaries): 31790 constants in 1221 modules
+  statement: FidelityBridge.A_katzMinQuestion_general_proved.[] : ∀ (p : ℕ), P2FidelityA.KatzMinQuestion_general p
+  Batteries: 144 constants, 11 modules
+  Mathlib: 22930 constants, 969 modules
+  P2: 276 constants, 15 modules
+  TauCeti: 1492 constants, 83 modules
+  core (Init/Std/Lean): 6887 constants, 137 modules
+  fidelity bridge: 60 constants, 5 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/TauCeti/P2/fidelity bridge: []
+  axioms in closure: [Classical.choice, Quot.sound, propext]
+  axioms exactly [Classical.choice, Quot.sound, propext]: true
+  unpermitted axioms in closure: []
+  forbidden constants present: []
+  sorryAx in closure: false
+  Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+  partial defs in closure (0): []
+  unsafe constants in closure (0): []
+  opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+  @[extern] constants in closure (58): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.log2,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.powMod,
+ Nat.powMod._unary,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+  @[implemented_by] constants in closure (17): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx,
+ Sum.ctorIdx]
+  @[extern]/@[implemented_by]/opaque constants outside core (Init/Std/Lean): []
+closure of FidelityBridge.B_Q_general_proved (theorem, module FidelityBridge.Corollaries): 31810 constants in 1223 modules
+  statement: FidelityBridge.B_Q_general_proved.[] : ∀ (p : ℕ), Nat.Prime p → P2FidelityB.Q_general p
+  Batteries: 144 constants, 11 modules
+  Mathlib: 22946 constants, 970 modules
+  P2: 277 constants, 15 modules
+  TauCeti: 1492 constants, 83 modules
+  core (Init/Std/Lean): 6884 constants, 137 modules
+  fidelity bridge: 66 constants, 6 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/TauCeti/P2/fidelity bridge: []
+  axioms in closure: [Classical.choice, Quot.sound, propext]
+  axioms exactly [Classical.choice, Quot.sound, propext]: true
+  unpermitted axioms in closure: []
+  forbidden constants present: []
+  sorryAx in closure: false
+  Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+  partial defs in closure (0): []
+  unsafe constants in closure (0): []
+  opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+  @[extern] constants in closure (58): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.log2,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.powMod,
+ Nat.powMod._unary,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+  @[implemented_by] constants in closure (17): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx,
+ Sum.ctorIdx]
+  @[extern]/@[implemented_by]/opaque constants outside core (Init/Std/Lean): []
+closure of FidelityBridge.A_katzMinQuestion_W_proved (theorem, module FidelityBridge.Corollaries): 33043 constants in 1268 modules
+  statement: FidelityBridge.A_katzMinQuestion_W_proved.[] : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)],
+  P2FidelityA.KatzMinQuestion_W p
+  Batteries: 147 constants, 11 modules
+  Mathlib: 24167 constants, 1016 modules
+  P2: 276 constants, 15 modules
+  TauCeti: 1492 constants, 83 modules
+  core (Init/Std/Lean): 6913 constants, 137 modules
+  fidelity bridge: 47 constants, 5 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/TauCeti/P2/fidelity bridge: []
+  axioms in closure: [Classical.choice, Quot.sound, propext]
+  axioms exactly [Classical.choice, Quot.sound, propext]: true
+  unpermitted axioms in closure: []
+  forbidden constants present: []
+  sorryAx in closure: false
+  Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+  partial defs in closure (0): []
+  unsafe constants in closure (0): []
+  opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+  @[extern] constants in closure (58): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.log2,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.powMod,
+ Nat.powMod._unary,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+  @[implemented_by] constants in closure (17): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx,
+ Sum.ctorIdx]
+  @[extern]/@[implemented_by]/opaque constants outside core (Init/Std/Lean): []
+closure of FidelityBridge.B_Q_proved (theorem, module FidelityBridge.Corollaries): 33108 constants in 1270 modules
+  statement: FidelityBridge.B_Q_proved.[] : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)], P2FidelityB.Q p
+  Batteries: 147 constants, 11 modules
+  Mathlib: 24183 constants, 1017 modules
+  P2: 277 constants, 15 modules
+  TauCeti: 1492 constants, 83 modules
+  core (Init/Std/Lean): 6914 constants, 137 modules
+  fidelity bridge: 94 constants, 6 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/TauCeti/P2/fidelity bridge: []
+  axioms in closure: [Classical.choice, Quot.sound, propext]
+  axioms exactly [Classical.choice, Quot.sound, propext]: true
+  unpermitted axioms in closure: []
+  forbidden constants present: []
+  sorryAx in closure: false
+  Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+  partial defs in closure (0): []
+  unsafe constants in closure (0): []
+  opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+  @[extern] constants in closure (58): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.log2,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.powMod,
+ Nat.powMod._unary,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+  @[implemented_by] constants in closure (17): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx,
+ Sum.ctorIdx]
+  @[extern]/@[implemented_by]/opaque constants outside core (Init/Std/Lean): []
+closure of FidelityBridge.B_Q_Zp_proved (theorem, module FidelityBridge.Corollaries): 32381 constants in 1236 modules
+  statement: FidelityBridge.B_Q_Zp_proved.[] : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)], P2FidelityB.Q_Zp p
+  Batteries: 144 constants, 11 modules
+  Mathlib: 23508 constants, 981 modules
+  P2: 277 constants, 15 modules
+  TauCeti: 1492 constants, 83 modules
+  core (Init/Std/Lean): 6891 constants, 137 modules
+  fidelity bridge: 68 constants, 8 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/TauCeti/P2/fidelity bridge: []
+  axioms in closure: [Classical.choice, Quot.sound, propext]
+  axioms exactly [Classical.choice, Quot.sound, propext]: true
+  unpermitted axioms in closure: []
+  forbidden constants present: []
+  sorryAx in closure: false
+  Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+  partial defs in closure (0): []
+  unsafe constants in closure (0): []
+  opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+  @[extern] constants in closure (58): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.log2,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.powMod,
+ Nat.powMod._unary,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+  @[implemented_by] constants in closure (17): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx,
+ Sum.ctorIdx]
+  @[extern]/@[implemented_by]/opaque constants outside core (Init/Std/Lean): []
+union closure of all 14 roots: 34094 constants; split: [(Batteries, 147),
+ (Mathlib, 24924),
+ (P2, 317),
+ (TauCeti, 1518),
+ (core (Init/Std/Lean), 7019),
+ (fidelity bridge, 168),
+ (other Mathlib deps, 1)]
+union closure axioms: [Classical.choice, Quot.sound, propext]
+union closure forbidden constants present: []
+TauCeti constants in union closure: 1518, in 84 TauCeti modules: [TauCeti.Algebra.Algebra.NatCast,
+ TauCeti.Algebra.GCDMonoid.Finset,
+ TauCeti.Algebra.Module.Rat,
+ TauCeti.Algebra.MvPolynomial.Coeff,
+ TauCeti.Algebra.MvPolynomial.Fin.Three,
+ TauCeti.Algebra.MvPolynomial.Fin.Two,
+ TauCeti.Algebra.Ring.FrobeniusLift,
+ TauCeti.Algebra.Ring.GeomSum,
+ TauCeti.Algebra.Ring.Hom,
+ TauCeti.Data.Fin.Basic,
+ TauCeti.Data.Finsupp.Fin,
+ TauCeti.Data.Nat.Choose.Lucas,
+ TauCeti.Data.Nat.Pow,
+ TauCeti.RingTheory.Finiteness.Nakayama.Basic,
+ TauCeti.RingTheory.FormalGroup.AddInv,
+ TauCeti.RingTheory.FormalGroup.BaseChange,
+ TauCeti.RingTheory.FormalGroup.Basic,
+ TauCeti.RingTheory.FormalGroup.CoordinateChange.Basic,
+ TauCeti.RingTheory.FormalGroup.Curve.Arithmetic,
+ TauCeti.RingTheory.FormalGroup.Curve.Basic,
+ TauCeti.RingTheory.FormalGroup.Curve.Projector,
+ TauCeti.RingTheory.FormalGroup.Curve.Typical,
+ TauCeti.RingTheory.FormalGroup.FunctionalEquation,
+ TauCeti.RingTheory.FormalGroup.Hazewinkel.Basic,
+ TauCeti.RingTheory.FormalGroup.Hazewinkel.FunctionalEquation,
+ TauCeti.RingTheory.FormalGroup.Hazewinkel.Integral,
+ TauCeti.RingTheory.FormalGroup.Hazewinkel.LeadingDifference,
+ TauCeti.RingTheory.FormalGroup.Hazewinkel.NSMul,
+ TauCeti.RingTheory.FormalGroup.Height.Basic,
+ TauCeti.RingTheory.FormalGroup.Hom.Basic,
+ TauCeti.RingTheory.FormalGroup.Honda,
+ TauCeti.RingTheory.FormalGroup.LazardRing.Basic,
+ TauCeti.RingTheory.FormalGroup.LazardRing.Hurewicz,
+ TauCeti.RingTheory.FormalGroup.LazardRing.Indecomposable,
+ TauCeti.RingTheory.FormalGroup.LazardRing.Independence,
+ TauCeti.RingTheory.FormalGroup.LazardRing.Localization,
+ TauCeti.RingTheory.FormalGroup.LazardRing.Polynomial,
+ TauCeti.RingTheory.FormalGroup.LeadingDifference,
+ TauCeti.RingTheory.FormalGroup.Logarithm.Basic,
+ TauCeti.RingTheory.FormalGroup.Logarithm.LeadingDifference,
+ TauCeti.RingTheory.FormalGroup.Logarithm.Naturality,
+ TauCeti.RingTheory.FormalGroup.NSMul.BaseChange,
+ TauCeti.RingTheory.FormalGroup.NSMul.Basic,
+ TauCeti.RingTheory.FormalGroup.Obstruction,
+ TauCeti.RingTheory.FormalGroup.Point.Order,
+ TauCeti.RingTheory.FormalGroup.Rescale.Basic,
+ TauCeti.RingTheory.FormalGroup.SymmetricCocycle.Basic,
+ TauCeti.RingTheory.FormalGroup.SymmetricCocycle.Classification,
+ TauCeti.RingTheory.FormalGroup.SymmetricCocycle.SquareZero,
+ TauCeti.RingTheory.FormalGroup.TopNilpotentPoint.Basic,
+ TauCeti.RingTheory.FormalGroup.Typical,
+ TauCeti.RingTheory.FormalGroup.Typical.Lazard,
+ TauCeti.RingTheory.FormalGroup.Typical.Universal,
+ TauCeti.RingTheory.FormalGroup.ZSMul,
+ TauCeti.RingTheory.GradedAlgebra.Homogeneous.Quotient,
+ TauCeti.RingTheory.GradedAlgebra.Nakayama,
+ TauCeti.RingTheory.GradedAlgebra.Quotient,
+ TauCeti.RingTheory.Localization.Defs,
+ TauCeti.RingTheory.MvPolynomial.DualNumber,
+ TauCeti.RingTheory.MvPolynomial.Expand,
+ TauCeti.RingTheory.MvPolynomial.Ideal,
+ TauCeti.RingTheory.MvPolynomial.MonomialOrder,
+ TauCeti.RingTheory.MvPolynomial.Rescale,
+ TauCeti.RingTheory.MvPolynomial.Symmetric.Defs,
+ TauCeti.RingTheory.MvPolynomial.Symmetric.Eval,
+ TauCeti.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem,
+ TauCeti.RingTheory.MvPolynomial.Symmetric.Homogeneous,
+ TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous,
+ TauCeti.RingTheory.MvPowerSeries.Derivative,
+ TauCeti.RingTheory.MvPowerSeries.Dvd,
+ TauCeti.RingTheory.MvPowerSeries.Equiv,
+ TauCeti.RingTheory.MvPowerSeries.Evaluation.Basic,
+ TauCeti.RingTheory.MvPowerSeries.Expand,
+ TauCeti.RingTheory.MvPowerSeries.Order,
+ TauCeti.RingTheory.MvPowerSeries.Primitive.Basic,
+ TauCeti.RingTheory.MvPowerSeries.Rescale,
+ TauCeti.RingTheory.MvPowerSeries.Substitution,
+ TauCeti.RingTheory.MvPowerSeries.Symmetric,
+ TauCeti.RingTheory.PowerSeries.Cartier,
+ TauCeti.RingTheory.PowerSeries.Coordinate.Basic,
+ TauCeti.RingTheory.PowerSeries.Derivative,
+ TauCeti.RingTheory.PowerSeries.Expand,
+ TauCeti.RingTheory.PowerSeries.Primitive,
+ TauCeti.RingTheory.PowerSeries.Substitution]
+P2 constants in union closure: 317, in 18 modules: [P2.Arith,
+ P2.CoordChange,
+ P2.Diag,
+ P2.HazewinkelDiff,
+ P2.HondaInvariant,
+ P2.HondaKatz,
+ P2.HondaReduction,
+ P2.KatzGeneral,
+ P2.Lemma22,
+ P2.LowerBound,
+ P2.Operator,
+ P2.Statements.Basic,
+ P2.Theorem1,
+ P2.Theorem2,
+ P2.Theorem3,
+ P2.Theorem3Reduction,
+ P2.Translation,
+ P2.Valuation]
+fidelity bridge constants in union closure: 168, in 10 modules: [FidelityBridge.Audit,
+ FidelityBridge.Basic,
+ FidelityBridge.Corollaries,
+ FidelityBridge.Extra,
+ FidelityBridge.General,
+ FidelityBridge.Honda,
+ FidelityBridge.Hyp,
+ P2FidelityA.Defs,
+ P2FidelityB.Question,
+ P2FidelityB.Sanity]
+all imported P2 modules: 19 modules, 347 declarations (300 theorems, 10 private names)
+all imported P2 modules: theorems with a trivial/absent proof term: 0
+all imported P2 modules: axiom declarations: []
+all imported P2 modules: declarations whose type or value uses sorryAx: []
+all imported P2 modules: declarations using Lean.ofReduceBool/ofReduceNat: []
+all imported P2 modules: unsafe declarations (0): []
+all imported P2 modules: partial declarations (1): [P2.hzMu._unsafe_rec]
+all imported P2 modules: opaque declarations (0): []
+all imported P2 modules: @[extern] declarations (0): []
+all imported P2 modules: @[implemented_by] declarations (0): []
+all imported P2 modules: closure of all declarations: 32935 constants
+all imported P2 modules: axioms in closure: [Classical.choice, Quot.sound, propext]
+all imported P2 modules: axioms in closure within [Classical.choice, Quot.sound, propext]: true
+all imported P2 modules: sorryAx in closure: false
+all imported P2 modules: native_decide (ofReduceBool/ofReduceNat) in closure: false
+all imported fidelity-bridge modules: 12 modules, 306 declarations (234 theorems, 6 private names)
+all imported fidelity-bridge modules: theorems with a trivial/absent proof term: 0
+all imported fidelity-bridge modules: axiom declarations: []
+all imported fidelity-bridge modules: declarations whose type or value uses sorryAx: []
+all imported fidelity-bridge modules: declarations using Lean.ofReduceBool/ofReduceNat: []
+all imported fidelity-bridge modules: unsafe declarations (0): []
+all imported fidelity-bridge modules: partial declarations (1): [P2FidelityA.mulSeries._unsafe_rec]
+all imported fidelity-bridge modules: opaque declarations (0): []
+all imported fidelity-bridge modules: @[extern] declarations (0): []
+all imported fidelity-bridge modules: @[implemented_by] declarations (0): []
+all imported fidelity-bridge modules: closure of all declarations: 34758 constants
+all imported fidelity-bridge modules: axioms in closure: [Classical.choice, Quot.sound, propext]
+all imported fidelity-bridge modules: axioms in closure within [Classical.choice, Quot.sound, propext]: true
+all imported fidelity-bridge modules: sorryAx in closure: false
+all imported fidelity-bridge modules: native_decide (ofReduceBool/ofReduceNat) in closure: false
+all imported TauCeti modules: 216 modules, 6976 declarations (6445 theorems, 2399 private names)
+all imported TauCeti modules: theorems with a trivial/absent proof term: 0
+all imported TauCeti modules: axiom declarations: []
+all imported TauCeti modules: declarations whose type or value uses sorryAx: []
+all imported TauCeti modules: declarations using Lean.ofReduceBool/ofReduceNat: []
+all imported TauCeti modules: unsafe declarations (0): []
+all imported TauCeti modules: partial declarations (1): [Nat.lah._unsafe_rec]
+all imported TauCeti modules: opaque declarations (0): []
+all imported TauCeti modules: @[extern] declarations (0): []
+all imported TauCeti modules: @[implemented_by] declarations (0): []
+all imported TauCeti modules: closure of all declarations: 59527 constants
+all imported TauCeti modules: axioms in closure: [Classical.choice, Quot.sound, propext]
+all imported TauCeti modules: axioms in closure within [Classical.choice, Quot.sound, propext]: true
+all imported TauCeti modules: sorryAx in closure: false
+all imported TauCeti modules: native_decide (ofReduceBool/ofReduceNat) in closure: false

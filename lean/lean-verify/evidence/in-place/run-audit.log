@@ -1,0 +1,65 @@
+== (0) pins
+P2DIR=<RESEARCH_ROOT>/lean-p2
+FB=<RESEARCH_ROOT>/fidelity-bridge
+TC=<ELAN_HOME>/toolchains/leanprover--lean4---v4.37.0-rc1
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+<RESEARCH_ROOT>/lean-p2: TauCeti 7b5e8b3fe214415f72518501b9849f00d27d83ab (url <RESEARCH_ROOT>/tauceti-src), Mathlib 9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52
+  TauCeti tracked-tree changes: 0
+<RESEARCH_ROOT>/fidelity-bridge: TauCeti 7b5e8b3fe214415f72518501b9849f00d27d83ab (url <RESEARCH_ROOT>/tauceti-src), Mathlib 9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52
+  TauCeti tracked-tree changes: 0
+== (b) build check (replay; fails on any 'declaration uses sorry' and on any error)
+Build completed successfully (18829 jobs).
+Build completed successfully (18863 jobs).
+== (c) source scan (every .lean file of library P2 and of the fidelity bridge; P2WIP excluded: not imported, not a default target)
+# 0 hit(s) in code, 33 file(s) scanned
+set_option lines: 0
+== (d) closure audit
+closure audit: 14 roots, all checks passed
+union closure of all 14 roots: 34094 constants; split: [(Batteries, 147),
+TauCeti constants in union closure: 1518, in 84 TauCeti modules: [TauCeti.Algebra.Algebra.NatCast,
+P2 constants in union closure: 317, in 18 modules: [P2.Arith,
+fidelity bridge constants in union closure: 168, in 10 modules: [FidelityBridge.Audit,
+== (d2) #print axioms of the new corollaries; re-run of the projects' own AxiomAudit files
+'FidelityBridge.A_katzMinQuestion_general_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FidelityBridge.B_Q_general_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FidelityBridge.A_katzMinQuestion_W_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FidelityBridge.B_Q_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FidelityBridge.B_Q_Zp_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean-p2-AxiomAudit: 59 '#print axioms' lines, 59 with exactly [propext, Classical.choice, Quot.sound]; others: 
+fidelity-AxiomAudit: 107 '#print axioms' lines, 106 with exactly [propext, Classical.choice, Quot.sound]; others: 'FidelityBridge.span_ne_top_iff' depends on axioms: [propext, Quot.sound] 
+lean-p2/axiom-audit.log reproduced exactly
+fidelity-bridge/axiom-audit.log reproduced exactly
+== (e) leanexport + nanoda
+export roots: 14
+export: 4163059 lines, sha256 a43f9f9cfe786662f77b971ff88a8d71d586544de5c9ab66e540b51647bdc985
+{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"0b77e12952ad39077d80d8bd6b66d601f225c321","version":"4.37.0-rc1"}}}
+Checked 34684 declarations with no errors
+all 14 roots present in nanoda pp output
+== (n) negative controls
+== all negative controls rejected as required
+== (h) sha256
+nanoda version string: nanoda_bin 0.4.31
+a43f9f9cfe786662f77b971ff88a8d71d586544de5c9ab66e540b51647bdc985  <RESEARCH_ROOT>/lean-verify/out/export/p2.ndjson
+5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe  <ELAN_HOME>/toolchains/leanprover--lean4---v4.37.0-rc1/bin/nanoda_bin
+d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490  <ELAN_HOME>/toolchains/leanprover--lean4---v4.37.0-rc1/bin/lean
+2242a9c340f63af2aab8b8475030e2fcffaa3f24a46ce6851747a797e9e6b429  <ELAN_HOME>/toolchains/leanprover--lean4---v4.37.0-rc1/bin/lake
+4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542  <ELAN_HOME>/toolchains/leanprover--lean4---v4.37.0-rc1/bin/leanexport
+5ec16eaf15dec017177f8a5bb7e496588101fea78c45171729fee99d1a857fcd  <ELAN_HOME>/toolchains/leanprover--lean4---v4.37.0-rc1/lib/lean/libleanshared.so
+a1797403512f9ac8ad1d6a008c2890cfd0dd2c285f4b1894924f1693a0abc7f4  <RESEARCH_ROOT>/lean-verify/AuditLib.lean
+19c8c5cb721088679a643e1bb89b58b9012c46b7abcbae860e59deb830df3eea  <RESEARCH_ROOT>/lean-verify/Audit.lean
+6a46be01fa92dfa3c2bbceebd1efd5b791c8822eb0dfa8c532755a88f8a367f5  <RESEARCH_ROOT>/lean-verify/ExportRoots.lean
+83a17ea693947fb00b5c9e57f409e9e97c2fd2f1317c5ef4a6f1fc42e732a19e  <RESEARCH_ROOT>/lean-verify/CorollariesAxioms.lean
+0ac9b80717d97acd6b77b9582c7d7ccb1fb47fe719dace665757ba68287fb632  <RESEARCH_ROOT>/lean-verify/scripts/leanscan.py
+589f4c24d2d38c9498e0e15810c36067a2908820f6ee8d3099e5dbed7090f10f  <RESEARCH_ROOT>/lean-verify/scripts/controls.sh
+9053dc49edd03a1f431d4c52eea4f16712ce7ea9b5faaaa4d15b1bfa45e26c85  <RESEARCH_ROOT>/lean-verify/scripts/run-audit.sh
+aca78edf1bc10c4f8a5b433a72a011502acf86529a6604a7d25d0cb70cae8e48  <RESEARCH_ROOT>/lean-verify/scripts/nanoda_cfg.sh
+4e34946f89c075ff12b8264eb3092da63866e03fe9ebacf0661868fba3723e88  <RESEARCH_ROOT>/lean-verify/out/nanoda/nanoda.json
+b6cb999e17ed3e3e075754eb65c13603531de7cc12e93e8527455c2475336af1  <RESEARCH_ROOT>/lean-p2/lakefile.toml
+cb7c736cdc2ed31b935ff08588bcc419edd628ee45e1ae346dad4333e8cfe175  <RESEARCH_ROOT>/lean-p2/lake-manifest.json
+009f0151bf5842e563fa1e048570fef0d4bc8d7bd4e3c0816f38ba9a5202dfb2  <RESEARCH_ROOT>/fidelity-bridge/lakefile.toml
+3a4a4c63b04abbfe0177f370c51e0870aa3503905188d0e5b09030198b35cf63  <RESEARCH_ROOT>/fidelity-bridge/lake-manifest.json
+37173b307e8a4754fb49d9a1f0e53c3620c91bb0a810616d094179800ae375f9  <RESEARCH_ROOT>/fidelity-bridge/FidelityBridge/Corollaries.lean
+TauCeti tree: 321cd64fdc393da03b2e6d67338035d67c86def3
+lean-p2 library sources P2/ + P2.lean (sha256 of sorted per-file sha256 list): ce45cf155753ab4f8809cfe1136854e69bf923ebb23fae1d5ad41e3ac6ca940f
+fidelity-bridge sources (FidelityBridge*, P2FidelityA*, P2FidelityB*; same method): 03c9d03638e0c8ca9c12865103e684108edc4a8dc9706e4a132e61b8e5fc8e4c
+== ALL CHECKS PASSED

@@ -1,0 +1,148 @@
+⚠ [18795/18863] Replayed P2FidelityA.Defs
+⚠ [18796/18863] Ran P2FidelityA.Defs:irArts
+⚠ [18797/18863] Replayed P2FidelityA.Sanity
+⚠ [18798/18863] Ran P2FidelityA.Sanity:irArts
+⚠ [18799/18863] Replayed P2FidelityA
+⚠ [18800/18863] Ran P2FidelityA:irArts
+⚠ [18802/18863] Replayed P2FidelityB.Question
+⚠ [18803/18863] Ran P2FidelityB.Question:irArts
+⚠ [18804/18863] Replayed P2FidelityB.Sanity
+⚠ [18805/18863] Ran P2FidelityB.Sanity:irArts
+⚠ [18806/18863] Replayed P2FidelityB
+⚠ [18807/18863] Ran P2FidelityB:irArts
+⚠ [18809/18863] Replayed P2.Arith
+⚠ [18810/18863] Ran P2.Arith:irArts
+⚠ [18811/18863] Replayed P2.Valuation
+⚠ [18812/18863] Ran P2.Valuation:irArts
+⚠ [18813/18863] Replayed P2.Statements.Basic
+⚠ [18814/18863] Ran P2.Statements.Basic:irArts
+⚠ [18815/18863] Replayed P2.LowerBound
+⚠ [18816/18863] Ran P2.LowerBound:irArts
+⚠ [18817/18863] Replayed P2.Diag
+⚠ [18818/18863] Ran P2.Diag:irArts
+⚠ [18819/18863] Replayed P2.Operator
+⚠ [18820/18863] Ran P2.Operator:irArts
+⚠ [18821/18863] Replayed P2.HondaReduction
+⚠ [18822/18863] Ran P2.HondaReduction:irArts
+⚠ [18823/18863] Replayed P2.Translation
+⚠ [18824/18863] Ran P2.Translation:irArts
+⚠ [18825/18863] Replayed P2.Lemma22
+⚠ [18826/18863] Ran P2.Lemma22:irArts
+⚠ [18827/18863] Replayed P2.HondaInvariant
+⚠ [18828/18863] Ran P2.HondaInvariant:irArts
+⚠ [18829/18863] Replayed P2.KatzGeneral
+⚠ [18830/18863] Ran P2.KatzGeneral:irArts
+⚠ [18831/18863] Replayed P2.HondaKatz
+⚠ [18832/18863] Ran P2.HondaKatz:irArts
+⚠ [18833/18863] Replayed P2.Theorem1
+⚠ [18834/18863] Ran P2.Theorem1:irArts
+⚠ [18835/18863] Replayed P2.CoordChange
+⚠ [18836/18863] Ran P2.CoordChange:irArts
+⚠ [18837/18863] Replayed P2.Theorem2
+⚠ [18838/18863] Ran P2.Theorem2:irArts
+⚠ [18839/18863] Replayed P2.HazewinkelDiff
+⚠ [18840/18863] Ran P2.HazewinkelDiff:irArts
+⚠ [18841/18863] Replayed P2.Theorem3Reduction
+⚠ [18842/18863] Ran P2.Theorem3Reduction:irArts
+⚠ [18843/18863] Replayed P2.Theorem3
+⚠ [18844/18863] Ran P2.Theorem3:irArts
+⚠ [18845/18863] Replayed P2
+⚠ [18846/18863] Ran P2:irArts
+⚠ [18847/18863] Replayed FidelityBridge.Basic
+⚠ [18848/18863] Ran FidelityBridge.Basic:irArts
+⚠ [18849/18863] Replayed FidelityBridge.Hyp
+warning: FidelityBridge/Hyp.lean:102:48: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FidelityBridge/Hyp.lean:111:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FidelityBridge/Hyp.lean:111:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FidelityBridge/Hyp.lean:113:10: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FidelityBridge/Hyp.lean:113:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [18850/18863] Ran FidelityBridge.Hyp:irArts
+⚠ [18851/18863] Replayed FidelityBridge.Honda
+warning: FidelityBridge/Honda.lean:50:38: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FidelityBridge/Honda.lean:57:38: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FidelityBridge/Honda.lean:65:39: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FidelityBridge/Honda.lean:70:39: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FidelityBridge/Honda.lean:68:0: automatically included section variable(s) unused in theorem `FidelityBridge.coeff_A_log_zero`:
+  hp
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hp in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FidelityBridge/Honda.lean:290:32: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FidelityBridge/Honda.lean:296:32: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [18852/18863] Ran FidelityBridge.Honda:irArts
+⚠ [18853/18863] Replayed FidelityBridge.General
+warning: FidelityBridge/General.lean:32:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [18854/18863] Ran FidelityBridge.General:irArts
+⚠ [18855/18863] Replayed FidelityBridge.Extra
+warning: FidelityBridge/Extra.lean:31:0: automatically included section variable(s) unused in theorem `FidelityBridge.witt_hyps`:
+  [PerfectRing k p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [PerfectRing k p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FidelityBridge/Extra.lean:56:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: FidelityBridge/Extra.lean:62:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [18856/18863] Ran FidelityBridge.Extra:irArts
+⚠ [18857/18863] Replayed FidelityBridge.Audit
+⚠ [18858/18863] Ran FidelityBridge.Audit:irArts
+⚠ [18859/18863] Replayed FidelityBridge
+⚠ [18860/18863] Ran FidelityBridge:irArts
+⚠ [18862/18863] Replayed FidelityBridge.Corollaries
+⚠ [18863/18863] Ran FidelityBridge.Corollaries:irArts
+Build completed successfully (18863 jobs).
+LAKE_EXIT=0

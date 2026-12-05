@@ -1,0 +1,63 @@
+[2026-12-03T17:55:37Z] W=<CLEANROOM_DIR> repo HEAD 362e271110de851107773f92b60657951664acf6 tree 3bd8a7efd0cbd7ccd90fea99363f1a9d841e4a93
+[2026-12-03T17:55:37Z] == a fresh elan v4.4.0 + leanprover/lean4:v4.37.0-rc1
+[2026-12-03T17:55:37Z] a-elan-download: exit 0, 0 s
+0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2  <CLEANROOM_DIR>/elan-dl/elan.tar.gz
+[2026-12-03T17:55:37Z] a-elan-init: exit 0, 0 s
+elan 4.4.0 (3cc76985a 2026-11-18)
+[2026-12-03T17:56:47Z] a-toolchain: exit 0, 70 s
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490  <CLEANROOM_DIR>/elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/lean
+2242a9c340f63af2aab8b8475030e2fcffaa3f24a46ce6851747a797e9e6b429  <CLEANROOM_DIR>/elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/lake
+4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542  <CLEANROOM_DIR>/elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/leanexport
+5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe  <CLEANROOM_DIR>/elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/nanoda_bin
+5ec16eaf15dec017177f8a5bb7e496588101fea78c45171729fee99d1a857fcd  <CLEANROOM_DIR>/elan/toolchains/leanprover--lean4---v4.37.0-rc1/lib/lean/libleanshared.so
+[2026-12-03T17:56:47Z] == b1 lean-p2: lake exe cache get (official Mathlib cache), trace check, build P2
+[2026-12-03T17:59:47Z] b1-p2-cache-get: exit 0, 180 s
+Still decompressing downloaded files...
+Decompressed 9166 file(s)
+Already decompressed 9166 file(s)
+[2026-12-03T17:59:53Z] b1-p2-nobuild-mathlib: exit 0, 6 s
+All targets up-to-date (18355 jobs).
+[2026-12-03T18:01:08Z] b1-p2-build: exit 0, 75 s
+[2026-12-03T18:01:08Z] lean-p2 root: TauCeti modules built: 216, Mathlib modules built: 0, P2 modules built: 19
+[2026-12-03T18:01:08Z] == b2 fidelity-bridge: NO cache get; everything compiled from source
+[2026-12-03T18:21:27Z] b2-fb-build: exit 0, 1219 s
+[2026-12-03T18:21:27Z] fidelity-bridge root: Mathlib modules built from source: 8749, TauCeti: 216, bridge: 14
+[2026-12-03T18:21:27Z] == b3 manifest pins: every checked-out package at its manifest revision
+lean-p2 TauCeti manifest=7b5e8b3fe214415f72518501b9849f00d27d83ab checkout=7b5e8b3fe214415f72518501b9849f00d27d83ab OK
+lean-p2 mathlib manifest=9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52 checkout=9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52 OK
+lean-p2 plausible manifest=0d8633efc105d6b15b59a8103614ae0291ee8827 checkout=0d8633efc105d6b15b59a8103614ae0291ee8827 OK
+lean-p2 LeanSearchClient manifest=146200e1ecbf7397e361475b5c0905adc5fe0670 checkout=146200e1ecbf7397e361475b5c0905adc5fe0670 OK
+lean-p2 importGraph manifest=cf947504529b8e2ee114e852133d13e4ac923e9b checkout=cf947504529b8e2ee114e852133d13e4ac923e9b OK
+lean-p2 proofwidgets manifest=197b8bdfd8bbfea6dff6ac04170a710b231c3aaa checkout=197b8bdfd8bbfea6dff6ac04170a710b231c3aaa OK
+lean-p2 aesop manifest=637fdbb8689a3387a82568b07355231f892144d7 checkout=637fdbb8689a3387a82568b07355231f892144d7 OK
+lean-p2 Qq manifest=ad0c9f87cfe7b41b93446472004724a1646a22f4 checkout=ad0c9f87cfe7b41b93446472004724a1646a22f4 OK
+lean-p2 batteries manifest=3b21c69529339a002bf23da058d8b9b541d0a785 checkout=3b21c69529339a002bf23da058d8b9b541d0a785 OK
+lean-p2 Cli manifest=c830de39b67d5d447d854a4e390fff9bb0a9c897 checkout=c830de39b67d5d447d854a4e390fff9bb0a9c897 OK
+fidelity-bridge TauCeti manifest=7b5e8b3fe214415f72518501b9849f00d27d83ab checkout=7b5e8b3fe214415f72518501b9849f00d27d83ab OK
+fidelity-bridge mathlib manifest=9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52 checkout=9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52 OK
+fidelity-bridge plausible manifest=0d8633efc105d6b15b59a8103614ae0291ee8827 checkout=0d8633efc105d6b15b59a8103614ae0291ee8827 OK
+fidelity-bridge LeanSearchClient manifest=146200e1ecbf7397e361475b5c0905adc5fe0670 checkout=146200e1ecbf7397e361475b5c0905adc5fe0670 OK
+fidelity-bridge importGraph manifest=cf947504529b8e2ee114e852133d13e4ac923e9b checkout=cf947504529b8e2ee114e852133d13e4ac923e9b OK
+fidelity-bridge proofwidgets manifest=197b8bdfd8bbfea6dff6ac04170a710b231c3aaa checkout=197b8bdfd8bbfea6dff6ac04170a710b231c3aaa OK
+fidelity-bridge aesop manifest=637fdbb8689a3387a82568b07355231f892144d7 checkout=637fdbb8689a3387a82568b07355231f892144d7 OK
+fidelity-bridge Qq manifest=ad0c9f87cfe7b41b93446472004724a1646a22f4 checkout=ad0c9f87cfe7b41b93446472004724a1646a22f4 OK
+fidelity-bridge batteries manifest=3b21c69529339a002bf23da058d8b9b541d0a785 checkout=3b21c69529339a002bf23da058d8b9b541d0a785 OK
+fidelity-bridge Cli manifest=c830de39b67d5d447d854a4e390fff9bb0a9c897 checkout=c830de39b67d5d447d854a4e390fff9bb0a9c897 OK
+[2026-12-03T18:21:27Z] == b4 cached Mathlib oleans (lean-p2 root) vs from-source oleans (fidelity-bridge root)
+mathlib: from-source oleans 8750; byte-identical to cached 8750; different 0; missing in cached root 0
+batteries: from-source oleans 200; byte-identical to cached 200; different 0; missing in cached root 0
+aesop: from-source oleans 132; byte-identical to cached 132; different 0; missing in cached root 0
+Qq: from-source oleans 14; byte-identical to cached 14; different 0; missing in cached root 0
+plausible: from-source oleans 13; byte-identical to cached 13; different 0; missing in cached root 0
+proofwidgets: from-source oleans 27; byte-identical to cached 16; different 0; missing in cached root 11
+importGraph: from-source oleans 53; byte-identical to cached 38; different 0; missing in cached root 15
+LeanSearchClient: from-source oleans 4; byte-identical to cached 4; different 0; missing in cached root 0
+[2026-12-03T18:21:40Z] == c run-audit.sh (repository copy) on the fresh tree
+[2026-12-03T18:24:59Z] c-run-audit: exit 0, 199 s
+== ALL CHECKS PASSED
+[2026-12-03T18:24:59Z] == d #print axioms on the SCOPE.md declarations
+[2026-12-03T18:25:02Z] d-scope-axioms: exit 0, 3 s
+[2026-12-03T18:25:02Z] scope: 64 lines, 63 exactly standard
+[2026-12-03T18:25:02Z] total wall time 1765 s
+== CLEAN-ROOM DONE

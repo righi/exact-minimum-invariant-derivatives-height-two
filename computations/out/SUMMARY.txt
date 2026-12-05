@@ -1,0 +1,11 @@
+SUMMARY s01_arithmetic: 13 PASS, 0 FAIL, 1.2 s   (wall 1.2 s)
+SUMMARY s02_honda_law: 15 PASS, 0 FAIL, 0.8 s   (wall 0.8 s)
+SUMMARY s03_theorem1: 58 PASS, 0 FAIL, 10.5 s   (wall 10.5 s)
+SUMMARY s04_keylemma: 27 PASS, 0 FAIL, 0.4 s   (wall 0.4 s)
+SUMMARY s05_lagrange: 7 PASS, 0 FAIL, 2.6 s   (wall 2.6 s)
+SUMMARY s06_theorem2_examples: 44 PASS, 0 FAIL, 0.6 s   (wall 0.7 s)
+SUMMARY s07_theorem3: 86 PASS, 0 FAIL, 6.5 s   (wall 6.5 s)
+SUMMARY s08_remark61: 10 PASS, 0 FAIL, 4.4 s   (wall 4.4 s)
+SUMMARY s09_hypotheses: 29 PASS, 0 FAIL, 0.2 s   (wall 0.3 s)
+Python 3.14.4
+ALL CHECKS PASSED

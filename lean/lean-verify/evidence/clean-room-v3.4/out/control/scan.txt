@@ -1,0 +1,3 @@
+# 2 hit(s) in code, 1 file(s) scanned
+NegControl.lean:5:axiom:axiom bogus : False
+NegControl.lean:10:sorry:theorem uses_sorry : P2FidelityB.Q_general 4 := sorry

@@ -1,0 +1,30 @@
+==============================================================================
+s08_remark61   (Python 3.14.4)
+==============================================================================
+PASS  Remark 6.1 p=2 phi=s+s^7 n=7: (D_H^n s)(0) = 0, A(n) = 4
+PASS  p=2: X(7,1) = X(7,7) = 7! and (D_H^7 s^7)(0) = 7!, v_2(7!) = 4
+PASS  p=2: coefficient of s^6 in l_H' is 7 (so (L2) fails for H)  [7]
+PASS  Remark 6.1 p=3 phi=s+s^17 n=17: (D_H^n s)(0) = 0, A(n) = 6
+PASS  Remark 6.1 p=5 phi=s+s^49 n=49: ord (D_H^n s)(0) > A(n) = 10  [value 0, ord inf]
+PASS  random coordinates p=2: failure counts per coordinate = [33, 0, 0, 33, 0]  [[33, 0, 0, 33, 0]]
+PASS  p=2: each nonempty failure set is exactly {n <= 200 : n = 1 mod 6, n >= 7}
+      p=2 coordinate 0: t^r(n) fails at 33 orders n <= 200; n mod 2(q-1) in [1]; first [7, 13, 19, 25, 31, 37]
+      p=2 coordinate 1: t^r(n) fails at 0 orders n <= 200; n mod 2(q-1) in []; first []
+      p=2 coordinate 2: t^r(n) fails at 0 orders n <= 200; n mod 2(q-1) in []; first []
+      p=2 coordinate 3: t^r(n) fails at 33 orders n <= 200; n mod 2(q-1) in [1]; first [7, 13, 19, 25, 31, 37]
+      p=2 coordinate 4: t^r(n) fails at 0 orders n <= 200; n mod 2(q-1) in []; first []
+PASS  random coordinates p=3: failure counts per coordinate = [0, 8, 0, 8, 8]  [[0, 8, 0, 8, 8]]
+      p=3 coordinate 0: t^r(n) fails at 0 orders n <= 200; n mod 2(q-1) in []; first []
+      p=3 coordinate 1: t^r(n) fails at 8 orders n <= 200; n mod 2(q-1) in [1, 9]; first [17, 41, 65, 89, 113, 137]
+      p=3 coordinate 2: t^r(n) fails at 0 orders n <= 200; n mod 2(q-1) in []; first []
+      p=3 coordinate 3: t^r(n) fails at 8 orders n <= 200; n mod 2(q-1) in [1, 9]; first [25, 49, 73, 97, 121, 145]
+      p=3 coordinate 4: t^r(n) fails at 8 orders n <= 200; n mod 2(q-1) in [1, 9]; first [25, 49, 73, 97, 121, 145]
+PASS  random coordinates p=5: failure counts per coordinate = [2, 0, 1, 2, 1]  [[2, 0, 1, 2, 1]]
+      p=5 coordinate 0: t^r(n) fails at 2 orders n <= 200; n mod 2(q-1) in [1, 25]; first [49, 169]
+      p=5 coordinate 1: t^r(n) fails at 0 orders n <= 200; n mod 2(q-1) in []; first []
+      p=5 coordinate 2: t^r(n) fails at 1 orders n <= 200; n mod 2(q-1) in [1]; first [97]
+      p=5 coordinate 3: t^r(n) fails at 2 orders n <= 200; n mod 2(q-1) in [1, 25]; first [73, 193]
+      p=5 coordinate 4: t^r(n) fails at 1 orders n <= 200; n mod 2(q-1) in [25]; first [121]
+PASS  random coordinates: every naive failure has r(n) = 1  [[1]]
+------------------------------------------------------------------------------
+SUMMARY s08_remark61: 10 PASS, 0 FAIL, 4.4 s

@@ -1,0 +1,52 @@
+[2026-12-03T07:28:05Z] WORKDIR=<VERIFY_DIR> SRC_P2=<RESEARCH_ROOT>/lean-p2 SRC_FB=<RESEARCH_ROOT>/fidelity-bridge
+[2026-12-03T07:28:05Z] == 0 fresh clone of TauCeti from GitHub
+[2026-12-03T07:29:36Z] 0-clone: exit 0, 91 s
+[2026-12-03T07:29:37Z] TauCeti HEAD 7b5e8b3fe214415f72518501b9849f00d27d83ab, tree 321cd64fdc393da03b2e6d67338035d67c86def3 (matches the audited local clone)
+[2026-12-03T07:29:37Z] == 1 fresh copy of the sources (no .lake)
+8c8
+< git = "<RESEARCH_ROOT>/tauceti-src"
+---
+> git = "<VERIFY_DIR>/tauceti-src"
+15c15
+<    "url": "<RESEARCH_ROOT>/tauceti-src"
+---
+>    "url": "<VERIFY_DIR>/tauceti-src"
+24c24
+<    "url": "<RESEARCH_ROOT>/tauceti-src"
+---
+>    "url": "<VERIFY_DIR>/tauceti-src"
+[2026-12-03T07:29:37Z] == a fresh elan + leanprover/lean4:v4.37.0-rc1
+[2026-12-03T07:29:38Z] a-elan-download: exit 0, 1 s
+0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2  <VERIFY_DIR>/elan-dl/elan.tar.gz
+[2026-12-03T07:30:43Z] a-toolchain: exit 0, 65 s
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+[2026-12-03T07:30:43Z] == b lake exe cache get + build (both Lake roots)
+[2026-12-03T07:32:37Z] b-lean-p2-cache-get: exit 0, 114 s
+Decompressed 9166 file(s)
+Already decompressed 9166 file(s)
+[2026-12-03T07:34:03Z] b-fidelity-bridge-cache-get: exit 0, 86 s
+Decompressed 8967 already-cached file(s)
+Completed successfully in 13536 ms!
+[2026-12-03T07:35:20Z] b-lean-p2-build: exit 0, 77 s
+[2026-12-03T07:36:55Z] b-fb-build: exit 0, 95 s
+Build completed successfully (18829 jobs).
+Build completed successfully (18863 jobs).
+[2026-12-03T07:36:55Z] TauCeti modules compiled from source in the fresh build: 216 (lean-p2 root), 216 (fidelity-bridge root)
+[2026-12-03T07:36:55Z] P2 / bridge modules compiled: 19 / 14
+[2026-12-03T07:36:55Z] == c audit (scripts/run-audit.sh on the fresh tree)
+[2026-12-03T07:38:50Z] c-run-audit: exit 0, 115 s
+== ALL CHECKS PASSED
+[2026-12-03T07:38:50Z] == h comparison with the in-place run (<RESEARCH_ROOT>/lean-verify/out)
+export: clean=a43f9f9cfe786662f77b971ff88a8d71d586544de5c9ab66e540b51647bdc985 in-place=a43f9f9cfe786662f77b971ff88a8d71d586544de5c9ab66e540b51647bdc985 SAME
+lean-p2 library sources clean=ce45cf155753ab4f8809cfe1136854e69bf923ebb23fae1d5ad41e3ac6ca940f in-place=ce45cf155753ab4f8809cfe1136854e69bf923ebb23fae1d5ad41e3ac6ca940f SAME
+fidelity-bridge sources clean=03c9d03638e0c8ca9c12865103e684108edc4a8dc9706e4a132e61b8e5fc8e4c in-place=03c9d03638e0c8ca9c12865103e684108edc4a8dc9706e4a132e61b8e5fc8e4c SAME
+TauCeti tree clean=321cd64fdc393da03b2e6d67338035d67c86def3 in-place=321cd64fdc393da03b2e6d67338035d67c86def3 SAME
+nanoda (clean): Checked 34684 declarations with no errors
+nanoda (in-place): Checked 34684 declarations with no errors
+lean: fresh d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490 user-toolchain d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490
+nanoda_bin: fresh 5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe user-toolchain 5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe
+leanexport: fresh 4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542 user-toolchain 4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542
+[2026-12-03T07:38:50Z] total wall time: 645 s
+[2026-12-03T07:38:50Z] == s evidence -> <RESEARCH_ROOT>/lean-verify/out-clean
+deleted <VERIFY_DIR>
+== CLEAN-ROOM REPRODUCTION PASSED

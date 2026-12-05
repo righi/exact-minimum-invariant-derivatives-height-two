@@ -1,0 +1,47 @@
+{
+  "doi": "10.5281/zenodo.24875317",
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "title": "The exact minimum valuation of invariant derivatives on formal groups of height two",
+    "creators": [
+      {
+        "name": "Righi, Michael Amor",
+        "orcid": "0009-0006-3170-9540"
+      }
+    ],
+    "description": "<p>Let F be a one-dimensional formal group law over a p-torsion-free Z<sub>(p)</sub>-algebra R with pR &ne; R, D its normalised invariant derivation, and q = p<sup>2</sup>. <b>Prior work.</b> Alderliefste (Hexagon preprint hexagon:2611.00938, Theorem B, public since Version 1 of 23 November 2026) proved that if [p]<sub>F</sub> &isin; pR[[t]] + t<sup>q</sup>R[[t]], then ord<sub>p</sub> (D<sup>n</sup>f)(0) &ge; A(n) = &lceil;np/(p<sup>2</sup>&minus;1)&rceil; &minus; 1 for every integral f; for Lubin&ndash;Tate groups over unramified bases, including the Honda group, this lower bound already follows from Bannai and Kobayashi (Ann. Inst. Fourier 66, 2016, Props. 3.3 and 3.5). Every version of Alderliefste's preprint (23 November, 24 November and 3 December 2026) states that the exact minimum over integral f is not determined.</p><p><b>This paper.</b> If in addition the t<sup>q</sup>-coefficient a<sub>q</sub> of [p]<sub>F</sub> is a unit mod p, we prove that the lower bound is attained: the minimum over integral f of ord<sub>p</sub> (D<sup>n</sup>f)(0) is exactly A(n) for every n &ge; 1 and every prime p. The minimisers are explicit: t<sup>r(n)</sup> for the Honda group and &psi;<sup>r(n)</sup> in general, with &psi; built from Cartier p-typification, and the normalised values satisfy the unit law U(n) &equiv; (&minus;a<sub>q</sub>)<sup>j(n)</sup> r(n)!/p<sup>&lfloor;r(n)/p&rfloor;</sup> (mod p). This covers every formal group law of exact height two over W(k), k perfect, and answers at height two the exact-minimum question left open by Alderliefste; it says nothing new about height h &ge; 3. As a corollary, Katz's bound &lfloor;np/(p<sup>2</sup>&minus;1)&rfloor; is the exact minimum over integral functions exactly when (p<sup>2</sup>&minus;1) &#8740; n, and is one too large at every multiple of p<sup>2</sup>&minus;1.</p><p><b>Status:</b> version 3.5, preprint, not peer reviewed; no human expert has reviewed the mathematics or the formalisation. Written with substantial AI assistance (Anthropic Claude models, under the author's direction); see &sect;10 of the paper, which also states the author's responsibility for the content.</p><p><b>Formal verification (exact scope):</b> Theorems 1 and 2 (except the clauses listed in Table 1 of &sect;9.1) and the exact-minimum claim of Theorem 3 are machine-checked in Lean 4 with Mathlib and TauCeti (Lean declarations P2.theorem1Honda, P2.theorem2, P2.theorem3; axioms propext, Classical.choice, Quot.sound only; re-checked by the nanoda kernel; clean-room rebuild, including Mathlib compiled from source). The Lean statement of Theorem 3 asserts only that some f attains the minimum. Not formalised: Theorem 3(1) (the &lceil;k/2&rceil; bound), the explicit witness &psi;<sup>r(n)</sup>, the unit law of Theorem 3, Corollary 1, Corollary 6.0 and &sect;6.3, among others; Table 1 classifies every numbered statement. The manuscript as a whole is not formally verified.</p><p>The archive contains the paper (LaTeX source and PDF, CC BY 4.0), the Lean 4 sources and audit tooling with evidence logs, the exact-arithmetic computations package (Apache-2.0), and the verification record.</p>",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "formal groups",
+      "height two",
+      "invariant derivation",
+      "p-adic valuation",
+      "Katz congruences",
+      "Honda formal group",
+      "p-typification",
+      "Lubin-Tate",
+      "Lean 4",
+      "formal verification"
+    ],
+    "version": "3.5",
+    "language": "eng",
+    "notes": "Preprint, not peer reviewed. AI-assisted (see paper section 10). Lean code and computations are Apache-2.0; the paper is CC BY 4.0. TauCeti and Mathlib (Apache-2.0) are build-time dependencies and are not included. The lower bound A(n) is Theorem B of Alderliefste, hexagon:2611.00938 (Version 1, 23 November 2026); this work proves that it is attained.",
+    "publication_date": "2026-12-05",
+    "related_identifiers": [
+      {
+        "identifier": "https://hexagonmath.org/2611.00938",
+        "relation": "references",
+        "resource_type": "publication-preprint",
+        "scheme": "url"
+      },
+      {
+        "identifier": "10.5802/aif.3018",
+        "relation": "references",
+        "resource_type": "publication-article",
+        "scheme": "doi"
+      }
+    ]
+  }
+}

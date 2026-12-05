@@ -1,0 +1,13 @@
+./Plausible.olean
+./Plausible/Arbitrary.olean
+./Plausible/ArbitraryFueled.olean
+./Plausible/Attr.olean
+./Plausible/DeriveArbitrary.olean
+./Plausible/DeriveShrinkable.olean
+./Plausible/Functions.olean
+./Plausible/Gen.olean
+./Plausible/Random.olean
+./Plausible/Sampleable.olean
+./Plausible/Shrinkable.olean
+./Plausible/Tactic.olean
+./Plausible/Testable.olean

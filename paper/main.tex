@@ -1,0 +1,1254 @@
+% main.tex -- "The exact minimum valuation of invariant derivatives on formal groups of height two"
+%   Version 3.5. This file is the source of record. It supersedes the Markdown source of
+%   draft v3.4.1 (proof-v3.4.1.md, sha256
+%   32a56d1b4914880546f8daf4e44d45df5b1d4f37b02870b5bf8e07d237ae9227); no mathematical
+%   statement or proof was changed in v3.5 (see Appendix A.1).
+% Author: Michael Amor Righi (ORCID 0009-0006-3170-9540).
+% Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+% Build: latexmk -pdf main.tex   (needs refs.bib and p2refs.bst in this directory)
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{enumitem}
+\usepackage{array,longtable,booktabs}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\emergencystretch=3em
+\raggedbottom
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+
+% ---------------------------------------------------------------
+% Named statements.  The manuscript numbers its statements by hand
+% (Lemma 2.1', Key Lemma 3.1, Corollary 6.0, Remark 6.1 after
+% Lemma 6.2, ...), so the number is part of the name and no LaTeX
+% counter is used.  Bodies are upright, as in the manuscript.
+%   \begin{stmt}{Lemma 2.1}[the operator identity for $G_2$] ... \end{stmt}
+% ---------------------------------------------------------------
+\newtheoremstyle{p2named}{\topsep}{\topsep}{\normalfont}{0pt}{\bfseries}{.}{ }%
+  {#1\thmnote{ (#3)}}
+\theoremstyle{p2named}
+\newcommand{\stmtname}{}
+\newtheorem*{stmtinner}{\stmtname}
+\newenvironment{stmt}[1]{\renewcommand{\stmtname}{#1}\stmtinner}{\endstmtinner}
+
+% ---------------------------------------------------------------
+% Notation
+% ---------------------------------------------------------------
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\Zpl}{\mathbb{Z}_{(p)}}           % Z_(p), the localisation
+\newcommand{\Zpc}{\mathbb{Z}_{p}}             % Z_p, the completion
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\End}{End}
+% Lean identifiers: typewriter, with a permitted line break after each
+% underscore (long names in narrow table columns).
+% File names: the same, with breaks also permitted after "/", "." and "-".
+\newcommand{\leanus}{\textunderscore\penalty0\hskip0pt\relax}
+\ExplSyntaxOn
+\tl_new:N \l__ptwo_id_tl
+\cs_new_protected:Npn \__ptwo_breakable:nn #1#2
+  {
+    \group_begin:
+    \ttfamily
+    \tl_set:Nn \l__ptwo_id_tl {#2}
+    \clist_map_inline:nn {#1}
+      { \tl_replace_all:Nnn \l__ptwo_id_tl {##1} { ##1 \penalty 0 \hskip 0pt \scan_stop: } }
+    \cs_set_eq:NN \_ \leanus
+    \tl_use:N \l__ptwo_id_tl
+    \group_end:
+  }
+\NewDocumentCommand \lean { m } { \__ptwo_breakable:nn { . } {#1} }
+\NewDocumentCommand \file { m } { \__ptwo_breakable:nn { /, ., - } {#1} }
+\ExplSyntaxOff
+
+% Release data. \releasedate is the date of this version; set it to the posting date when posting.
+\newcommand{\releasedate}{5 December 2026}
+\newcommand{\archivedoi}{10.5281/zenodo.24875317}
+\hypersetup{pdftitle={The exact minimum valuation of invariant derivatives on formal groups of height two},pdfauthor={Michael Amor Righi}}
+
+\title[Exact minimum valuation of invariant derivatives at height two]{The exact minimum valuation of invariant derivatives on formal groups of height two}
+\author{Michael Amor Righi}
+\email{michael@righi.me}
+\urladdr{https://orcid.org/0009-0006-3170-9540 (ORCID iD 0009-0006-3170-9540)}
+\thanks{Written with substantial AI assistance; see \S10. No human expert has reviewed the mathematics, and the paper has not been peer reviewed. The mathematics, computations and formalisation were generated and verified by AI agents under human direction.}
+\thanks{\copyright\ 2026 Michael Amor Righi. The text is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0), \url{https://creativecommons.org/licenses/by/4.0/}. The Lean formalisation and the computations package are licensed under Apache-2.0. Archive (paper, Lean sources, computations, verification record): \url{https://doi.org/\archivedoi}.}
+\date{Version 3.5 --- \releasedate. Preprint, not peer reviewed.}
+\keywords{formal groups, height two, invariant derivation, $p$-adic valuation, Katz congruences, $p$-typification, Lean formalisation}
+
+\makeatletter
+\def\@bibtitlestyle{\section*{\refname}%
+  Bibliographic details marked $^\dagger$ were taken from the reference list of \cite{Al} or from our novelty report and have \textbf{not} been checked against the published version. ``Read'' status is stated where relevant.\par
+  \raggedright}
+\makeatother
+
+\begin{document}
+% Print every entry of refs.bib in database (= manuscript) order.
+\nocite{*}
+
+\begin{abstract}
+Let $F$ be a one-dimensional formal group law of height two over a $p$-torsion-free $\Zpl$-algebra $R$ with $pR\neq R$, let $D$ be its normalised invariant derivation, and put $q=p^2$. Katz (1977) stated that $\ord_p (D^nf)(0)\geq\lfloor np/(p^2-1)\rfloor$ for functions $f$ satisfying a trace condition, as part of a theory of Galois measures whose proofs appeared later. The lower bound for \emph{all} integral $f$ is due to Alderliefste \cite[Thm~B]{Al}, in the first version of his preprint (23 November 2026): under a mild condition on $[p]_F$, every integral $f$ satisfies $\ord_p (D^nf)(0)\geq A(n):=\lceil np/(p^2-1)\rceil-1$. For Lubin--Tate groups over unramified bases, including the Honda group, this lower bound already follows from results of Bannai and Kobayashi \cite{BK}, as \cite{Al} notes (Remark~2.7). Every version of \cite{Al} states that the exact minimum over integral $f$ is not determined. \cite{Al} poses that question at every height $h$; this paper answers it at height two only.
+
+We prove that the lower bound $A(n)$ is attained, so that it is the exact minimum, for every $n\geq 1$ and every prime $p$. The lower bound is not ours. What is new is equality at every order, the explicit minimisers, the unit law for the normalised values, and the resulting characterisation of the orders at which Katz's bound is exact.
+\begin{itemize}
+\item For the Honda formal group the minimum is attained at $f=t^{r(n)}$, where $r(n)\in[1,q-1]$ and $r(n)\equiv n\pmod{q-1}$.
+\item More generally, the same holds for every formal group law over a $p$-torsion-free $\Zpl$-algebra $R$ with $pR\neq R$ whose multiplication by $p$ satisfies $[p]_F\in pR[[t]]+t^qR[[t]]$ and whose $t^q$-coefficient $a_q$ is a unit mod $p$. Over $W(k)$, $k$ perfect of characteristic $p$, this class is exactly the formal groups of exact height two. In this generality the witness is $\psi^{r(n)}$, where $\psi$ is an explicit integral coordinate built from Cartier's $p$-typification. We give an example showing that $t^{r(n)}$ in an arbitrary coordinate need not be a witness.
+\end{itemize}
+
+The normalised values satisfy the unit law $(D^n\psi^{r(n)})(0)/p^{A(n)}\equiv(-a_q)^{j(n)}\, r(n)!/p^{\lfloor r(n)/p\rfloor}\pmod p$, where $j(n)=(n-r(n))/(q-1)$. This is an analogue, for all integral functions, of the period-$(p^2-1)$ congruences of Katz (1977, 1981) for functions with the trace condition, and of Chellali's refinement (1990) of Katz's congruences for Bernoulli--Hurwitz numbers. The congruence itself needs only the condition on $[p]_F$. The unit hypothesis on $a_q$ is used only to show that the normalised value is nonzero mod $p$, and the weaker hypothesis that $a_q$ is not nilpotent in $R/pR$ already gives the exact minimum at every $n$.
+
+As a corollary, the minimum over integral functions equals Katz's bound $\lfloor np/(p^2-1)\rfloor$ exactly when $(p^2-1)\nmid n$. At every multiple of $p^2-1$ the minimum is one less than Katz's bound, so Katz's bound fails there for some integral $f$. (At those orders the value $\lfloor np/(p^2-1)\rfloor$ is still attained by some integral functions, for example $p\cdot t^{q-1}$ for the Honda group, but it is not the minimum.)
+
+The proof uses one known operator identity, $D^q=p^p u_0 D+p^{p+1} w \Delta_q$ (for Katz's groups $G(\alpha)$, due to Katz in congruence form \cite[(3.17)--(3.18)]{K81} and reproduced in exact form by Chellali; \cite{Al} in general), together with a new cancellation lemma at a small set of ``tie'' orders. The ties are the integral-function counterpart of the exceptional residue classes in Katz's congruences.
+\end{abstract}
+
+\maketitle
+
+\noindent\textbf{Michael Amor Righi} (research direction), with substantial AI assistance; see \S10.
+
+\medskip
+\noindent\emph{Version 3.5, \releasedate. \textbf{Preprint, not peer reviewed.} No human expert has reviewed the mathematics or the formalisation; every check so far was made by AI referees, by machine computation and by formal verification in Lean. See the Verification record (Appendix~A) for what has been checked and how, and \S9.1 for exactly what is formally verified. The paper, the Lean sources, the computations package and the verification record are archived together at \url{https://doi.org/\archivedoi}. Every numerical claim in \S\S1--9 is reproduced by the computations package described in \S7, except the $p=3$ count in Remark~4.3, which comes from an AI referee's script (Appendix~A).}
+
+\section{Introduction}
+
+\subsection{Katz's question}
+
+Let $p$ be a prime, $R$ a $p$-torsion-free $\Zpl$-algebra with $pR\neq R$, and $F$ a one-parameter commutative formal group law over $R$. (Katz works over $p$-adic rings. Our results are proved exactly for the class just named, which neither contains nor is contained in the class of $p$-adic rings: it includes non-complete rings such as $\Zpl$ and excludes rings with $p$-torsion.) Its normalised invariant derivation is $D=v(t)\,d/dt$, where $v(t)=\partial_2F(t,0)$. Katz opened his 1977 paper \cite[\S I]{K77} by asking two questions about the numbers $c(n)=(D^nf)(0)$, $f\in R[[t]]$:
+\begin{enumerate}[label=\arabic*.]
+\item which explicit function $\varphi(n)$ satisfies $\ord c(n)\geq\varphi(n)$;
+\item which congruences hold among the normalised numbers $c(n)/p^{\varphi(n)}$.
+\end{enumerate}
+
+At height two, over an unramified base and for functions whose translates by $\ker[p]$ sum to zero (the \emph{trace condition}), Katz stated $\ord c(n)\geq\lfloor np/(p^2-1)\rfloor$ \cite[\S V, Lemma~1 and Cor.~2, pp.~62--63]{K77}, together with period-$(p^2-1)$ congruences for the normalised numbers \cite[\S V, Lemma~2 and Cor.~3, p.~63]{K77}. These came as consequences of a theory of Galois measures announced in \cite{K77}. Katz proved the bound and congruences for his groups $G(\alpha)$, $[p](X)=pX+\alpha X^{p^2}$ with $\alpha$ a unit, in \cite[Main Thm~3.11]{K81} (reproduced, with proofs, in \cite[Prop.~2.6, Thm~2.7]{Ch}), and Berger \cite{Be} has proved the Galois-measure results announced in \cite{K77} for all height-two formal groups over unramified bases (including Katz's Lemmas 1 and 2, \cite[Remark~1.7]{Be}). Chellali \cite[Thm~1.1]{Ch} refined Katz's congruences for the Bernoulli--Hurwitz numbers of a CM elliptic curve at an inert prime $p\geq 3$; for that one function he removed Katz's exceptional residue classes (\S8.2).
+
+Alderliefste \cite[Thm~B]{Al} proved a bound for \textbf{all} integral $f$, in the first version of his preprint (Hexagon, 23 November 2026); the statement is unchanged in the later versions. If $F$ satisfies
+\[
+\text{(H2)}\quad [p]_F(t)\in pR[[t]]+t^qR[[t]],\quad q=p^2,
+\]
+then for every $f\in R[[t]]$ and every $n\geq 1$,
+\[
+\ord_p (D^nf)(0)\geq a_2(n)=\max\Bigl(\sum_{i\geq 0}\lfloor n/p^{2i+1}\rfloor,\ \lceil np/(p^2-1)\rceil-1,\ 0\Bigr)\quad\text{\cite[Thm~B]{Al}}.
+\]
+
+(\cite[Thm~B]{Al} is the height-two case of \cite[Thm~A]{Al}, which gives a bound $a_h(n)$ at every height $h$.)
+
+Here $a_2(n)=\lceil np/(p^2-1)\rceil-1$ for $n\geq 1$ (Remark~2.5 below). For Lubin--Tate groups over unramified bases, in particular for the Honda group, the bound $\lceil np/(p^2-1)\rceil-1$ on the values $(D^nf)(0)$ was known before \cite{Al}: it follows from \cite[Props.~3.3 and~3.5]{BK}, as \cite[\S1.4]{Al} itself notes (Remark~2.7 below). So Katz's bound holds for every integral $f$ except possibly at multiples of $p^2-1$, where it can fail by one; \cite{Al} shows that it does fail at $n=p^2-1$. The exact minimum over integral $f$ has been recorded as open in print since the first version of \cite{Al} (23 November 2026). In each of its three versions, \S1.6 names ``the exact minimum of $v_p((D^nf)(0))$ over integral $f$ at every order $n$'' first among the things not proved, and \S6 opens with the sentence ``The exact minimum of $v_p((D^nf)(0))$ over integral $f$, for each order $n$, is not determined.'' The page of each passage in each version is given in \S8.1.
+
+\textbf{Scope.} \cite{Al} poses this question for formal groups of every height $h$, with the bound $a_h(n)$ of its Theorem~A in place of $a_2(n)$. \textbf{This paper answers the height-two case only.} For $h\geq 3$, \cite[\S1.6, \S6]{Al} shows that the minimum is \emph{not} $a_h(n)$ at some orders: its recursion (Prop.~3.1 there) gives a valid lower bound that strictly exceeds $a_h(n)$ at some orders, the first for $p=2$, $h=3$ being $n=9$, where the recursion gives~7 and $a_3(9)=6$. We have not re-checked that computation, and we say nothing new about $h\geq 3$ (\S9).
+
+At height two, three questions are natural:
+\begin{itemize}
+\item \textbf{(a)} Is the minimum over $f\in R[[t]]$ of $\ord_p (D^nf)(0)$ equal to $a_2(n)$ at every order $n$?
+\item \textbf{(b)} What are the normalised values at a minimiser?
+\item \textbf{(c)} Do the answers hold for every formal group of exact height two over $W(k)$?
+\end{itemize}
+
+\subsection{Results}
+
+\textbf{What this paper adds.} The lower bound $\ord_p(D^nf)(0)\ge A(n)$ for every integral $f$ is \cite[Thm~B]{Al} (and, for Lubin--Tate groups over unramified bases, follows from \cite{BK}); our Lemma~2.3 reproves it only to keep the paper self-contained. Our contribution is the matching upper bound. For every $n\ge1$ we prove that the minimum equals $A(n)$ and is attained (Theorems 1 and~3), with explicit minimisers $t^{r(n)}$ for the Honda group and $\psi^{r(n)}$ in general, a unit law for the normalised values at these minimisers, and, as a consequence, the characterisation of the orders at which Katz's bound is the exact minimum (Corollary~1).
+
+Throughout, $q=p^2$ and
+\[
+A(n)=\lceil np/(p^2-1)\rceil-1\quad(n\geq 1),\qquad A(0)=0.
+\]
+For $n\geq 1$, $r(n)$ is the unique integer with $1\leq r(n)\leq q-1$ and $r(n)\equiv n\pmod{q-1}$, and $j(n)=(n-r(n))/(q-1)$.
+
+\begin{stmt}{Theorem 1}[Honda group]
+For the Honda formal group $G_2$ (logarithm $\sum_k t^{q^k}/p^k$), over any $p$-torsion-free $\Zpl$-algebra $R$ with $pR\neq R$:
+\begin{itemize}
+\item (a) $\min_f \ord_p (D^nf)(0)=A(n)=a_2(n)$, attained at $f=t^{r(n)}$;
+\item (b) $(D^nt^{r(n)})(0)=p^{A(n)}U(n)$ with $U(n)\equiv(-1)^{j(n)}\, r(n)!/p^{\lfloor r(n)/p\rfloor}\pmod{pR}$.
+\end{itemize}
+\end{stmt}
+
+\begin{stmt}{Corollary 1}
+For every $F$ covered by Theorem~1 or Theorem~3, the minimum of $\ord_p (D^nf)(0)$ over integral $f$ is:
+\begin{itemize}
+\item $\lfloor np/(p^2-1)\rfloor$ if $(p^2-1)\nmid n$, so Katz's bound is the exact minimum;
+\item $np/(p^2-1)-1$ if $(p^2-1)\mid n$, one less than Katz's bound, at \textbf{every} such $n$. (Katz's value is still attained at these $n$, e.g.\ by $p$ times a minimiser, but it is not the minimum.)
+\end{itemize}
+\end{stmt}
+
+\begin{stmt}{Theorem 2}[a class with a good coordinate]
+Let $R$ be a $p$-torsion-free $\Zpl$-algebra with $pR\neq R$, and suppose $F$ over $R$ satisfies (H2), $\bar a_q\in(R/pR)^\times$, and $\ell_F'\in 1+pR[[t]]$. Then (a) holds, with witness $z^{r(n)}$ in an explicit integral coordinate $z$, and $U(n)\equiv(-a_q)^{j(n)}\, r(n)!/p^{\lfloor r(n)/p\rfloor}\pmod p$.
+\end{stmt}
+
+\begin{stmt}{Theorem 3}[full answer to (c)]
+Let $R$ be a $p$-torsion-free $\Zpl$-algebra with $pR\neq R$, and suppose $F$ over $R$ satisfies (H2) and $\bar a_q\in(R/pR)^\times$. In particular this covers every formal group law of exact height two over $W(k)$, $k$ perfect of characteristic $p$ (Corollary~6.0). Then:
+\begin{itemize}
+\item $\min_f \ord_p (D^nf)(0)=A(n)$ for every $n\geq 1$;
+\item the minimum is attained at $\psi^{r(n)}$, where $\psi=\theta+\ell_p\theta^p$ and $\theta$ is Cartier's $p$-typification;
+\item $U(n)\equiv(-a_q)^{j(n)}\, r(n)!/p^{\lfloor r(n)/p\rfloor}\pmod p$.
+\end{itemize}
+The witness $t^{r(n)}$ in the given coordinate can fail (Remark~6.1).
+\end{stmt}
+
+\begin{stmt}{Proposition 6.5}[the role of the unit hypothesis; \S6.3]
+Suppose only that $F$ satisfies (H2).
+\begin{itemize}
+\item The congruence $U(n)\equiv(-a_q)^{j(n)}\, r(n)!/p^{\lfloor r(n)/p\rfloor}\pmod{pR}$ still holds.
+\item If $\bar a_q$ is not nilpotent in $R/pR$, then $\min_f \ord_p (D^nf)(0)=A(n)$ for every $n\geq 1$, attained at $\psi^{r(n)}$.
+\item If $a_q\in pR$, then the minimum at $n=q$ is at least $A(q)+1$.
+\end{itemize}
+\end{stmt}
+
+Over $W(k)$ this shows that the minimum equals $A(n)$ at every $n$ exactly when $F$ has exact height two (Remark~6.6). Over a general $R$ the unit hypothesis is not necessary. Whether non-nilpotence is necessary is open; the nilpotent examples we computed all fail. (H2) cannot be replaced by ``exact height two modulo a uniformiser'' (Remark~6.7).
+
+\subsection{What is new and what is not}
+
+\textbf{Known (not claimed).}
+\begin{itemize}
+\item Katz's bound $\ord_p (D^nf)(0)\geq\lfloor np/(p^2-1)\rfloor$ for functions with the trace condition, at height two over an unramified base \cite[\S V, Lemma~1 and Cor.~2]{K77}, proved for the groups $G(\alpha)$ in \cite[Main Thm~3.11]{K81} (reproduced in \cite[Prop.~2.6]{Ch}).
+\item The lower bound $a_2(n)=A(n)$ for \textbf{every} integral $f$ under (H2) \cite[Thm~B]{Al}, public since Version~1 of \cite{Al} (23 November 2026) (the height-two case of \cite[Thm~A]{Al}, proved via \cite[Prop.~3.1]{Al}); our Lemma~2.3 reproves it. For the Honda group, and more generally for Lubin--Tate groups over unramified bases, the bound on the values $(D^nf)(0)$ is older: it follows from \cite[Props.~3.3 and~3.5]{BK} (Remark~2.7; \cite[\S1.4]{Al} says the same). Also from \cite{Al}: sharpness at $n=q-1$ and at the powers of $p$ \cite[Thm~A(1), (2)]{Al}, and failure of Katz's bound at $n=p^2-1$ \cite[Thm~B]{Al}.
+\item The period-$(p^2-1)$ congruences for the normalised numbers of trace-zero functions: Katz \cite[\S V, Lemma~2 and Cor.~3(2)]{K77}, proved for $G(\alpha)$ in \cite[Main Thm~3.11]{K81} and reproduced as \cite[Thm~2.7]{Ch} (with the exceptional classes still present in (2.7.3)). Chellali's refinement for the Bernoulli--Hurwitz numbers \cite[Thm~1.1]{Ch}, reproved by Bannai--Kobayashi \cite[Thm~5.8]{BK}, who also prove a congruence for arbitrary integral $\varphi$ \cite[Prop.~5.3(ii)]{BK}.
+\item The operator identity $D^q=p^p u_0 D+p^{p+1} w\Delta_q$. For $G(\alpha)$ it is Katz's. Katz states it as a congruence, $D^{p^2}\equiv c\cdot p^pD\pmod{p^{p+1}}$ with $c$ a unit, in the $p$-adically completed algebra of invariant differential operators, so for all $f$ \cite[(2.5.3), p.~670; (3.17)--(3.18), p.~675]{K81}. The exact form $D(p^2)=D^{p^2}/(p^2)!+\theta D$ with $p\theta\equiv\alpha\pmod{p^2}$, which is our Lemma~2.1$'$, is reproduced in \cite[Prop.~2.3, (2.3.2) at $n=1$, and (2.16)--(2.18)]{Ch} (Chellali credits \cite{K81}). Under (H2) in general it is \cite[(1) and Prop.~3.1]{Al}. The GRH workbook \cite[Ch.~15, Problems 15.4.3--15.4.4]{WB} has the identity $D^q=p^p \varepsilon(D+p\Delta_q)$, $\varepsilon=q!/p^{p+1}$, for the lemniscate formal group in a suitable parameter; this is our Lemma~2.1$'$ with $pb=-1$, not literally Lemma~2.1 (for which $pb=+1$); a closely related form, $\varphi\psi_q(f)-\lambda D^{q-1}f\in O_{\mathbb{C}_p}[[Z]]$, is \cite[Prop.~6.1.2]{AB24}, itself ``inspired by computations of Katz''; its character-side form is \cite[\S V, Lemma~2]{K77}.
+\item The exponential formula (I4), $\sum_j \Delta_j u^j=\exp(\ell(u)D)$: \cite[Cor.~1.8]{K81}; \cite[Prop.~2.1]{Ch} (with a different proof).
+\item The tie classes, in different terminology. Claim~2.4(ii) is the integral-function ($\lceil\cdot\rceil-1$) analogue of the exponent comparison in the proof of \cite[(2.7.3)]{Ch}, which is \cite[Lemma~3.13, p.~674]{K81}, as Chellali notes. The Katz--Chellali exceptional classes are $\{0,p,2p,\ldots,(p-1)p\}$ mod $(p^2-1)$; our tie classes are $T=\{1,p,2p,\ldots,(p-1)p\}$. The two sets differ only in 0 versus 1, because $\lfloor np/(p^2-1)\rfloor$ and $\lceil np/(p^2-1)\rceil-1$ jump at classes that differ there.
+\item The classical inputs: integrality of the Honda law (Hazewinkel's functional-equation lemma), Cartier $p$-typification (we include a self-contained proof of the form we use, Lemma~6.2), and the ``clean coordinate'' normal form \cite[Lemmas~1.2--1.3]{Be}.
+\end{itemize}
+
+\textbf{New refinements of known results.}
+\begin{itemize}
+\item The unit law (b), $U(n+q-1)\equiv -a_q U(n)\pmod p$ with explicit $U(n)$ mod $p$. It is the integral-function analogue of Katz's congruence \cite[\S V, Lemma~2 and Cor.~3(2)]{K77}, \cite[Thm~2.7 (2.7.3)]{Ch} at $a=0$, and of Chellali's refinement \cite[Thm~1.1]{Ch} at $a=0$. The congruence form is known in spirit. The statement for the witnesses $t^{r(n)}$ and $\psi^{r(n)}$ at every $n$, including the tie orders, is new.
+\item Key Lemma~3.1: a new method in a known frame. The frame, an error term $p\cdot\Delta_q D^{N-1}f$ that matters only at exceptional classes, is that of the proof of \cite[(2.7.3)]{Ch}. Chellali removes the exceptions only for the Weierstrass function: he proves the first-period congruence through elliptic units \cite[\S3, Cor.~3.2]{Ch} and propagates it with Kummer congruences \cite[(1.4)--(1.6)]{Ch}, obtaining \cite[Thm~1.1]{Ch}. Our Key Lemma removes the ties for the monomial witnesses $t^r$ at every order by a direct cancellation ($\Delta_q D t^r\in pR[[t]]$). We found no comparable general power-series lemma in \cite{Ch}.
+\end{itemize}
+
+\textbf{New general theorems} (not found in the literature we examined, \S8; subject to the caveats below).
+\begin{itemize}
+\item The exact minimum (a), i.e.\ attainment of the known lower bound at every $n$: Theorem~1(a) for the Honda group and Theorem~3 (with Corollary~6.0) for every $F$ with (H2) and $\bar a_q\in(R/p)^\times$, in particular every formal group law of exact height two over $W(k)$.
+\item The every-$n$ corollary (Corollary~1): the minimum equals Katz's bound at \textbf{every} $n$ with $(p^2-1)\nmid n$, and is one less at \textbf{every} multiple of $p^2-1$. \cite{Al} has only $n=q-1$ and the powers of $p$ for sharpness, and $n=p^2-1$ for failure of Katz's bound. Chellali records only that, for the Weierstrass function at $n=p^2-1$, the normalised value is ``often'' a unit, on numerical evidence \cite[p.~158]{Ch}.
+\item Theorems 2 and 3 as statements, with the explicit witness $\psi^{r(n)}$ and the counterexample of Remark~6.1 showing that $t^{r(n)}$ is not a coordinate-free witness. The proofs combine the Theorem~1 argument with classical $p$-typification; the transfer is routine to moderate.
+\item Proposition~6.5 and Remarks 6.6--6.7 on the hypotheses. These are minor.
+\end{itemize}
+
+\textbf{Caveats.} Katz 1981 \cite{K81} was read in full (\S8.2). Chellali \cite{Ch} was read in full. Concurrent work on the same question is possible (\S8.1).
+
+\section{Set-up and standard identities}
+
+Let $R$ be a $p$-torsion-free $\Zpl$-algebra, $K=R[1/p]$, and $F$ a one-dimensional commutative formal group law over $R$. $F$ has a logarithm $\ell=\ell_F\in K[[t]]$ with $\ell(t)=t+O(t^2)$, and an exponential $e=\ell^{-1}$. Put $v(t)=\partial_2F(t,0)$ and $D=v(t)\,d/dt$. For $x\in R$ put $\ord_p x=\sup\{m: x\in p^mR\}$. Since the ideals $p^mR$ decrease in $m$, $\ord_p x\geq m$ if and only if $x\in p^mR$. If $R$ is not $p$-adically separated, $\ord_p x=\infty$ can occur for $x\neq 0$: for example, $R=\{f\in\QQ[X]: f(0)\in\Zpl\}$ is a $p$-torsion-free $\Zpl$-algebra with $pR\neq R$, and $X=p^m\cdot(X/p^m)\in p^mR$ for every $m$. This causes no difficulty, because every statement below has the form $x\in p^mR$ or $x\notin p^{m+1}R$; ``$\ord_p x=m$'' always means $x\in p^mR$ and $x\notin p^{m+1}R$. For $g\in K[[t]]$ and $m\in\ZZ$, write $g\in p^mR[[t]]$ when every coefficient of $g$ lies in $p^mR$.
+
+\textbf{Restriction principle.} Every operator identity below (the exponential formula (I4), Lemmas 2.1 and~2.1$'$, the commutation $\Delta_jD=D\Delta_j$) is proved in $\End_K(K[[t]])$, where division by integers is allowed. It is then used on $R[[t]]$ by restriction. This is legitimate for two reasons. First, $R[[t]]\hookrightarrow K[[t]]$, because $R$ is $p$-torsion-free. Second, $D$ and each $\Delta_j$ separately preserve $R[[t]]$: $D$ because $v\in R[[t]]$, and $\Delta_j$ because $F$ has coefficients in $R$. Every integrality statement is deduced from such an identity whose terms are separately integral. Intermediate quantities such as $1/k!$, $1/p$, $b=\ell_q$ and $\lambda_k$ live in $K$ and carry no integrality claim unless one is proved.
+
+\textbf{(I1) Integrality of $G_2$.} The Honda law $G_2(X,Y)=\ell^{-1}(\ell(X)+\ell(Y))$, with $\ell=\sum_{k\geq 0} t^{q^k}/p^k$, has coefficients in $\Zpc$. The logarithm satisfies the functional equation $\ell(t)=t+p^{-1}\ell(t^q)$. Integrality follows from Hazewinkel's functional-equation lemma \cite[\S2, (2.1)--(2.5)]{Hz79}, applied with $a=p\Zpc$, $\sigma=\mathrm{id}$, $s_1=1/p$, Frobenius exponent $q$, and all other $s_i=0$. \cite[\S5.1, last sentence]{Al} uses the same application.
+
+The coefficients of $G_2$ are rational, because $\ell$ has rational coefficients, and $p$-adically integral. So they lie in $\QQ\cap\Zpc=\Zpl$. Hence $G_2$, $v$, the operators $\Delta_j$ below and the constant $w$ are all defined over $\Zpl$, and base change to any $\Zpl$-algebra $R$ makes sense. We also checked integrality numerically in total degree $\leq 44$ for $p=2,3$ (\S7).
+
+\textbf{(I2) $v=1/\ell'$.} Differentiate $\ell(F(t,u))=\ell(t)+\ell(u)$ in $u$ at $u=0$. This gives $\ell'(t)\cdot\partial_2F(t,0)=\ell'(0)=1$. Hence $D=\ell'(t)^{-1}\,d/dt$ and $D\ell=1$. In particular $\ell'=1/v\in R[[t]]$.
+
+\textbf{(I3) Evaluation formula.} For $g\in K[[t]]$,
+\[
+d/dz\, [g(e(z))]=g'(e(z))\, e'(z)=g'(e(z))/\ell'(e(z))=(Dg)(e(z)).
+\]
+So $D$ corresponds to $d/dz$ in the coordinate $z=\ell(t)$. By Taylor's formula, $(D^ng)(0)=n!\cdot[z^n]\, g(e(z))$. In particular $(D^nt^n)(0)=n!$, because $e(z)^n=z^n+O(z^{n+1})$. Likewise $(D^nt^k)(0)=0$ for $k>n$.
+
+\textbf{(I4) Translation operators (Katz).} Define $\Delta_j : R[[t]]\to R[[t]]$ by $g(F(t,u))=\sum_j (\Delta_j g)(t)\, u^j$. They are $R$-linear and preserve $R[[t]]$, because $F$ has coefficients in $R$. The same formula defines $K$-linear operators $\Delta_j$ on $K[[t]]$, extending those on $R[[t]]$. In $\End_K(K[[t]])$,
+\[
+\sum_j \Delta_j u^j=\exp(\ell(u)D),\quad\text{i.e.}\quad \Delta_j=\sum_k \bigl([u^j]\, \ell(u)^k / k!\bigr)\, D^k.
+\]
+
+\begin{proof}
+Put $\tilde g=g\circ e\in K[[z]]$. Then $g(F(t,u))=\tilde g(\ell(t)+\ell(u))=\sum_k \ell(u)^k/k!\cdot\tilde g^{(k)}(\ell(t))$, and $\tilde g^{(k)}(\ell(t))=(D^k g)(t)$ by (I3). The coefficient of $u^j$ is a finite sum.
+\end{proof}
+
+\emph{Topologies.} The steps are as follows.
+\begin{itemize}
+\item Taylor's formula $\tilde g(a+b)=\sum_k b^k/k!\cdot\tilde g^{(k)}(a)$ holds in $K[[a,b]]$, since $K$ is a $\QQ$-algebra.
+\item The substitution $a\mapsto\ell(t)$, $b\mapsto\ell(u)$ is the continuous substitution, for the $(t,u)$-adic topology, of power series without constant term into $K[[a,b]]$. The same applies to $\tilde g(\ell(t)+\ell(u))=g(e(\ell(t)+\ell(u)))=g(F(t,u))$ (associativity of substitution).
+\item The sum over $k$ converges $u$-adically, with finite coefficient sums: $\ell(u)^k\in u^kK[[u]]$, so the coefficient of $u^j$ involves only $k\leq j$.
+\end{itemize}
+
+$\tilde g$ has unbounded denominators. This is harmless, because no integrality is claimed for it, and the coefficients of $\Delta_j g$ are the finite sums just described.
+
+This is Katz \cite[Cor.~1.8]{K81}; see also \cite[Prop.~2.1]{Ch}, which proves it differently. The proof above is that of \cite[Lemma~2.2]{Al}. Two consequences:
+\begin{itemize}
+\item each $\Delta_j$ is a polynomial in $D$ with coefficients in $K$, so $\Delta_j$ commutes with $D$ in $\End_K(K[[t]])$, hence on $R[[t]]$ by the restriction principle;
+\item $\Delta_j(1)=0$ for $j\geq 1$, since $1\circ F=1$.
+\end{itemize}
+
+\begin{stmt}{Lemma 2.1}[the operator identity for $G_2$]
+For $G_2$:
+\begin{itemize}
+\item $\Delta_j=D^j/j!$ for $0\leq j<q$;
+\item $\Delta_q=D^q/q!+D/p$;
+\item equivalently, $D^q=w p^p (p\Delta_q-D)$, where $w:=q!/p^{p+1}\in\Zpl^\times$.
+\end{itemize}
+\end{stmt}
+
+\begin{proof}
+We have $\ell(u)^k=u^k (1+u^{q-1}/p+u^{q^2-1}/p^2+\cdots)^k$, and every exponent in the bracket is a multiple of $q-1$. So $[u^j]\, \ell(u)^k\neq 0$ requires $j-k\in(q-1)\ZZ_{\geq 0}$.
+\begin{itemize}
+\item For $j<q$, only $k=j$ occurs, with coefficient 1.
+\item For $j=q$, the possibilities are $k=q$, with coefficient 1, and $k=1$, with coefficient $[u^{q-1}](1+u^{q-1}/p+\cdots)=1/p$.
+\end{itemize}
+So $\Delta_q=D^q/q!+D/p$. By Legendre's formula $v_p(q!)=(q-1)/(p-1)=p+1$, so $w$ is a $p$-adic unit. Multiplying by $q!=w p^{p+1}$ gives $D^q=wp^{p+1}\Delta_q-wp^p D$.
+\end{proof}
+
+This is \cite[identity (1) in Prop.~3.1]{Al}, with $B=p$, $b=1/p$ and $u_0=-w\cdot pb=-w$, made explicit for $G_2$. For Katz's groups $G(\alpha)$, Katz states the identity as a congruence, $D^{p^2}\equiv c\cdot p^pD\pmod{p^{p+1}}$ with $c$ a unit, in the $p$-adically completed algebra of invariant differential operators, hence for all $f$ \cite[(2.5.3), p.~670; (3.17)--(3.18), p.~675]{K81}. Its exact form $\Delta_q=D^q/q!+\theta D$ is \cite[Prop.~2.3, (2.3.2) at $n=1$; displayed as (2.16)]{Ch}, credited there to Katz \cite{K81}; \cite[(2.17)--(2.18)]{Ch} is its restriction to trace-zero functions. Lemma~2.1 gives $p\Delta_q=D+D^q/(wp^p)$ with $D^q\in p^p\cdot\End(R[[t]])$, but no closed form for $\Delta_q$ mod $p$. None is needed.
+
+\begin{stmt}{Lemma 2.2}[$w\equiv 1$ mod $p$]
+$(p^2)!/p^{p+1}\equiv 1\pmod p$.
+\end{stmt}
+
+\begin{proof}
+Split $(p^2)!=\prod_{p\nmid i\leq p^2} i\cdot\prod_{j=1}^{p} (pj)=\prod_{p\nmid i\leq p^2} i\cdot p^p\cdot p!$.
+\begin{itemize}
+\item The first product consists of $p$ blocks of residues, each $\equiv(p-1)!\equiv -1\pmod p$ by Wilson's theorem. So it is $\equiv(-1)^p$.
+\item $p!=p\cdot(p-1)!$.
+\end{itemize}
+Hence $(p^2)!/p^{p+1}=\prod_{p\nmid i} i\cdot(p-1)!\equiv(-1)^p\cdot(-1)=(-1)^{p+1}\pmod p$. This is 1 for odd $p$, and for $p=2$ every unit is $\equiv 1$.
+\end{proof}
+
+(Check: $4!/2^3=3\equiv 1$ mod 2; $9!/3^4=4480\equiv 1$ mod 3.)
+
+\textbf{(I5) $v\equiv 1$ mod $p$ for $G_2$.} $\ell'(t)=\sum_k (q^k/p^k)\, t^{q^k-1}=\sum_k p^k t^{q^k-1}\in 1+p\Zpl[[t]]$. So $v=1/\ell'\in 1+p\Zpl[[t]]$. Write $v=1+p\beta$ with $\beta\in\Zpl[[t]]$.
+
+\subsection{The lower bound (affine bound)}
+
+\begin{stmt}{Lemma 2.3}[{\cite[Thm~B and Prop.~3.1]{Al}}, for $G_2$; for the values $(D^nf)(0)$ also \cite{BK}, see Remark~2.7]
+For all $n\geq 0$, $D^n R[[t]]\subseteq p^{A(n)} R[[t]]$.
+\end{stmt}
+
+\noindent\emph{Proof.} Induction on $n$.
+\begin{itemize}
+\item $n=0$: trivial.
+\item $1\leq n\leq q-1$: by Lemma~2.1, $D^n=n!\Delta_n$ maps $R[[t]]$ into $n!R[[t]]=p^{v_p(n!)}R[[t]]$. Write $n=ap+c$ with $0\leq a,c\leq p-1$ and $(a,c)\neq(0,0)$. Then $v_p(n!)=a$, and $np/(q-1)=a+(a+cp)/(p^2-1)$ with $1\leq a+cp\leq p^2-1$. So $\lceil np/(q-1)\rceil-1=a=v_p(n!)$.
+\item $n\geq q$: by Lemma~2.1 and commutativity,
+\begin{equation*}
+D^n=D^{n-q}D^q=w p^{p+1} \Delta_q D^{n-q}-w p^p D^{n-q+1}.\tag{$*$}
+\end{equation*}
+By induction, and since $\Delta_q$ is integral, the two terms map $R[[t]]$ into $p^{p+1+A(n-q)}R[[t]]$ and $p^{p+A(n-q+1)}R[[t]]$, respectively. It remains to show Claim~2.4. \qed
+\end{itemize}
+
+\begin{stmt}{Claim 2.4}
+For $n\geq q$:
+\begin{itemize}
+\item (i) $p+A(n-q+1)=A(n)$;
+\item (ii) $p+1+A(n-q)\geq A(n)$, with equality (a ``tie'') if and only if $n\geq q+1$ and $n$ mod $(q-1)\in T:=\{1,p,2p,\ldots,(p-1)p\}$.
+\end{itemize}
+\end{stmt}
+
+\begin{proof}
+Put $x=np/(q-1)$ and $c_2=p/(q-1)$, so that $c_2(q-1)=p$.
+
+(i) Since $n-q+1\geq 1$, $A(n-q+1)=\lceil x-p\rceil-1=A(n)-p$.
+
+(ii) If $n=q$: $p+1+A(0)=p+1>p=A(q)$, since $A(q)=\lceil p+c_2\rceil-1=p$. So $n=q$ is not a tie.
+
+If $n>q$: $A(n-q)=\lceil x-p-c_2\rceil-1$, so $p+1+A(n-q)=\lceil x-c_2\rceil$. Since $0<c_2<1$, $\lceil x-c_2\rceil\in\{\lceil x\rceil-1,\lceil x\rceil\}$. It equals $\lceil x\rceil-1=A(n)$ exactly when $0<\{x\}\leq c_2$. Now $\{x\}=((pn)\bmod(q-1))/(q-1)$, so the condition reads $(pn\bmod(q-1))\in\{1,\ldots,p\}$. Multiply by $p$, which is its own inverse mod $q-1$ because $p^2\equiv 1$. The condition becomes $n$ mod $(q-1)\in\{p,2p,\ldots,p\cdot p\equiv 1\}$, i.e.\ $n$ mod $(q-1)\in T$.
+\end{proof}
+
+This completes the proof of Lemma~2.3. \qed
+
+\emph{Comparison with Katz and Chellali.} Claim~2.4(ii) is the analogue, for the exponent $\lceil\cdot\rceil-1$, of the exponent check in the proof of \cite[(2.7.3)]{Ch} (this check is \cite[Lemma~3.13, p.~674]{K81}, as Chellali notes): $\lfloor (N-1)p/(q-1)\rfloor=\lfloor Np/(q-1)\rfloor$ unless $N$ mod $(q-1)\in\{0,p,2p,\ldots,(p-1)p\}$. The Katz--Chellali exceptional classes $\{0,p,\ldots,(p-1)p\}$ and our tie classes $T=\{1,p,\ldots,(p-1)p\}$ differ only in 0 versus 1. The class 0 is never a tie: there $r(n)=q-1\notin T$, and the main term already sits at $A(n)$, one below Katz's exponent.
+
+\begin{stmt}{Remark 2.5}[the floor sum is never larger at height two]
+At $h=2$ the floor sum is $E_2(n)=\sum_i \lfloor n/p^{2i+1}\rfloor=c_2n-\delta(n)$, where $\delta(n)=\sum_{\text{digits}} (p d_0+d_1)/(q-1)>0$ for $n\geq 1$. Here the base-$q$ digits $d$ of $n$ are written $d=d_0+d_1p$ with $0\leq d_0,d_1\leq p-1$. This is the closed form $E_h(n)=c_h n-s_p(n)/(p-1)+s_q(n)/(q-1)$ of \cite[\S1.2]{Al}, regrouped digit by digit using $1/(p-1)-1/(q-1)=p/(q-1)$ and $1/(p-1)-p/(q-1)=1/(q-1)$.
+
+Hence $E_2(n)<c_2n$, so $E_2(n)\leq\lceil c_2n\rceil-1=A(n)$. Therefore $a_2(n)=\max(E_2(n),A(n),0)=A(n)$ for $n\geq 1$, and Lemma~2.3 is exactly \cite[Thm~B]{Al}, the height-two case of \cite[Thm~A]{Al}. Neither the theorems below nor their proofs use the floor-sum part of \cite{Al} (its Lemma~3.2 and Prop.~3.3).
+\end{stmt}
+
+\begin{stmt}{Remark 2.6}[Lemmas 2.1 and 2.1$'$ inside $R$, without the exponential formula]
+This route was found during the Lean formalisation (\S9.1), which follows it. We have checked each step by hand. It is shorter than the proof via (I4) and never leaves $R$.
+
+Put $P:=1/v\in R[[t]]$ ($v(0)=1$, so $v$ is a unit); by (I2), $P=\ell'$. Differentiate the associativity law $F(F(X,Y),Z)=F(X,F(Y,Z))$ in $Z$ and set $Z=0$. This gives $v(F(X,Y))=\partial_YF(X,Y)\cdot v(Y)$, that is,
+\begin{equation*}
+P(F(X,Y))\cdot\partial_YF(X,Y)=P(Y)\quad\text{in } R[[X,Y]].\tag{2.6.1}
+\end{equation*}
+For $g\in R[[t]]$ the chain rule then gives $\partial_u[g(F(t,u))]=g'(F(t,u))\cdot\partial_uF(t,u)=(Dg)(F(t,u))\cdot P(u)$. Compare coefficients of $u^j$, with $\Delta_j$ defined by coefficient extraction as in (I4). This gives an identity of $R$-linear operators on $R[[t]]$, with $\Delta_0=\mathrm{id}$:
+\begin{equation*}
+(j+1)\cdot\Delta_{j+1}=\sum_{a=0}^{j} P_a\cdot\Delta_{j-a}\circ D\quad(j\geq 0).\tag{2.6.2}
+\end{equation*}
+Now suppose that $P\equiv 1+P_{q-1}t^{q-1}\pmod{t^q}$, with $P_{q-1}\in pR$. For $G_2$, $P=\sum_k p^k t^{q^k-1}$, so $P_{q-1}=p$. In the coordinate $z$ of Theorem~2, $P=d\ell/dz=1+qbz^{q-1}+O(z^q)$, so $P_{q-1}=p\cdot(pb)$ (Remark~5.3 derives this shape inside $R$).
+\begin{itemize}
+\item For $j<q-1$, (2.6.2) reads $(j+1)\Delta_{j+1}=\Delta_j D$. By induction, $n!\Delta_n=D^n$ for $0\leq n\leq q-1$.
+\item At $j=q-1$ it reads $q\Delta_q=\Delta_{q-1}D+P_{q-1}D$. Multiplying by $(q-1)!$ gives $q!\Delta_q=D^q+(q-1)!\cdot P_{q-1}\cdot D$.
+\item With $q!=wp^{p+1}$ and $(q-1)!\cdot p=wp^p$, this is $D^q=wp^{p+1}\Delta_q-wp^p(P_{q-1}/p)D$. That is Lemma~2.1 when $P_{q-1}/p=1$, and Lemma~2.1$'$ (\S5) when $P_{q-1}/p=pb$.
+\item \emph{Commutation.} Apply the last identity to $Dg$, and apply $D$ to the identity for $g$. Subtracting gives $wp^{p+1}(\Delta_qD-D\Delta_q)g=0$. Since $R$ is $p$-torsion-free and $w\in\Zpl^\times$, $\Delta_qD=D\Delta_q$ on $R[[t]]$. Likewise $\Delta_jD=D\Delta_j$ for $j<q$, from $j!\Delta_j=D^j$.
+\item Also $\Delta_q(1)=0$, since $1\circ F=1$. For $n<q$, $(D^nt^n)(0)=n!(\Delta_nt^n)(0)=n![u^n]F(0,u)^n=n!$, since $F(0,u)=u$.
+\end{itemize}
+So, once two facts about $P=1/v$ are known, namely
+\begin{itemize}
+\item $P\in 1+pR[[t]]$ (equivalently $v\in 1+pR[[t]]$, which is what Steps 1 and 3 of the Key Lemma use), and
+\item the shape $P\equiv 1+P_{q-1}t^{q-1}\pmod{t^q}$ with $P_{q-1}\in pR$ (which gives Lemma~2.1 or~2.1$'$ above),
+\end{itemize}
+the proofs of Lemma~2.3, the Key Lemma and Theorem~1 need neither (I3), (I4), $K=R[1/p]$ nor the restriction principle. For $G_2$ both facts are read off from $\ell'=\sum p^k t^{q^k-1}$, i.e.\ from (I2) and (I5); Remark~5.3 does the same for Theorem~2. Those tools are then used only in remarks and in \S7. The identity (2.6.1) is also checked numerically (\S7, script s02).
+\end{stmt}
+
+\begin{stmt}{Remark 2.7}[relation to Bannai--Kobayashi \cite{BK}]
+(i) \emph{Values and operators.} For any $F$ and any $m$, $D^n R[[t]]\subseteq p^mR[[t]]$ holds if and only if $(D^nf)(0)\in p^mR$ for every $f\in R[[t]]$. Indeed $F(0,u)=u$, so $(D^nf)(u)=(D^nf)(F(0,u))=\sum_j (\Delta_jD^nf)(0)u^j=\sum_j (D^n\Delta_jf)(0)u^j$, and $\Delta_jf\in R[[t]]$.
+
+(ii) \emph{For $G_2$ the bound on values follows from \cite{BK}.} \cite{BK} work with a Lubin--Tate group $G$ over $O_K$, where $K/\QQ_p$ is finite with ramification index $e$ and residue field of $q$ elements, and with a period $\varpi_p\in O_{\mathbb{C}_p}$ of valuation $v_p(\varpi_p)=1/(p-1)-1/(e(q-1))$ \cite[\S2]{BK}. For $K=\QQ_{p^2}$ ($e=1$, $q=p^2$) this valuation is $c_2:=p/(q-1)$.
+\begin{itemize}
+\item \cite[Prop.~3.5]{BK} gives $|\partial^n\exp_G(t)^k|_{t=0}|\leq|\varpi_p^n|\cdot\rho[k,n]$, where $\partial=d/dt$ and $\rho[k,n]=\max_{k\leq m\leq n} |m!/\varpi_p^m|$. By (I3) the left side is $|X(n,k)|$, where $X(n,k):=(D^nt^k)(0)$. So $v_p X(n,k)\geq\min_{k\leq m\leq n} (v_p(m!)+(n-m)c_2)$.
+\item \cite[Prop.~3.3]{BK}, with $e=1$ and $h=2$ (its $h$ is the residue degree), gives $v_p(m!)\geq mc_2-1$.
+\item Hence $v_p X(n,k)\geq nc_2-1$. Since $X(n,k)\in\Zpl$, $v_p X(n,k)\geq\lceil nc_2\rceil-1=A(n)$.
+\end{itemize}
+
+These results apply to $G_2$. Over $W(\FF_{p^2})$, $G_2$ is a Lubin--Tate group for the uniformiser $p$, since $[p]_{G_2}\equiv t^q\pmod p$ \cite[\S5, (5.4) and the sentence after it, p.~77]{Hz79}. Its logarithm $\sum_m t^{q^m}/p^m$ is the one treated first in the proof of \cite[Prop.~3.5]{BK}, which then passes to an arbitrary parameter. The numbers $X(n,k)$ lie in $\Zpl$, and $(D^nf)(0)=\sum_{k\leq n} f_kX(n,k)$. So the bound holds over every $R$, and by (i) it is equivalent to Lemma~2.3 for $G_2$. This is the $h=2$ case of the remark in \cite[\S1.4]{Al}: BK's Props.~3.3 and~3.5 give $v_p((D^nf)(0))\geq c_hn-(h-1)$ for Lubin--Tate groups over unramified bases. So, for $G_2$, the lower half of Theorem~1(a) is due to \cite{BK}. \cite[Thm~B]{Al} extends it to the class (H2) over any $p$-torsion-free $\Zpl$-algebra. What this paper adds is attainment.
+
+(iii) \emph{A per-monomial bound and its attainment.} For the logarithm $\sum t^{q^m}/\pi^m$, the proof of \cite[Prop.~3.5]{BK} shows the sharper bound $v_p X(n,k)\geq v_p(k!)+(n-k)c_2$. At $k=r(n)$ the right side is $\lfloor r/p\rfloor+p\cdot j(n)=A(n)$. So Theorem~1 says that, for $G_2$, this per-monomial bound is attained at $k=r(n)$. (The bound for every $k\leq n$, and equality at $k=r(n)$, are also checked numerically in \S7, script s03.) \cite{BK} state no attainment result for the derivative bound of Prop.~3.5. (Their Prop.~3.3 has an equality case, and their Prop.~3.4 computes $\rho[k,n]$ exactly, but these concern the factorial inequality and $\rho$, not the derivative values; the equality case of Prop.~3.3 does not transfer to the bound of Prop.~3.5.)
+
+(iv) \emph{Consistency with the other citation of \cite{BK}.} \cite[Prop.~5.3(ii)]{BK} (\S8.3) is a congruence for the restriction to $O_K^\times$ of the distribution $\mu_\varphi$ of an integral $\varphi$ (BK's term; for general $K$ it need not be a measure). It is stated, for $p$ odd, for the Lubin--Tate group with $[\pi]T=\pi T+T^q$, $\pi=-\varepsilon p$. Neither it nor Prop.~3.5 asserts that its bound is attained, and the equality case of Prop.~3.3 is not a statement about derivative values (see (iii)). So none of them gives (a).
+\end{stmt}
+\section{The cancellation identity (Key Lemma)}
+
+For $n \ge 1$ write $r = r(n)$ and define
+\[
+  X(n) := (D^n t^{r})(0),\qquad Y(n) := (D^{n-q} \Delta_q t^{r})(0)\quad (n \ge q).
+\]
+Since $r(n - q + 1) = r(n)$, evaluating $(*)$ on $t^r$ at $0$ gives
+\begin{equation*}
+  X(n) = -w p^p X(n-q+1) + w p^{p+1} Y(n)\quad (n \ge q). \tag{$**$}
+\end{equation*}
+By Lemma~2.3 applied to the integral series $\Delta_q t^r$, $Y(n) \in p^{A(n-q)}R$.
+
+\begin{stmt}{Key Lemma 3.1}
+If $n$ is a tie order ($n \ge q+1$ and $n \bmod (q-1) \in T$), then $Y(n) \in p^{A(n-q)+1}R$.
+\end{stmt}
+
+\begin{proof}
+Put $m = n - q \ge 1$. Every element of $T$ lies in $[1, q-2]$, so $r = r(n) \in T$, i.e.\ $r = 1$ or $r = ip$ with $1 \le i \le p-1$. Since $\Delta_q$ and $D$ commute,
+\[
+  Y(n) = (D^{m-1} \Delta_q (D t^r))(0).
+\]
+
+\emph{Step 1: $\Delta_q(Dt^r) \in pR[[t]]$.}
+\begin{itemize}
+\item If $r = ip$: $D t^{ip} = ip\cdot t^{ip-1} v \in pR[[t]]$, and $\Delta_q$ is integral.
+\item If $r = 1$: $Dt = v = 1 + p\beta$ by (I5), and $\Delta_q(1) = 0$. So $\Delta_q(Dt) = p\Delta_q(\beta)$.
+\end{itemize}
+So $\Delta_q D t^r = p g_1$ with $g_1 \in R[[t]]$, and by Lemma~2.3, $Y(n) = p (D^{m-1}g_1)(0) \in p^{1+A(m-1)}R$.
+
+\emph{Step 2: $A(m-1) = A(m)$, except when $p = 2$ and $r = 2$.}
+\begin{itemize}
+\item \textbf{$r = 1$.} Here $n \equiv 1$, so $m \equiv 0 \pmod{q-1}$. Write $m = s(q-1)$ with $s \ge 1$, so $m - 1 \ge 2$. Then $A(m) = sp - 1$. Also $(m-1)p/(q-1) = sp - c_2$ with $0 < c_2 < 1$, so $A(m-1) = sp - 1 = A(m)$.
+\item \textbf{$r = ip$, $p$ odd.} Here $m \equiv ip - 1 \pmod{q-1}$ with $1 \le ip - 1 \le q - 2$. Write $m = s(q-1) + ip - 1$ with $s \ge 0$.
+  \begin{itemize}
+  \item Since $ip^2 - p = i(q-1) - (p - i)$, we get $mp/(q-1) = sp + i - (p-i)/(q-1)$ with $0 < (p-i)/(q-1) < 1$. So $A(m) = sp + i - 1$.
+  \item Next, $(m-1)p/(q-1) = sp + i - (2p-i)/(q-1)$. For $p \ge 3$, $2p - i \le 2p - 1 < p^2 - 1$, so again $A(m-1) = sp + i - 1 = A(m)$.
+  \item Here $m - 1 \ge ip - 2 \ge 1$, so the formula for $A$ applies.
+  \end{itemize}
+\end{itemize}
+In these cases Step~1 gives $Y(n) \in p^{1+A(m)}R$, as claimed.
+
+\emph{Step 3: the case $p = 2$, $r = 2$ ($i = 1$).} Here $m \equiv 1 \pmod 3$; write $m = 3s+1$ with $s \ge 0$. Then $A(m) = 2s$, and we need $Y(n) \in 2^{2s+1}R$. We have $\Delta_4 D t^2 = 2\Delta_4(tv)$.
+\begin{itemize}
+\item If $s = 0$: $Y(n) = 2(\Delta_4(tv))(0) \in 2R = 2^{A(1)+1}R$.
+\item If $s \ge 1$: $Y(n) = 2(D^{m-1}\Delta_4(tv))(0) = 2(D^{m-2}\Delta_4 D(tv))(0)$. Now $D(tv) = v\cdot(v + t v')$. From $v = 1 + 2\beta$ we get $v' = 2\beta'$, so $v + tv' \in 1 + 2R[[t]]$ and $D(tv) = 1 + 2g_2$ with $g_2 \in R[[t]]$. Since $\Delta_4(1) = 0$, $\Delta_4 D(tv) = 2\Delta_4(g_2)$. So $Y(n) = 4(D^{m-2}\Delta_4 g_2)(0) \in 2^{2+A(3s-1)}R$. Finally $A(3s-1) = \lceil (6s-2)/3\rceil - 1 = 2s - 1$ (here $3s - 1 \ge 2$), so $Y(n) \in 2^{2s+1}R$. \qedhere
+\end{itemize}
+\end{proof}
+
+The Key Lemma cannot be strengthened uniformly. Numerically, for the Honda group, $\ord Y(n) = A(n-q)+1$ exactly at 98 of the 197 tie orders $n \le 300$ for $p = 2$, at 24 of the 71 tie orders $n \le 200$ for $p = 3$, and at 21 of the 36 tie orders $n \le 200$ for $p = 5$ (\S7, script s04).
+
+\begin{stmt}{Remark 3.2}[$\Delta_q t$ mod $p$]
+$D(\Delta_q t) = \Delta_q v \in pR[[t]]$, and $D = v\cdot d/dt$ with $v$ a unit. So $d/dt(\Delta_q t) \in pR[[t]]$, i.e.\ $\Delta_q t \in R[[t^p]] + pR[[t]]$. Similarly $\Delta_q t^{ip} \in R[[t^p]] + pR[[t]]$, by Frobenius: $g(F)^p \equiv \sum(\Delta_j g)^p u^{jp} \pmod p$.
+
+The computed supports agree (\S7, script s04). For $p = 2$, $\Delta_4t \equiv t^6 + t^{12} \pmod 2$ up to degree 296, the range computed, and $\Delta_4t^2 \equiv t^4 \pmod 2$ up to degree 40. For $p = 3$, $\Delta_9t$, $\Delta_9t^3$ and $\Delta_9t^6$ are supported on multiples of 3. For $r \notin T$ this fails; for example $\Delta_4t^3$ mod 2 contains $t^5$. Consistently, orders with $r(n) \notin T$ are never ties.
+\end{stmt}
+
+\section{Proof of Theorem 1}
+
+\begin{stmt}{Theorem 1}
+Let $G_2$ be the Honda formal group law (logarithm $\ell(t) = \sum_{k\ge0} t^{q^k}/p^k$, coefficients in $\Zpl$ by (I1)), and let $D$ be its normalised invariant derivation. Let $R$ be any $p$-torsion-free $\Zpl$-algebra with $pR \ne R$, for example $\Zpl$, $\Zpc$ or $W(\FF_{p^2})$. For every $n \ge 1$:
+\begin{enumerate}[label=(\alph*)]
+\item $\min_{f\in R[[t]]} \ord_p (D^nf)(0) = A(n) = a_2(n)$, and the minimum is attained at $f = t^{r(n)}$.
+\item Write $(D^n t^{r(n)})(0) = p^{A(n)} U(n)$. Then $U(n) \in R$ and
+\[
+  U(n) \equiv (-1)^{j(n)} \cdot r(n)! / p^{\lfloor r(n)/p\rfloor} \pmod{pR}.
+\]
+The right-hand side is a unit of $\Zpl$. In particular $U(n + q - 1) \equiv -U(n) \pmod p$ for every $n \ge 1$.
+\end{enumerate}
+\end{stmt}
+
+\begin{proof}
+We prove (b) by induction on $n$, in the form
+\begin{gather*}
+  X(n) = p^{A(n)} U(n),\quad U(n) \in R,\quad U(n) \equiv c(n) \pmod{pR},\\
+  \text{where } c(n) := (-1)^{j(n)} r(n)!/p^{\lfloor r(n)/p\rfloor} \in \Zpl^\times.
+\end{gather*}
+
+\emph{Base, $1 \le n \le q-1$.} Here $r = n$ and $j = 0$. By (I3) (or by Remark~2.6, without (I3)), $X(n) = n!$, and $v_p(n!) = \lfloor n/p\rfloor = A(n)$ (proof of Lemma~2.3). So $U(n) = n!/p^{\lfloor n/p\rfloor} = c(n)$ exactly.
+
+\emph{Step, $n \ge q$.} Here $r(n-q+1) = r(n)$ and $j(n-q+1) = j(n) - 1$. By induction $X(n-q+1) = p^{A(n-q+1)}U(n-q+1)$, and $p + A(n-q+1) = A(n)$ by Claim~2.4(i). So the first term of $(**)$ is $p^{A(n)}\cdot(-w U(n-q+1))$. For the second term, $wp^{p+1}Y(n)$:
+\begin{itemize}
+\item if $n$ is not a tie, $Y(n) \in p^{A(n-q)}R$ and $p + 1 + A(n-q) \ge A(n) + 1$ by Claim~2.4(ii);
+\item if $n$ is a tie, $Y(n) \in p^{A(n-q)+1}R$ by Key Lemma~3.1, and $p + 1 + A(n-q) + 1 = A(n) + 1$.
+\end{itemize}
+In both cases $wp^{p+1}Y(n) \in p^{A(n)+1}R$. So $X(n) = p^{A(n)}(-wU(n-q+1) + p y)$ with $y \in R$, and $U(n) := -wU(n-q+1) + py \in R$. By Lemma~2.2 and induction, $U(n) \equiv -c(n-q+1) = c(n) \pmod p$.
+
+\emph{Conclusion.} $c(n)$ is a unit of $\Zpl$. If $U(n) \in pR$, then $c(n) \in pR$, hence $1 \in pR$, contradicting $pR \ne R$. So $X(n) \notin p^{A(n)+1}R$, i.e.\ $\ord_p X(n) = A(n)$. Lemma~2.3 says every $f$ gives $\ord \ge A(n)$, so this proves (a). Part (b) is the congruence just proved, and $U(n+q-1) \equiv -U(n)$ follows from $c(n+q-1) = -c(n)$.
+\end{proof}
+
+\subsection{Corollary and remarks}
+
+\begin{stmt}{Corollary 1}[comparison with Katz's exponent]
+If $(q-1) \nmid n$, then $pn \not\equiv 0 \pmod{q-1}$, so $np/(q-1)$ is not an integer and $A(n) = \lfloor np/(q-1)\rfloor$. Thus Katz's bound is attained, by $t^{r(n)}$. If $(q-1) \mid n$, then $A(n) = np/(q-1) - 1$ and $r(n) = q-1$. So Katz's bound $\lfloor np/(p^2-1)\rfloor$ fails by exactly one for $f = t^{q-1}$ at \textbf{every} order divisible by $p^2 - 1$, not only the first. \cite{Al} records the failure only at the first such order, $n = p^2-1$. By Theorem~3 the same holds for every $F$ satisfying (H2) with $\bar a_q \in (R/p)^\times$, with witness $\psi^{q-1}$.
+\end{stmt}
+
+\begin{stmt}{Remark 4.1}[the residue map]
+This holds over $\Zpl$ (hence over every $R$). The Honda logarithm satisfies $\ell \in t\cdot\QQ[[t^{q-1}]]$, and the compositional inverse of a series in $t\cdot\QQ[[t^{q-1}]]$ again lies in that set, so $e(z) \in z\cdot\QQ[[z^{q-1}]]$. (One way to see the last step: over $\QQ(\mu_{q-1})$, $\ell(\zeta t) = \zeta\ell(t)$ for $\zeta \in \mu_{q-1}$ forces $e(\zeta z) = \zeta e(z)$; since $e$ has rational coefficients, the conclusion holds over $\QQ$, and the base ring $R$ plays no role.) So $(D^nt^k)(0) = n![z^n]e^k = 0$ unless $k \equiv n \pmod{q-1}$. Among $1 \le k \le q-1$, the ``residue vector'' $(u_k(n))_{k\le q-1}$ therefore has at most one nonzero entry, at $k = r(n)$.
+
+The step $n-q+1 \to n$ multiplies this entry by $-\bar w = -1 \in \FF_p^\times$. So the step is injective; the residue map has no kernel. Larger $k \equiv n$ need no separate treatment, because Lemma~2.3 bounds every integral $f$. Such $k$ can tie with $r$; for example, at $p = 3$, $n = 11$, both $k = 11$ and $k = 3$ give $\ord$ 4.
+\end{stmt}
+
+\begin{stmt}{Remark 4.2}[$p = 2$]
+The statement $U(n+3) \equiv -U(n) \pmod 2$ is vacuous, since every unit is $\equiv 1 \bmod 2$. At $p = 2$ the content is non-vanishing, $U(n) \not\equiv 0 \bmod 2$. In the proof this is the Key Lemma: at the tie orders $n \equiv 1, 2 \pmod 3$, the second term of $(**)$ has one more factor of 2 than the worst case allows, so it cannot cancel the main term.
+\begin{itemize}
+\item For $r = 1$ the extra factor comes from $\Delta_4(v) \in 2R[[t]]$.
+\item For $r = 2$ it comes from the two-step identity $\Delta_4Dt^2 = 2\Delta_4(tv)$, $\Delta_4D(tv) \in 2R[[t]]$.
+\end{itemize}
+Mod 4 the units do \textbf{not} satisfy a sign law. The computed sequence $U(n)$ mod 4 for $n = 1, \ldots, 15$ (\S7, script s03) is 1,1,3,1,1,1,3,3,1,3,3,3,1,1,3. This is because $w = 3 \equiv -1 \pmod 4$, and at tie orders the second term of $(**)$ contributes at order $p^{A(n)+1}$. For odd $p$, (b) is a genuine sign law: $U(n+q-1) \equiv -U(n) \bmod p$.
+\end{stmt}
+
+\begin{stmt}{Remark 4.3}[why a leading-term argument does not suffice]
+The Lagrange form (Lemma~7.1 below) gives $X(n,k) = p^{-j}(n-1)!\cdot k\cdot[y^j]\Phi(y)^{-n}$ for $k \equiv n \pmod{q-1}$, $j = (n-k)/(q-1)$, with $\Phi = (1 + y)(1 + z)$ and $z \in p^{q-1}y^{q+1}\Zpl[[y]]$. So $[y^j]\Phi^{-n} = \binom{-n}{j} + E$, where $E = 0$ for $j \le q$ and $v_p(E) \ge q - 1 + v_p(n)$ in general (use $v_p \binom{n+i-1}{i} \ge v_p(n) - v_p(i)$). Call $k$ a \emph{leading-term witness} at $n$ if the binomial term decides the valuation ($j \le q$, or $v_p \binom{-n}{j} < q - 1 + v_p(n)$) and the valuation so decided is $A(n)$. \emph{Heuristically}, the valuation of $[y^j]\Phi^{-n}$ needed at $k = r(n)$ is about $s_p(n-1)/(p-1)$, which is unbounded, so for large $n$ one expects no leading-term witness. This is what happens at $p = 2$: there is no leading-term witness at 93 orders $n \le 300$, the first being $n = 46$ (\S7, script s05). At $p = 3$, by contrast, every order $n \le 200$ has a leading-term witness (AI referee's script, Appendix~A; not part of the \S7 package), so in that range the heuristic is not yet visible. The operator recursion never expands $\Phi$. Beyond integrality, its only $p$-adic inputs are $v \equiv 1 \pmod p$, the shape $P \equiv 1 + pt^{q-1} \pmod{t^q}$ of $P = 1/v$ (Remark~2.6), and $w \equiv 1 \pmod p$ (Lemma~2.2).
+\end{stmt}
+
+\section{Theorem 2: groups with a good coordinate}
+
+\begin{stmt}{Theorem 2}
+Let $R$ be a $p$-torsion-free $\Zpl$-algebra with $pR \ne R$, and let $F$ be a formal group law over $R$ with logarithm $\ell_F = \sum_m \ell_m t^m$. Let $a_m$ be the coefficient of $t^m$ in $[p]_F$. Suppose that
+\begin{itemize}
+\item (H2) holds, i.e.\ $[p]_F(t) \in pR[[t]] + t^qR[[t]]$;
+\item $\bar a_q \in (R/pR)^\times$, i.e.\ $a_q$ is a unit modulo $p$; and
+\item (L2) $\ell_F'(t) \in 1 + pR[[t]]$ in the given coordinate.
+\end{itemize}
+Put $z = t + \sum_{2\le m<q} \ell_m t^m$. Then $z$ is an integral coordinate, and for every $n \ge 1$:
+\begin{itemize}
+\item $\min_{f\in R[[t]]} \ord_p (D^nf)(0) = A(n)$;
+\item the minimum is attained at $f = z^{r(n)}$;
+\item $(D^nz^{r(n)})(0) = p^{A(n)}U(n)$ with $U(n) \equiv (-a_q)^{j(n)} r(n)!/p^{\lfloor r(n)/p\rfloor} \pmod{pR}$. In particular $U(n + q - 1) \equiv -a_q U(n) \pmod p$.
+\end{itemize}
+\end{stmt}
+
+\begin{proof}
+\begin{itemize}
+\item \textbf{Coordinate.} By \cite[Lemma~2.4]{Al} we have $\ell_m \in R$ for $m < q$, and $p\ell_q \in R$. That lemma's proof is the coefficient identity $(p - p^m)\ell_m = a_m + \sum_{i=2}^{m-1} \ell_i [t^m][p]_F(t)^i$ (the coefficient of $t^m$ in $\ell_F([p]_F(t)) = p\ell_F(t)$), together with an induction, which we spell out. By (H2), every $a_k$ with $k < q$ lies in $pR$; this includes $a_1 = p$. So $[p]_F \equiv P \pmod{t^q}$ with $P \in pR[[t]]$, hence $[p]_F^i \equiv P^i \pmod{t^q}$ and $[t^m][p]_F^i \in p^iR$ for $m < q$. Now induct on $m < q$: if $\ell_i \in R$ for $i < m$, the right-hand side of the identity lies in $pR$, and $p - p^m = p(1 - p^{m-1})$ is $p$ times a unit, so $\ell_m \in R$ because $R$ is $p$-torsion-free. So $z$ is an integral strict coordinate, and $\ell_F = z + b z^q + O(z^{q+1})$ over $K$ with $b = \ell_q$.
+\item \textbf{$pb \equiv a_q$.} Use the same identity at $m = q$. For $i \ge 2$, each factor of $[p]_F^i$ has order $\ge 1$, so the coefficient of $t^q$ in $[p]_F^i$ involves only the coefficients of $[p]_F$ of degree $< q$. Hence $[t^q][p]_F^i \in p^iR \subseteq p^2R$, and $\ell_i \in R$. So $pb(1 - p^{q-1}) \equiv a_q \pmod{p^2}$. Hence $pb \in R$ and $pb \equiv a_q \pmod p$. (In fact mod $p^2$, since $p^{q-1}\cdot pb \in p^2R$; only mod $p$ is used.)
+\item \textbf{(L2) in the coordinate $z$.} (L2) says $m\ell_m \in pR$ for all $m \ge 2$. So $dz/dt = 1 + \sum_{2\le m<q} m\ell_m t^{m-1} \in 1 + pR[[t]]$, and $d\ell_F/dz = (d\ell_F/dt)/(dz/dt) \in 1 + pR[[z]]$. Hence $v^{(z)} := (d\ell_F/dz)^{-1} \in 1 + pR[[z]]$.
+\end{itemize}
+
+Now \S\S2--4 go through in the coordinate $z$, with three changes.
+\begin{itemize}
+\item \textbf{Lemma 2.1 becomes Lemma 2.1$'$:} $\Delta_q = D^q/q! + bD$, i.e.\ $D^q = w p^p(p\Delta_q - (pb) D) = p^p u_0 D + p^{p+1} w\Delta_q$ with $u_0 = -w\cdot pb \in R$ and $\bar u_0 = -\bar a_q \in (R/p)^\times$ (by Lemma~2.2). The proof needs only $\ell_F = z + bz^q + O(z^{q+1})$: for $1 < k < q$, $[u^q]\ell_F(u)^k = 0$, because $\ell_F(u)^k = u^k + O(u^{k+q-1})$. Also $\Delta_j = D^j/j!$ for $j < q$, as before.
+\item \textbf{Lemma 2.3 and Claim 2.4} need only $u_0 \in R$; nothing else changes.
+\item \textbf{Key Lemma 3.1:} replace (I5) by $v^{(z)} \in 1 + pR[[z]]$. Steps 1--3 use only this, $\Delta_q(1) = 0$, and integrality.
+\end{itemize}
+
+The induction of \S4 then gives $U(n) \equiv u_0 U(n-q+1) \equiv -a_q U(n-q+1) \pmod p$, with base $U(r) = r!/p^{\lfloor r/p\rfloor}$. So $U(n) \equiv (-a_q)^{j(n)} r(n)!/p^{\lfloor r(n)/p\rfloor} \pmod p$. The right-hand side is a unit of $R/pR$, which is nonzero because $pR \ne R$. So $U(n) \notin pR$ and $\ord_p (D^nz^{r(n)})(0) = A(n)$.
+
+The minimum does not depend on the coordinate: $D$ is intrinsic, and an integral strict change of coordinates is a bijection of $R[[t]]$ (Step G in \S6). So (a) holds for $F$.
+\end{proof}
+
+\emph{Note on related normal forms.} Berger \cite[Lemmas 1.2--1.3]{Be} shows that every height-two formal group over an unramified $O_K$ has a ``clean'' coordinate, with $[p] = pX + O(X^q)$ and $\log = X + \alpha X^q/p + O(X^{q+1})$, $\alpha \in O_K^\times$. That gives the shape $\ell = z + bz^q + O(z^{q+1})$ used in Lemma~2.1$'$ above, but not the condition (L2), which constrains all coefficients of $\ell'$. This is why Theorem~3 goes through $p$-typification.
+
+\emph{Note on the hypothesis.} The proof never needs $pb$ or $u_0$ to be a unit of $R$. It needs only $u_0 \in R$ (for Lemma~2.3) and $\bar u_0 \in (R/p)^\times$ (for non-vanishing). If $p$ lies in the Jacobson radical of $R$, as for $W(k)$, then $\bar a_q \in (R/p)^\times$ is equivalent to $a_q \in R^\times$. In fact the congruence for $U(n)$ does not use the unit hypothesis at all, and non-vanishing needs only that $\bar a_q$ is not nilpotent in $R/pR$ (\S6.3).
+
+\begin{stmt}{Lemma 5.1}[a sufficient condition for (L2)]
+If $[p]_F'(t) \in p(1 + pR[[t]])$, then $\ell_F' \in 1 + pR[[t]]$.
+\end{stmt}
+
+\begin{proof}
+Write $\ell_F' = \sum_i c_i t^i$, with $c_0 = 1$ and $c_i \in R$ by (I2), since $\ell' = 1/v$. Write $[p]' = p(1 + pg)$ with $g \in R[[t]]$.
+
+Differentiating $\ell([p](t)) = p\ell(t)$ gives $\ell'([p](t))\cdot[p]'(t) = p\ell'(t)$. Compare coefficients of $t^i$ for $i \ge 1$, assuming inductively that $c_k \in pR$ for $1 \le k < i$.
+\begin{itemize}
+\item The term $c_k [p]^k[p]'$ with $k = i$ contributes $c_i\cdot p^i\cdot p(1 + p\cdot g(0))$ to $[t^i]$, since $[p]^i = p^i t^i + O(t^{i+1})$ and $[p]'(0) = p(1 + p\cdot g(0))$. The terms with $k > i$ contribute nothing, since $[p]^k$ has order $k$.
+\item Hence $pc_i(1 - p^i(1 + p\cdot g(0))) = p\cdot[t^i]\bigl((1+pg) + \sum_{1\le k<i} c_k [p]^k (1+pg)\bigr) \in p\cdot pR$.
+\end{itemize}
+$R$ is $p$-torsion-free, so $c_i\cdot u \in pR$ with $u := 1 - p^i(1 + p\cdot g(0)) \in 1 + pR$. Then $c_i = c_i u + c_i(1 - u) \in pR$.
+\end{proof}
+
+(In fact $g(0) = 0$: $[p]_F(t) = pt + O(t^2)$, so $[p]'(0) = p$, and $R$ is $p$-torsion-free. Thus $u = 1 - p^i$; the argument above does not need this.)
+
+\textbf{Examples.}
+\begin{itemize}
+\item \textbf{Katz's $G(\alpha)$.} This is the one-parameter formal group law with $[p](X) = pX + \alpha X^{p^2}$, $\alpha$ a unit. Katz \cite[(2.2), pp.~669--670]{K81} defines $G(\alpha)$ over the ring of integers $R$ of any finite extension of $\QQ_p$, for every unit $\alpha\in R^\times$ (and at every height, with $X^{p^h}$ in place of $X^{p^2}$). He obtains its existence from the Lubin--Tate group $G$ with $[p](X) = pX + X^{p^2}$ \cite[(2.1)]{K81} by the change of parameter $X\to\beta X$, where $\beta^{p^2-1}=\alpha$. Chellali \cite[p.~164]{Ch} defines it ``as in \cite{K81}'' as the unique such formal group over the ring of integers of a finite extension of $\QQ_p$; \cite[Lemma~2.2]{Ch} gives its logarithm, $L(X) = X + \theta X^{p^2} + \sum_{i\ge2} \theta_i X^{1+i(p^2-1)}$ with $\theta = \alpha/(p - p^{p^2})$. Its $p$-series is not a Lubin--Tate series over $\Zpc$, and not even over $W(\FF_{p^2})$ unless $\alpha \equiv 1 \pmod p$, since a Lubin--Tate series for the uniformiser $p$ must be $\equiv X^{\#\text{residue field}} \pmod p$. So Lubin--Tate theory gives its existence only through this twist. Katz leaves implicit why the twisted law has coefficients in $R$; we rely on \cite{K81} for this. Integrality of its coefficients was also checked numerically, to total degree 40 for $p = 2, 3$ and to total degree 60 for $p = 5$, for the six pairs $(p,\alpha)$ listed below (\S7, script s06; earlier independent checks are recorded in Appendix~A). Nothing below depends on this citation, since Theorem~3 covers $G(\alpha)$ as soon as it is integral. $G(\alpha)$ is also the example in \cite[Thm~B]{Al}. We have $[p]' = p + p^2\alpha X^{p^2-1}$, so (L2) holds by Lemma~5.1. Also $a_q = \alpha$ is a unit, and (H2) holds. So Theorem~2 applies, with $U(n+q-1) \equiv -\alpha U(n)$. Since $L$ has no terms of degree $2, \ldots, q-1$, the coordinate $z$ of Theorem~2 is $t$ itself. We verified the conclusion numerically for $(p,\alpha) \in \{(2,1),(2,3),(3,1),(3,2),(5,2),(5,3)\}$, $n \le 80$ (\S7, script s06).
+\item Any law with $[p]_F = pt + \sum_{m\ge2} a_m t^m$, $m a_m \in p^2R$ for all $m \ge 2$, (H2), and $a_q$ a unit mod $p$ satisfies (L2) by Lemma~5.1.
+\end{itemize}
+
+\begin{stmt}{Remark 5.2}[Lubin--Tate groups; a special case of Theorem~3]
+Let $R \to R'$ be an injective map of $p$-torsion-free $\Zpl$-algebras with $pR' \ne R'$ and
+\begin{equation*}
+  p^mR' \cap R = p^mR \text{ for every } m \ge 0, \tag{5.2.1}
+\end{equation*}
+for example $\Zpc \to W(\overline{\FF}_p)$. Suppose $F$ over $R$ becomes isomorphic over $R'$ to $G_2$, by an isomorphism $\varphi(t) = ct + O(t^2)$ with $c \in R'^\times$; $\varphi$ need not be strict. Then the minimum over $R[[t]]$ is $A(n)$. The steps are as follows.
+\begin{itemize}
+\item \emph{Over $R'$.} By Step G (\S6.1), which allows $c \ne 1$, $(D_F^n(g\circ\varphi))(0) = c^n(D_{G_2}^ng)(0)$, and $g \mapsto g\circ\varphi$ is a bijection $R'[[s]] \to R'[[t]]$. The factor $c^n$ is a unit. So, by Theorem~1 over $R'$, the minimum for $F$ over $R'[[t]]$ is $A(n)$.
+\item \emph{Lower bound over $R$.} Put $X_F(n,k) := (D_F^nt^k)(0)$. It lies in $R$, because $F$ is defined over $R$, and in $p^{A(n)}R'$ by the first step. By (5.2.1) it lies in $p^{A(n)}R$. So $(D^nf)(0) = \sum_k f_kX_F(n,k) \in p^{A(n)}R$ for every $f \in R[[t]]$.
+\item \emph{Attainment over $R$.} Suppose every $X_F(n,k)$ with $k \le n$ lay in $p^{A(n)+1}R$. Then $(D^nf)(0) = \sum_{k\le n} f_kX_F(n,k) \in p^{A(n)+1}R'$ for every $f \in R'[[t]]$, contradicting the first step. So some $t^k$ with $k \le n$ has $\ord_p X_F(n,k) = A(n)$.
+\end{itemize}
+
+By Lubin--Tate theory \cite{LT65} (see also \cite[\S5, p.~77]{Hz79}), all Lubin--Tate groups over $W(\FF_{p^2})$ for the uniformiser $p$ are strictly isomorphic over $W(\FF_{p^2})$. $G_2$ is one of them, since $[p]_{G_2} \equiv t^q \pmod p$ \cite[\S5, (5.4) and the sentence after it, p.~77]{Hz79}; \cite[\S5.3]{Al} states the same. This argument therefore gives (a) for every Lubin--Tate group of $(\QQ_{p^2}, p)$, even in coordinates where (L2) fails.
+
+For Lubin--Tate groups, which have exact height two, Theorem~3 below supersedes this remark. For general $R \to R'$ it does not. For example, take $R = \Zpc[X]$, $R' = \Zpc[X^{\pm1}]$ (which satisfy (5.2.1)) and $F(x,y) = X^{-1}G_2(Xx, Xy)$, which is isomorphic over $R'$ to $G_2$ by $\varphi(t) = Xt$. Then $a_q(F) = X^{q-1}a_q(G_2)$ is not a unit mod $p$, so Theorem~3 does not apply, while this remark does (and so does Proposition~6.5(2), since $X^{q-1}$ is not nilpotent in $\FF_p[X]$).
+\end{stmt}
+
+\begin{stmt}{Remark 5.3}[shortcuts under (L2)]
+The first two items were found during the Lean formalisation of Theorem~2 (\S9.1), which uses them; the third was added in v3.3 at an AI referee's suggestion. We have checked each item by hand. Write $P = \ell_F' = 1 + pB$ with $B \in tR[[t]]$, which is (L2).
+\begin{itemize}
+\item \emph{Integrality of $z$ without \cite[Lemma~2.4]{Al}.} For $m \ge 2$, $m\ell_m = P_{m-1} \in pR$. Let $2 \le m < q$. If $p \nmid m$, then $m \in \Zpl^\times$ and $\ell_m = P_{m-1}/m \in R$. If $p \mid m$, then $m = kp$ with $1 \le k \le p-1$ (since $m < p^2$). Then $P_{m-1} = px$ with $x \in R$, so $k\ell_m = x$ because $R$ is $p$-torsion-free, and $\ell_m = x/k \in R$. Also $pb = p\ell_q = P_{q-1}/p \in R$. So under (L2) the first claim of the coordinate bullet is immediate. Equivalently, $z$ is the unique polynomial of degree $\le q-1$ with $z(0) = 0$ and $dz/dt \equiv P \pmod{t^{q-1}}$.
+\item \emph{$pb \equiv a_q \pmod p$ without the logarithm.} From (2.6.1) and its mirror image $P(F(X,Y))\cdot\partial_XF(X,Y) = P(X)$ ($F$ is commutative), induction on $n$ with $[n+1](t) = F([n](t), t)$ gives $P([n](t))\cdot[n]'(t) = nP(t)$ over $R$. Take $n = p$. By (H2), write $[p] = pA + t^qH$ with $A \in R[t]$ of degree $\le q-1$ and $H(0) = a_q$.
+  \begin{itemize}
+  \item Modulo $t^q$, $[p] \equiv pA$, so $B([p]) \equiv B(pA) \in pR[[t]]$, since $B$ has no constant term. Hence $P([p]) \equiv 1 + p^2E \pmod{t^q}$ with $E \in R[[t]]$.
+  \item Also $[p]' \equiv pA' + q\cdot a_q\cdot t^{q-1} \pmod{t^q}$, and $\deg A' \le q - 2$.
+  \item Comparing coefficients of $t^{q-1}$ in $P([p])\cdot[p]' = pP$ gives $q\cdot a_q + p^3x = p\cdot P_{q-1} = p^2\cdot(pb)$ for some $x \in R$.
+  \item Since $q = p^2$ and $R$ is $p$-torsion-free, $pb = a_q + px$.
+  \end{itemize}
+\item \emph{The shape of $P^{(z)} := 1/v^{(z)}$ inside $R$.} $D$ is intrinsic (Step G, \S6.1), so $D(z) = v\cdot(dz/dt)$ and $D(z) = v^{(z)}(z)$, i.e.\ $P^{(z)}(z(t))\cdot(dz/dt) = P(t)$ in $R[[t]]$. Since $dz/dt$, the truncation of $P$ below degree $q-1$, is a polynomial of degree $\le q-2$ in $1 + pR[t]$ (by (L2)), $P^{(z)}(z(t)) = P/(dz/dt) \in 1 + pR[[t]]$ and $P^{(z)}(z(t)) \equiv 1 \pmod{t^{q-1}}$. As $z = t + O(t^2)$, this gives $P^{(z)} \in 1 + pR[[z]]$ and $P^{(z)} \equiv 1 + cz^{q-1} \pmod{z^q}$. Comparing coefficients of $t^{q-1}$, where $dz/dt$ has none, gives $c = P_{q-1} = p\cdot(pb)$. This is the shape used in Remark~2.6, with $v^{(z)} \in 1 + pR[[z]]$ for the Key Lemma.
+\end{itemize}
+
+So, under (L2), the proof of Theorem~2 can be carried out entirely in $R$: the coordinate bullet by the first item, $pb \equiv a_q$ by the second, and Lemma~2.1$'$ and the Key Lemma by Remark~2.6 together with the third item. The second item uses (L2), and the argument via \cite[Lemma~2.4]{Al} uses only (H2). We keep the latter because Proposition~6.5(3) and Remark~6.6 need the coordinate $z$ and $pb \equiv a_q$ under (H2) alone.
+\end{stmt}
+
+\section{Theorem 3: every formal group of exact height two}
+
+Notation: $\ell_F = \sum \ell_m t^m$, $a_m = [t^m][p]_F$, and $D = \ell_F'(t)^{-1}\, d/dt$.
+
+\begin{stmt}{Theorem 3}
+Let $R$ be a $p$-torsion-free $\Zpl$-algebra with $pR \ne R$, and let $F$ be a formal group law over $R$ such that
+\begin{itemize}
+\item (H2): $[p]_F \in pR[[t]] + t^qR[[t]]$, and
+\item $\bar a_q \in (R/pR)^\times$.
+\end{itemize}
+Let $G$ be the canonical $p$-typification of $F$ (Step A below, Lemma~6.2), with $\ell_G(t) = \sum_{k\ge0} \ell_{p^k} t^{p^k}$. Let $\theta \in t + t^2R[[t]]$ be the strict isomorphism with $\ell_G\circ\theta = \ell_F$, and put $\psi := \theta + \ell_p\cdot\theta^p$. Then:
+\begin{enumerate}[label=\arabic*.]
+\item $p^k \ell_{p^k} \in p^{\lceil k/2\rceil}R$ for all $k \ge 1$. In particular $\ell_p \in R$, so $\psi \in t + t^2R[[t]]$.
+\item For every $n \ge 1$, $\min_{f\in R[[t]]} \ord_p (D^nf)(0) = A(n)$. The minimum is attained at $f = \psi^{r(n)}$, and also at $\psi'^{r(n)}$ for any $\psi' \in R[[t]]$ with $\psi' \equiv \psi \pmod{pR[[t]]}$.
+\item Write $(D^n\psi^{r(n)})(0) = p^{A(n)}U(n)$. Then $U(n) \equiv (-a_q)^{j(n)} r(n)!/p^{\lfloor r(n)/p\rfloor} \pmod{pR}$. In particular $U(n+q-1) \equiv -a_q U(n) \pmod p$.
+\item The function $t^{r(n)}$ in the given coordinate is not always a minimiser (Remark~6.1).
+\end{enumerate}
+\end{stmt}
+
+\begin{stmt}{Corollary 6.0}[formal groups over $W(k)$]
+Let $O$ be a local $p$-torsion-free $\Zpl$-algebra whose maximal ideal is $pO$, and put $k = O/pO$. Examples are $W(k)$ for a perfect field $k$ of characteristic $p$, a Cohen ring of an arbitrary field $k$ of characteristic $p$, $\Zpl$ and $\Zpc$. Every formal group law $F$ over $O$ whose reduction to $k$ has exact height two satisfies the hypotheses of Theorem~3, so parts 1--3 hold for $F$.
+\end{stmt}
+
+\begin{proof}[Proof of the corollary]
+We use the structure theorem for endomorphisms in characteristic $p$ \cite[Ch.~IV, \S7, Prop.~7.2]{Si}: over a field $k$ of characteristic $p$, the series $[p]_F$ mod $p$ is either 0 (height $\infty$) or of the form $g(t^{p^h})$ with $g'(0) \ne 0$, where $h \ge 1$ is the height. Exact height two therefore means that $[p]_F$ mod $p$ lies in $t^q k[[t]]$ with nonzero $t^q$-coefficient. Since $O/pO = k$, that is exactly (H2) together with $\bar a_q \ne 0$. Since $O$ is local with maximal ideal $pO$, $\bar a_q \ne 0$ gives $a_q \in O^\times$. Conversely, (H2) with $\bar a_q \ne 0$ means exact height two, while heights $\ge 3$ and $\infty$ give (H2) with $\bar a_q = 0$, and height one violates (H2). So over $O$ the class in Theorem~3 is exactly the class of exact-height-two laws.
+\end{proof}
+
+What is used is that $p$ generates the maximal ideal of $O$, so that $O/pO$ is the residue field. (For an imperfect field $k$, the maximal ideal of the Witt ring $W(k)$ is $VW(k)$, which is strictly larger than $pW(k)$; we make no claim about $W(k)$ then.) Over a ramified base, height is read modulo a uniformiser $\pi$, and exact height two mod $\pi$ need not imply (H2) mod $p$. We make no claim there, and Remark~6.7 shows that the conclusion can then fail.
+\subsection{Proof of Theorem 3}
+
+\textbf{Step A (Cartier $p$-typification).} We use the following classical fact in the form below, and include a self-contained proof so that no theorem number needs to be relied on.
+
+\begin{stmt}{Lemma 6.2}[$p$-typification over a $p$-torsion-free $\Zpl$-algebra]
+Let $R$ be a $p$-torsion-free $\Zpl$-algebra, $K = R[1/p]$, and $F$ a one-dimensional commutative formal group law over $R$ with logarithm $\ell_F = \sum_{m\ge1} \ell_m t^m \in K[[t]]$. Then there is $\delta \in t + t^2R[[t]]$ with
+\[
+  \ell_F\circ\delta = \sum_{k\ge0} \ell_{p^k} t^{p^k}.
+\]
+Consequently $G(x,y) := \delta^{-1}(F(\delta(x),\delta(y)))$ is a formal group law over $R$ with logarithm $\ell_G = \sum_k \ell_{p^k} t^{p^k}$, and $\theta := \delta^{-1} \in t + t^2R[[t]]$ is a strict isomorphism $F \to G$ with $\ell_G\circ\theta = \ell_F$.
+\end{stmt}
+
+This is the torsion-free case of Cartier's theorem \cite{Ca67}; see also Hazewinkel \cite[Ch.~III, Thm~(15.2.9) (proved as (16.4.14)) and Prop.~(15.2.6)]{Hz78} and Ravenel \cite[Thm~A2.1.18, with (A2.1.23)--(A2.1.24)]{Ra}, where (A2.1.23) is the $p$-typifying map and (A2.1.24) the $p$-typical logarithm. (The proof below makes these citations unnecessary.) The proof is the usual curve-theoretic one, specialised to the identity curve and written with symmetric functions so that no roots of unity are needed.
+
+\begin{proof}
+Write ``curve'' for an element of $tR[[t]]$. For a curve $\gamma$ write $\ell_F\circ\gamma = \sum_m c_m(\gamma) t^m \in K[[t]]$; since $\ell_F$ has an inverse $e_F$ over $K$, $\gamma$ is determined by $\ell_F\circ\gamma$. Recall that $[-1]_F$ and, for every integer $n$ prime to $p$, $[1/n]_F$ (the compositional inverse of $[n]_F(t) = nt + O(t^2)$, $n \in R^\times$) lie in $tR[[t]]$, with $\ell_F\circ[c]_F = c\cdot\ell_F$.
+
+\emph{(i) Frobenius.} Fix $n \ge 1$ and a curve $\gamma$. Put $S(X_1, \ldots, X_n) := \gamma(X_1) +_F \cdots +_F \gamma(X_n) \in R[[X_1, \ldots, X_n]]$. $S$ is symmetric because $F$ is commutative and associative. By the fundamental theorem on symmetric polynomials, applied to each homogeneous component, $S = H(e_1, \ldots, e_n)$ for a unique $H \in R[[E_1, \ldots, E_n]]$ with $H(0) = 0$, where $e_i$ are the elementary symmetric polynomials. Define
+\[
+  (F_n\gamma)(t) := H(0, \ldots, 0, (-1)^{n-1}t) \in tR[[t]].
+\]
+Over $K$ we have $\ell_F\circ S = \sum_i \ell_F(\gamma(X_i)) = \sum_m c_m(\gamma) p_m(X)$, where $p_m$ is the $m$-th power sum. Write $p_m = P_m(e_1, \ldots, e_n)$ with $P_m \in \ZZ[E]$ isobaric of weight $m$ ($E_i$ of weight $i$). The map $K[[E]] \to K[[X]]$, $E_i \mapsto e_i$, is injective (it respects weights, and the $e_i$ are algebraically independent), so $\ell_F(H(E)) = \sum_m c_m(\gamma) P_m(E)$ in $K[[E]]$; the right side converges because $P_m$ has $E$-degree $\ge m/n$. Substituting $E = (0, \ldots, 0, (-1)^{n-1}t)$, a continuous $K$-algebra map $K[[E]] \to K[[t]]$, gives $\ell_F((F_n\gamma)(t)) = \sum_m c_m(\gamma) P_m(0, \ldots, 0, (-1)^{n-1}t)$. Newton's identities, with $E_1 = \cdots = E_{n-1} = 0$ and $E_n = (-1)^{n-1}t$, give $P_m = 0$ for $1 \le m < n$, $P_n = (-1)^{n-1}n E_n = nt$, and $P_m = (-1)^{n-1}E_n P_{m-n} = t\cdot P_{m-n}$ for $m > n$. Hence $P_m = n t^{m/n}$ if $n \mid m$ and $P_m = 0$ otherwise, and
+\[
+  \ell_F\circ(F_n\gamma) = n \sum_{k\ge1} c_{kn}(\gamma) t^k.
+\]
+
+\emph{(ii) Projection.} Now let $n = l$ be a prime different from $p$, so $l \in R^\times$. Put $\pi_l\gamma := [1/l]_F((F_l\gamma)(t^l)) \in tR[[t]]$. By (i), $\ell_F\circ(\pi_l\gamma) = \sum_{l \mid m} c_m(\gamma) t^m$. In particular $\pi_l\gamma$ has order $\ge l$, and $\gamma' := \gamma -_F \pi_l\gamma \in tR[[t]]$ satisfies
+\[
+  \ell_F\circ\gamma' = \sum_{l \nmid m} c_m(\gamma) t^m, \qquad \gamma' \equiv \gamma \pmod{t^l},
+\]
+the congruence because $F(x, [-1]_F(y)) \equiv x \pmod{y}$ and $\pi_l\gamma$ has order $\ge l$.
+
+\emph{(iii) Iteration.} List the primes different from $p$ as $l_1 < l_2 < \cdots$. Put $\delta_0 = t$ and $\delta_i := \delta_{i-1} -_F \pi_{l_i}\delta_{i-1}$. By (ii), $\delta_i \in tR[[t]]$, $\delta_i \equiv \delta_{i-1} \pmod{t^{l_i}}$, and $\ell_F\circ\delta_i = \sum \ell_m t^m$, the sum over $m \ge 1$ divisible by none of $l_1, \ldots, l_i$. Since $l_i \to \infty$, the $\delta_i$ converge $t$-adically to some $\delta \in tR[[t]]$, and $\delta \equiv \delta_0 = t \pmod{t^2}$ because every $l_i \ge 2$. Composition with $\ell_F$ is $t$-adically continuous, so the coefficient of $t^m$ in $\ell_F\circ\delta$ equals that in $\ell_F\circ\delta_i$ for any $i$ with $l_i > m$: it is $\ell_m$ if $m$ has no prime factor other than $p$, and $0$ otherwise. So $\ell_F\circ\delta = \sum_k \ell_{p^k} t^{p^k}$.
+
+Finally $\delta \in t + t^2R[[t]]$ has an inverse $\theta$ in $t + t^2R[[t]]$, so $G$ is a formal group law over $R$, and its logarithm is $\ell_F\circ\delta$ because $\ell_F(\delta(G(x,y))) = \ell_F(F(\delta(x),\delta(y))) = \ell_F(\delta(x)) + \ell_F(\delta(y))$.
+\end{proof}
+
+We take $G$ and $\theta = \delta^{-1}$ from Lemma~6.2, so $\ell_G\circ\theta = \ell_F$. $W(k)$ is a $\Zpc$-algebra, hence a $\Zpl$-algebra, so Step A applies there. The conclusion of Lemma~6.2 was also checked numerically: $\theta = \delta^{-1}$ is integral, to the computed degree, for 80 non-$p$-typical laws (\S7, script s07).
+
+\textbf{Step B ((H2) and $\bar a_q$ survive strict isomorphism).} $[p]_G = \theta\circ[p]_F\circ\theta^{-1}$. Mod $p$, $[p]_F \equiv \bar a_q t^q + O(t^{q+1})$ and $\bar\theta = t + O(t^2)$. Hence $[p]_G \equiv \bar a_q t^q + O(t^{q+1}) \pmod{p}$. So $G$ satisfies (H2), and $a_q(G) \equiv a_q(F) \pmod{p}$.
+
+\textbf{Step C (the Araki generators are integral).} Write $\ell_G = \sum_k \lambda_k t^{p^k}$ with $\lambda_k = \ell_{p^k}$ and $\lambda_0 = 1$. Set $v_0 = p$ and define $v_k \in K$ ($k \ge 1$) by the Araki recursion
+\[
+  p\lambda_k = \sum_{i=0}^{k} \lambda_{k-i} v_i^{p^{k-i}}, \quad\text{equivalently}\quad (p - p^{p^k})\lambda_k = \sum_{j<k} \lambda_j v_{k-j}^{p^j}.
+\]
+(These $v_k$ are constants, unrelated to the series $v(t)$.)
+
+\emph{Claim: $v_k \in R$ for all $k$.} Induct on $k$; $v_0 = p \in R$. Assume $v_0, \ldots, v_{k-1} \in R$ and put
+\[
+  h := [p]_G(x) -_G {\textstyle\sum^G_{i<k}} v_i x^{p^i},
+\]
+where the sum and difference are taken in $G$. Then $h \in R[[x]]$. Its logarithm is
+\[
+  \ell_G(h) = p\ell_G(x) - \sum_{i<k} \sum_j \lambda_j v_i^{p^j} x^{p^{i+j}}.
+\]
+The coefficient of $x^{p^m}$ is $p\lambda_m - \sum_{i\le\min(m,k-1)} \lambda_{m-i} v_i^{p^{m-i}}$. By the recursion it vanishes for $m < k$, and for $m = k$ it equals $\lambda_0v_k = v_k$. So $\ell_G(h) = v_k x^{p^k} + O(x^{p^{k+1}})$. Hence $h = e_G(\ell_G(h)) = v_k x^{p^k} + O(x^{2p^k})$. Since $h$ is integral, $v_k \in R$.~\qed
+
+Hazewinkel's recursion $p\lambda_k = \sum_{i<k} \lambda_i v_{k-i}^{p^i}$ would serve equally. By the universality of $\Zpl[v_1, v_2, \ldots]$ \cite[Thm~A2.1.25, (A2.2.1), Thm~A2.2.3]{Ra}, its generators are integral too. The two sets of generators differ, but $v_1^A = (1 - p^{p-1})v_1^H$ and $v_2^A \equiv v_2^H \pmod{p}$, so either choice works below.
+
+\textbf{Step D ((H2) forces $v_1 \in pR$).} Apply Step C with $k = 1$: $[p]_G = px +_G h$ with $h = v_1x^p + O(x^{2p})$. The cross terms of $G(px, h)$ are multiples of $(px)\cdot h$, so they have degree $\ge p + 1$. Hence:
+\begin{itemize}
+\item $a_m(G) = 0$ for $1 < m < p$;
+\item $a_p(G) = v_1 = p\lambda_1(1 - p^{p-1})$, by the Araki recursion at $k = 1$.
+\end{itemize}
+(In Hazewinkel's normalisation, $a_p = v_1^H(1 - p^{p-1})$; for $p = 2$ this is $a_2 = -v_1^H$.) Since $G$ satisfies (H2) (Step B) and $p < q$, $a_p(G) \in pR$. So $v_1 \in pR$, and since $R$ is $p$-torsion-free and $1 - p^{p-1}$ is a unit, $\lambda_1 \in R$.
+
+\textbf{Step E ($\lambda_k \in p^{-\lfloor k/2\rfloor}R$ for all $k$).} This holds for $k = 0, 1$. For $k \ge 2$, use the Araki form $(p - p^{p^k})\lambda_k = \sum_{j<k} \lambda_j v_{k-j}^{p^j}$, in which $p - p^{p^k}$ is $p$ times a unit, and assume the claim below $k$.
+\begin{itemize}
+\item The term $j = k-1$ is $\lambda_{k-1}v_1^{p^{k-1}}$. It lies in $p^{p^{k-1} - \lfloor (k-1)/2\rfloor}R \subseteq p^{1-\lfloor k/2\rfloor}R$, since $p^{k-1} - \lfloor (k-1)/2\rfloor \ge 1 - \lfloor k/2\rfloor$.
+\item The terms $j \le k-2$ lie in $p^{-\lfloor j/2\rfloor}R \subseteq p^{-\lfloor (k-2)/2\rfloor}R = p^{1-\lfloor k/2\rfloor}R$. Here $v_{k-j} \in R$ is arbitrary.
+\end{itemize}
+Dividing by $p$ times a unit gives $\lambda_k \in p^{-\lfloor k/2\rfloor}R$. Only $v_1 \in pR$ was used: $v_2$ may be a unit and $v_{\ge3}$ may be anything. Hence $p^k\lambda_k \in p^{\lceil k/2\rceil}R \subseteq pR$ for $k \ge 1$. This is part 1 of Theorem 3, and it gives
+\[
+  \text{(L2) for } G\text{:}\quad \ell_G' = 1 + \sum_{k\ge1} p^k\lambda_k t^{p^k-1} \in 1 + pR[[t]].
+\]
+The bound is sharp: for the Honda group, $\lambda_{2m} = p^{-m}$.
+
+\textbf{Step F (Theorem 2 applied to $G$).} By Steps B and E, $G$ satisfies (H2), $\bar a_q(G) = \bar a_q(F) \in (R/p)^\times$ and (L2). Its Theorem 2 coordinate is $z = t + \sum_{2\le m<q} \ell_m(G) t^m = t + \lambda_1t^p$, since $\ell_G$ has no other terms of degree $< q$. Explicitly:
+\begin{itemize}
+\item $z$ is an integral strict coordinate, and $\ell_G = z + \lambda_2t^q + O(t^{p^3}) = z + bz^q + O(z^{q+1})$ over $K$, with $b = \lambda_2$. (Indeed $t = z - \lambda_1z^p + \cdots$, so $t^q = z^q + O(z^{q+p-1})$.) By Step E, $pb \in R$.
+\item $dz/dt = 1 + p\lambda_1t^{p-1} \in 1 + pR[[t]]$, so $d\ell_G/dz \in 1 + pR[[z]]$.
+\item From $(p - p^q)\lambda_2 = \lambda_1v_1^p + v_2$ and $v_1 \in pR$, $pb \equiv v_2 \pmod{p}$. Also $[p]_G = px +_G v_1x^p +_G h_2$ with $h_2 = v_2x^q + O(x^{2q})$ by Step C, so $[p]_G \equiv v_2 x^q \pmod{(p, x^{q+1})}$. Hence $pb \equiv a_q(G) \equiv a_q(F) \pmod{p}$. The coefficient identity in the proof of Theorem 2 gives the same congruence.
+\end{itemize}
+
+Theorem 2 for $G$ now gives, with $D_G$ the invariant derivation of $G$:
+\begin{itemize}
+\item $\min_g \ord_p (D_G^ng)(0) = A(n)$;
+\item $X_G(n) := (D_G^n z^{r(n)})(0) = p^{A(n)}U(n)$ with $U(n) \equiv (-a_q)^{j(n)} r(n)!/p^{\lfloor r(n)/p\rfloor} \pmod{p}$.
+\end{itemize}
+
+\textbf{Step G (transport along an isomorphism).} Let $\varphi\colon F \to G$ be an isomorphism over $R$ with $\varphi(t) = ct + O(t^2)$, $c \in R^\times$, so $\ell_G\circ\varphi = c\ell_F$. Differentiating, $\varphi' = c\ell_F'/(\ell_G'\circ\varphi)$, and so
+\[
+  D_F(g\circ\varphi) = \ell_F'^{\,-1}\cdot(g'\circ\varphi)\cdot\varphi' = c\cdot(D_G g)\circ\varphi, \quad\text{hence}\quad (D_F^n(g\circ\varphi))(0) = c^n(D_G^ng)(0),
+\]
+using $\varphi(0) = 0$. The map $g \mapsto g\circ\varphi$ is a bijection $R[[s]] \to R[[t]]$, because $\varphi^{-1} \in R[[s]]$ when $c$ is a unit. The valuations at corresponding functions differ by the unit $c^n$, so the two minima coincide.
+
+Take $\varphi = \theta$, which is strict ($c = 1$). Then $\psi = z\circ\theta$, because $z\circ\theta = \theta + \lambda_1\theta^p$ and $\lambda_1 = \ell_p$. So the values are literally equal: $(D_F^n\psi^r)(0) = (D_G^nz^r)(0) = X_G(n)$. This gives part 2 (minimum $A(n)$, attained at $\psi^{r(n)}$) and part 3 ($U(n)$ is the same number as in Step F).
+
+Finally, suppose $\psi' \equiv \psi \pmod{pR[[t]]}$. Then $\psi'^r - \psi^r \in pR[[t]]$, and Lemma~2.3 for $F$ (which holds for $F$ by the same transport) gives $(D^n(\psi'^r - \psi^r))(0) \in p^{A(n)+1}R$. So $\psi'^r$ is also a witness.~\qed
+
+\subsection{The naive witness can fail}
+
+\begin{stmt}{Remark 6.1}[counterexample: $t^{r(n)}$ is not coordinate-independent]
+Take $p = 2$, so $q = 4$. Let $\ell$ be the Honda logarithm and $\varphi(s) = s + s^7$. Let $H$ be the formal group law with $\ell_H = \ell\circ\varphi$. Then $\varphi\colon H \to G_2$ is a strict integral isomorphism, so $H$ is integral, of exact height two, and strictly isomorphic to $G_2$. Here $n = 7$ has $r(7) = 1$ and $A(7) = \lceil 14/3\rceil - 1 = 4$.
+
+By Step G, $(D_H^7 s)(0) = (D_{G_2}^7 \varphi^{-1}(t))(0)$. Now $\varphi^{-1}(t) = t - t^7 + O(t^{13})$, and $(D_{G_2}^7 t^k)(0) = 0$ for $k > 7$ by (I3). So
+\[
+  (D_H^7 s)(0) = X(7,1) - X(7,7) = 7! - 7! = 0,
+\]
+where $X(n,k) := (D_{G_2}^nt^k)(0)$. Here $X(7,1) = 7!\cdot[z^7]e(z) = 7!$, because $e(z) = z - z^4/2 + z^7 + \cdots$, and $X(7,7) = 7!$ by (I3). So $s^{r(7)} = s$ is not a minimiser at $n = 7$.
+
+The minimum is still $A(7) = 4$, attained for instance at $s^7$ (value $7!$, with $v_2(7!) = 4$) and at $\varphi(s)$, the pull-back of the Honda coordinate. This does not contradict Theorem 1, which asserts the witness $t^{r(n)}$ only in Honda's own coordinate, or Theorem 2, whose hypothesis (L2) fails here (the coefficient 7 of $s^6$ in $\ell_H'$ is not in $2\ZZ$).
+
+The same phenomenon occurs elsewhere:
+\begin{itemize}
+\item $p = 3$, $\varphi = s + s^{17}$, $n = 17$: $(D^{17}s)(0) = 0$, while $A(17) = 6$;
+\item $p = 5$, $\varphi = s + s^{49}$, $n = 49$: $s^{r(n)}$ is not a minimiser.
+\end{itemize}
+
+All three were checked in exact integer arithmetic (\S7, script s08); in the case $p = 5$ the value $(D_H^{49}s)(0)$ is in fact $0$. In pseudo-random dense coordinates the naive witness also fails. We used five coordinates $\varphi(s) = s + \sum_{m=2}^{200} c_m s^m$ for each $p \in \{2, 3, 5\}$, with integers $c_m \in [-1000, 1000]$ derived deterministically from SHA-256 (the exact scheme is in script s08), and $n \le 200$. For $p = 2$, $t^{r(n)}$ fails in two of the five coordinates, in each case at exactly the 33 orders $n \equiv 1 \pmod{6}$ with $7 \le n \le 199$. For $p = 3$ it fails at 8 orders in each of three coordinates, and for $p = 5$ at 1 or 2 orders in each of four coordinates. Every observed failure has $r(n) = 1$. These counts describe the sample only. On the 80 non-$p$-typical laws of script s07 ($p = 2, 3, 5, 7$), $t^{r(n)}$ fails in 25 cases, again only at orders with $r(n) = 1$.
+\end{stmt}
+
+\begin{stmt}{Remark 6.3}[observed, not proved: a simpler witness?]
+$\theta^{r(n)}$ is $t^{r(n)}$ in the canonical $p$-typical coordinate, without the correction $\ell_p\theta^p$ that defines $\psi$. In the computations package (\S7, script s07), $\theta^{r(n)}$ is also a witness, i.e.\ $\ord_p (D^n\theta^{r(n)})(0) = A(n)$, for all $n$ in range and in all 80 tested laws: four $p$-typical classes, each in five coordinates, for $p = 2, 3, 5, 7$ with $n \le 100, 90, 80, 100$. In 46 of these laws $\ell_p$ is a unit, so $\theta \not\equiv \psi \pmod{p}$ and the last clause of Theorem 3(2) does not explain it. An earlier independent computation found the same in 30 other (law, prime) combinations (Appendix A). \textbf{We conjecture, but have not proved, that $\theta^{r(n)}$ is always a witness under the hypotheses of Theorem 3.} Nothing in this paper depends on this. For the Honda group $\theta = \psi = t$.
+\end{stmt}
+
+\subsection{The role of the hypotheses}
+
+Throughout this subsection $R$ is a $p$-torsion-free $\Zpl$-algebra and $F$ satisfies (H2). We make \textbf{no} assumption on $\bar a_q$ unless stated. Put $c(r) := r!/p^{\lfloor r/p\rfloor}$ for $1 \le r \le q-1$. By Legendre's formula $v_p(r!) = \lfloor r/p\rfloor + \lfloor r/p^2\rfloor = \lfloor r/p\rfloor$ for $r < p^2$, so $c(r)$ is a positive integer prime to $p$.
+
+\begin{stmt}{Remark 6.4}[the unit-law congruence uses only (H2)]
+Let $G$, $\theta$ and $\psi = \theta + \ell_p\theta^p$ be as in Theorem 3. Then $\psi \in t + t^2R[[t]]$, every integral $f$ satisfies $(D^nf)(0) \in p^{A(n)}R$, and
+\[
+  (D^n\psi^{r(n)})(0) = p^{A(n)}U(n) \text{ with a unique } U(n) \in R, \quad U(n) \equiv (-a_q)^{j(n)} c(r(n)) \pmod{pR}.
+\]
+\end{stmt}
+
+\begin{proof}[Proof (by inspection of \S\S4--6)]
+$U(n)$ is unique because $R$ is $p$-torsion-free. We list where each hypothesis enters.
+\begin{itemize}
+\item Lemma~6.2 (Step A) uses only that $R$ is a $p$-torsion-free $\Zpl$-algebra.
+\item Step B uses (H2) only. It gives (H2) for $G$ and $a_q(G) \equiv a_q(F) \pmod{p}$, with no condition on $\bar a_q$.
+\item Steps C--E use only $v_1 \in pR$, which comes from (H2) (Step D). So $\ell_p \in R$, $\psi$ is integral, and $G$ satisfies (L2).
+\item Step F applies the proof of Theorem 2 to $G$. In that proof, the coordinate bullet and $pb \equiv a_q$ use (H2) only. Lemma~2.1$'$ uses only the shape $\ell = z + bz^q + O(z^{q+1})$. Lemma~2.3 and Claim~2.4 need only $u_0 \in R$. The Key Lemma uses $v^{(z)} \in 1 + pR[[z]]$, $\Delta_q(1) = 0$ and integrality. The induction of \S4 then produces $U(n) \in R$ with $X(n) = p^{A(n)}U(n)$ and $U(n) \equiv u_0U(n-q+1) \pmod{p}$, with base value $U(r) = c(r)$ and $\bar u_0 = -\bar a_q$ (Lemma~2.2). None of this uses $\bar a_q \in (R/p)^\times$ or $pR \ne R$.
+\item The unit hypothesis enters only in the final sentence of the proof of Theorem 2 (``The right-hand side is a unit of $R/pR$ \ldots\ So $U(n) \notin pR$''), which is the non-vanishing step. In \S4 the corresponding step is the paragraph headed \emph{Conclusion}.
+\item Step G (transport along the strict isomorphism $\theta$, including the transport of Lemma~2.3) uses no hypothesis on $a_q$.\qedhere
+\end{itemize}
+\end{proof}
+
+Numerically, the congruence also holds for laws with $a_q$ not a unit mod $p$: over $\Zpc \times \Zpc$, over rings with $\bar a_q$ nilpotent, and at height three (\S7, script s09).
+
+\begin{stmt}{Proposition 6.5}
+Let $R$ be a $p$-torsion-free $\Zpl$-algebra and $F$ a formal group law over $R$ satisfying (H2).
+\begin{enumerate}[label=\arabic*.]
+\item (Remark~6.4.) For every $n \ge 1$, $(D^n\psi^{r(n)})(0) = p^{A(n)}U(n)$ with $U(n) \equiv (-a_q)^{j(n)} c(r(n)) \pmod{pR}$.
+\item If $\bar a_q$ is not nilpotent in $R/pR$, then $pR \ne R$, and for every $n \ge 1$, $\min_{f\in R[[t]]} \ord_p (D^nf)(0) = A(n)$, attained at $\psi^{r(n)}$.
+\item If $a_q \in pR$, then $(D^q f)(0) \in p^{A(q)+1}R$ for every $f \in R[[t]]$, so the minimum at $n = q$ is at least $A(q) + 1 = p + 1$.
+\end{enumerate}
+\end{stmt}
+
+\begin{proof}
+Part 1 is Remark~6.4.
+
+\emph{Part 2.} In the zero ring every element is nilpotent, so $R/pR \ne 0$, i.e.\ $pR \ne R$. The nilradical of $R/pR$ is the intersection of its prime ideals \cite[Prop.~1.8]{AM}. Since $\bar a_q$ is not nilpotent, some prime ideal of $R/pR$ does not contain $\bar a_q$. Its preimage $P$ is a prime ideal of $R$ with $pR \subseteq P$ and $a_q \notin P$.
+
+Fix $n \ge 1$ and put $r = r(n)$, $j = j(n)$.
+\begin{itemize}
+\item $c(r)$ is an integer prime to $p$, hence a unit of $\Zpl$, hence a unit of $R$ ($R$ is a $\Zpl$-algebra). A prime ideal contains no unit, so $c(r) \notin P$.
+\item $(-a_q)^j \notin P$: for $j = 0$ it is $1$, and for $j \ge 1$ this holds because $P$ is prime and $a_q \notin P$.
+\item So $(-a_q)^j c(r) \notin P$, again because $P$ is prime.
+\end{itemize}
+By part 1, $U(n) - (-a_q)^j c(r) \in pR \subseteq P$. Hence $U(n) \notin P$, and in particular $U(n) \notin pR$.
+
+Now $X(n) := (D^n\psi^r)(0) = p^{A(n)}U(n) \in p^{A(n)}R$. Suppose $X(n) \in p^{A(n)+1}R$, say $X(n) = p^{A(n)+1}y$ with $y \in R$. Then $p^{A(n)}(U(n) - py) = 0$, and since $R$ is $p$-torsion-free, $U(n) = py \in pR$, a contradiction. So $X(n) \in p^{A(n)}R$ and $X(n) \notin p^{A(n)+1}R$. Since the ideals $p^mR$ decrease, this means $\ord_p X(n) = A(n)$ exactly (\S2). By Remark~6.4 every integral $f$ has $\ord_p (D^nf)(0) \ge A(n)$. So the minimum is $A(n)$, attained at $\psi^r$.
+
+\emph{Part 3.} Let $z = t + \sum_{2\le m<q} \ell_m t^m$ be the coordinate of the proof of Theorem 2, built from $F$ itself. The coordinate bullet there uses (H2) only, so $z$ is an integral strict coordinate, $\ell_F = z + bz^q + O(z^{q+1})$ with $b = \ell_q$, $pb \in R$ and $pb \equiv a_q \pmod{p}$. Lemma~2.1$'$, whose proof uses only this shape of $\ell_F$, gives in $\End_K(K[[z]])$
+\[
+  D^q = wp^p(p\Delta_q - (pb)D).
+\]
+If $a_q \in pR$ then $pb \in pR$, say $pb = pc$ with $c \in R$. Hence $D^q = wp^{p+1}(\Delta_q - cD)$, and since $\Delta_q$ and $D$ preserve $R[[z]]$, $D^q$ maps $R[[z]]$ into $p^{p+1}R[[z]]$. Since $R[[t]] = R[[z]]$ and $D$ does not depend on the coordinate, $(D^q f)(0) \in p^{p+1}R$ for every $f \in R[[t]]$. Finally $A(q) = \lceil p + p/(p^2-1)\rceil - 1 = p$.
+\end{proof}
+
+\begin{stmt}{Remark 6.6}[necessity]
+\leavevmode
+\begin{itemize}
+\item \emph{Over $O$ as in Corollary~6.0 (for example $W(k)$, $k$ perfect): the hypotheses are necessary.} Since $k = O/pO$ is a field, $\bar a_q$ is nilpotent in $k$ if and only if $\bar a_q = 0$. So for $F$ with (H2), Proposition~6.5 gives: $\min_f \ord_p (D^nf)(0) = A(n)$ for every $n \ge 1$ if and only if $\bar a_q \ne 0$, i.e.\ if and only if $F$ has exact height two (Corollary~6.0). This covers every finite height $\ge 3$ and height $\infty$, where (H2) holds and $a_q \in pO$.
+
+If (H2) fails over $O$, then $[p]_F \bmod p \ne 0$, so by the structure theorem used in Corollary~6.0, $[p]_F \bmod p = g(t^{p^h})$ with $g'(0) \ne 0$, and a nonzero coefficient below degree $q$ forces $h = 1$. Then $\bar a_p \ne 0$, and $a_m \in pO$ for $1 \le m < p$. In this case the minimum is already wrong at $n = p$. The argument of the coordinate bullet of Theorem 2, with $p$ in place of $q$, shows that $z = t + \sum_{2\le m<p} \ell_m t^m$ is an integral strict coordinate with $\ell_F = z + b'z^p + O(z^{p+1})$ and $pb' \equiv a_p \pmod{p}$. As in Lemma~2.1$'$, $[u^p]\ell_F(u)^k = 0$ for $1 < k < p$, so $\Delta_p = D^p/p! + b'D$ and $D^p = p!\Delta_p - (p-1)!(pb')D$. Evaluating on $z$ at $0$, with $(\Delta_p z)(0) = [u^p]u = 0$ and $(Dz)(0) = 1$, gives $(D^p z)(0) = -(p-1)!\cdot pb'$. This is a unit of $O$ ($O$ is local), so its $\ord_p$ is $0 < 1 = A(p)$. So over $O$ the conclusion ``minimum $= A(n)$ for every $n$'' holds \textbf{exactly} for the laws of exact height two.
+\item \emph{Over a general $R$ the unit hypothesis is not necessary.} Take $R = \Zpc \times \Zpc$ and $F = (G_2, F_3)$, with $F_3$ any formal group law over $\Zpc$ of height $\ge 3$. Then (H2) holds componentwise, and $\bar a_q = (1, \bar a_q(F_3)) = (1, 0)$ is not a unit in $R/pR = \FF_p \times \FF_p$, but it is not nilpotent. So Proposition~6.5(2) applies, and the minimum is $A(n)$ at every $n$. Numerically (\S7, script s09), with $F_3$ the $p$-typical law with $(v_1, v_2, v_3) = (0, p, 1)$, the minimum is $A(n)$ and $t^{r(n)}$ is a witness for $n \le 60$ and $p = 2, 3$.
+\item \emph{Open: is non-nilpotence necessary?} Proposition~6.5 leaves open the case where $\bar a_q$ is nilpotent but $a_q \notin pR$. This can only happen when $R/pR$ is not reduced. In every such example we computed, the minimum differs from $A(n)$ at some order. We took the $p$-typical laws with $(v_1, v_2, v_3) = (0, a, 1)$, so that $\bar a_q = \bar a$, for $a = \sqrt2$ over $\ZZ_2[\sqrt2]$, $a = \sqrt3$ over $\ZZ_3[\sqrt3]$, and $a = y$ over $\ZZ_2[y]/(y^2)$. For $n \le 60$ the first failures are $n = 8$, $n = 18$ and $n = 8$, respectively (\S7, script s09). We do not prove necessity.
+\end{itemize}
+\end{stmt}
+
+\begin{stmt}{Remark 6.7}[(H2) cannot be weakened to ``exact height two modulo a uniformiser'']
+Let $R = \Zpc[\sqrt p]$, with uniformiser $\pi = \sqrt p$, so $pR = \pi^2R$ and $\ord_p x = \lfloor \ord_\pi x/2\rfloor$. Let $F$ be the $p$-typical law with Hazewinkel generators $v_1 = \sqrt p$, $v_2 = 1$ and $v_k = 0$ for $k \ge 3$. That is, $\ell_F = \sum_k \lambda_k t^{p^k}$ with $p\lambda_k = \sum_{i<k} \lambda_i v_{k-i}^{p^i}$. $F$ is integral by the universality of Hazewinkel's generators \cite[Thm~A2.1.25, (A2.2.1), Thm~A2.2.3]{Ra}.
+\begin{itemize}
+\item \emph{Height two mod $\pi$, but (H2) fails.} $a_p = v_1(1 - p^{p-1})$ (Step D, Hazewinkel normalisation) has $\pi$-order 1, so $a_p \notin pR$. In the computation (\S7, script s09), the $\pi$-orders of $a_1, \ldots, a_q$ are $2, 1, 4, 0$ for $p = 2$, and $2, \infty, 1, \infty, 6, \infty, 5, \infty, 0$ for $p = 3$. So $[p]_F \bmod \pi$ has leading term a unit times $t^q$: $F$ has exact height two over $R/\pi R = \FF_p$.
+\item \emph{The lower bound $A(n)$ fails already at $n = p$.} Since $\ell_F = t + \lambda_1t^p + O(t^{p^2})$ with $\lambda_1 = v_1/p$, we have $e(z) = z - \lambda_1z^p + O(z^{p+1})$. By (I3), $(D^p t)(0) = p!\cdot[z^p]e(z) = -p!\lambda_1 = -(p-1)!\sqrt p$. This has $\ord_p = 0$ (it has $\pi$-order 1), while $A(p) = 1$. For $p = 2$ this is $(D^2t)(0) = -\sqrt2$, and for $p = 3$ it is $(D^3t)(0) = -2\sqrt3$.
+\item \emph{The gap grows.} In exact arithmetic for $n \le 50$ (\S7, script s09), $\min_k \ord_p (D^nt^k)(0) - A(n)$ is $\le 0$ at every $n \ge 2$ and reaches $-9$ for $p = 2$ and $-6$ for $p = 3$ at $n = 50$. In $\pi$-adic terms, at $n = 50$ the minimum $\pi$-order is 49 against $2A(50) = 66$ for $p = 2$, and 24 against $2A(50) = 36$ for $p = 3$.
+\end{itemize}
+So the restriction to unramified bases after Corollary~6.0, or more precisely to (H2) mod $p$, cannot be dropped.
+\end{stmt}
+
+\section{Computations}
+
+Every numerical claim in \S\S1--9, except the $p = 3$ count in Remark~4.3 (taken from an AI referee's script, Appendix A), is reproduced by a self-contained computations package, the directory \file{computations/} that accompanies this paper (in the archive cited on the first page). It consists of a shared library \file{p2lib.py}, nine scripts \file{s01}--\file{s09}, a driver \file{run\_all.sh} and a README. It uses pure Python 3 (standard library only) and exact arithmetic throughout: Python integers, rationals, or residues modulo $p^M$. In the last case $M$ is chosen so that every valuation that must be exact is smaller than $M$, and the scripts assert this. Working modulo $p^M$ is exact for these quantities because they lie in $\Zpl$, or in a free $\Zpl$-module. Each check prints PASS or FAIL against the value stated here. The command \file{bash run\_all.sh} runs everything, in about 30 seconds on one core under Python 3.14.4; the README gives the outputs and the SHA-256 checksums of the scripts. The package was written afresh for this version. It does not import earlier scripts, and its basic tool is direct iteration of $D$, through the recursion $X(n+1, j) = j\cdot\sum_{i\ge j-1} X(n,i)v_{i-j+1}$ for $X(n,k) = (D^nt^k)(0)$. Since $(D^nf)(0) = \sum_k f_kX(n,k)$ and $p^mR$ is an ideal, the minimum over integral $f$ equals $\min_k \ord_p X(n,k)$.
+
+\begin{stmt}{Lemma 7.1}[Lagrange form; used only in computations]
+For $G_2$ and $1 \le k \le n$ with $k \equiv n \pmod{q-1}$, put $j = (n-k)/(q-1)$. Then
+\[
+  (D^nt^k)(0) = p^{-j} (n-1)! \cdot k \cdot [y^j] \Phi(y)^{-n}, \quad \Phi(y) = \sum_{m\ge0} p^{N_m - m} y^{N_m}, \quad N_m = (q^m - 1)/(q-1),
+\]
+and $(D^nt^k)(0) = 0$ if $k \not\equiv n \pmod{q-1}$ or $k > n$.
+\end{stmt}
+
+\begin{proof}
+By (I3), $(D^nt^k)(0) = n![z^n]e(z)^k$. Lagrange inversion \cite[Thm~5.4.2]{St} gives $[z^n]e^k = (k/n)[t^{n-k}](t/\ell(t))^n$. Now $\ell(t)/t = \sum_m t^{q^m-1}/p^m$. With $t^{q-1} = W$ this is $\sum_m W^{N_m}/p^m$, and with $W = py$ it is $\sum_m p^{N_m - m} y^{N_m} = \Phi(y)$. The coefficient of $W^j$ in $\Phi(W/p)^{-n}$ is $p^{-j}[y^j]\Phi^{-n}$.
+\end{proof}
+
+$\Phi$ has coefficients in $\Zpl$, and $\Phi \equiv 1 + y \pmod{p^{q-1}}$. The formula is cross-checked against direct iteration of $D$ in script s05.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}@{}}
+\toprule
+script & what it checks & range & result \\
+\midrule
+\endhead
+\file{s01\_arithmetic} & Lemma~2.2 (and $4!/2^3 = 3$, $9!/3^4 = 4480$); base case of Lemma~2.3; Claim~2.4 and the tie characterisation; Key Lemma Steps 2--3; Remark~2.5; Corollary~1 arithmetic; $v_p(k!) \ge kp/(q-1) - 1$ with equality only at $k = q-1$ (\cite[Prop.~3.3]{BK} at $e = 1$, $h = 2$) & all $p < 60$, $n \le 3000$ (some checks $p \le 29$) & all PASS \\
+\file{s02\_honda\_law} & (I1): the bivariate Honda law $e(\ell(X)+\ell(Y))$ is $p$-integral; Lemma~2.1 checked against the group law, on $t^k$ for $k \le q$; (I5); $e(z) = z - z^4/2 + z^7 + \cdots$ ($p = 2$); the identity (2.6.1) for $G_2$ and for two groups $G(\alpha)$ & total degree $\le 60$ ($p = 2, 3$); (2.6.1) to total degree 39 or 29 & all PASS \\
+\file{s03\_theorem1} & Theorem 1(a), (b) and the step $U(n+q-1) \equiv -U(n)$; $\min_k \ord X(n,k) = A(n)$; Remark~4.1 (vanishing, and the example $p = 3$, $n = 11$); Remark~2.7(iii) (the per-monomial bound for every $k$, equality at $k = r(n)$); Corollary~1 (including $p\cdot t^{q-1}$); Remark~4.2 ($U(n) \bmod 4$); mutation test ($(-1)^j \mapsto 1$ fails at exactly 28 orders for $p = 3$, $n \le 60$); precision test (recomputation with 40 more 2-adic digits) & $p = 2, 3$: $n \le 600$; $p = 5, 7, 11, 13$: $n \le 300$ & all PASS \\
+\file{s04\_keylemma} & $\Delta_qt^r$ via Lemma~2.1 with exact division by $q!$; recursion $(\ast\ast)$; $\ord Y(n) \ge A(n-q)$; Key Lemma at every tie; tie and sharp counts 197/98, 71/24, 36/21; Remark~3.2 supports & $p = 2$: $n \le 300$; $p = 3, 5$: $n \le 200$; $p = 7$: $n \le 160$ & all PASS \\
+\file{s05\_lagrange} & Lemma~7.1 against direct iteration of $D$; $\Phi \equiv 1 + y \pmod{p^{q-1}}$; Remark~4.3 (93 orders, first $n = 46$) & $p = 2$: $n \le 300$; $p = 3$: $n \le 200$; $p = 5$: $n \le 150$ & all PASS \\
+\file{s06\_theorem2\_\allowbreak examples} & $G(\alpha)$ for six pairs $(p, \alpha)$: integrality of the law; $e(pL) = pX + \alpha X^q$; (L2) and $z = t$; minimum, witness $t^{r(n)}$, unit law with $-\alpha$; mutation $+\alpha$ detected. Lubin--Tate laws $3X+3X^2+X^9$, $3X+3X^3+3X^5+X^9$ ($p = 3$) and $2X+2X^3+X^4$ ($p = 2$), all outside (L2): minimum $A(n)$ & $G(\alpha)$: $n \le 80$, law to total degree 40 ($p = 2, 3$) or 60 ($p = 5$); Lubin--Tate laws: $n \le 60$ & all PASS \\
+\file{s07\_theorem3} & 80 non-$p$-typical laws: four Hazewinkel $p$-typical classes $(v_1, v_2, \ldots) = (0,1)$, $(p,1,1)$, $(3p,-1,p+2,7)$, $(p^2,1+p,5,-3)$, each in five coordinates. Checks (H2) and $a_q$ a unit; Theorem 3(1); integrality of $\theta$ (Lemma~6.2); minimum $A(n)$; witness $\psi^{r(n)}$; unit law with $-a_q$; $\theta^{r(n)}$ as a witness (Remark~6.3); failures of $t^{r(n)}$. Controls at heights one and three; mutation $+a_q$ detected & $p = 2, 3, 5, 7$: $n \le 100, 90, 80, 100$ & all PASS; $\theta^{r(n)}$ a witness in all 80 laws \\
+\file{s08\_remark61} & the three exact counterexamples of Remark~6.1; the pseudo-random coordinates of Remark~6.1 (scheme stated in the script) & $n \le 200$ & all PASS \\
+\file{s09\_hypotheses} & Remark~6.4 congruence over $\Zpc \times \Zpc$, over rings with $\bar a_q$ nilpotent, and at height three; Proposition~6.5(2) over $\Zpc \times \Zpc$; Proposition~6.5(3) at height three; first failures $n = 8, 18, 8$ (Remark~6.6); Remark~6.7 ($\pi$-orders, $(D^pt)(0) = -(p-1)!\sqrt p$, gaps $-9$ and $-6$ at $n = 50$, $\pi$-orders 49 against 66 and 24 against 36) & $n \le 60$ (Remark~6.7: $n \le 50$) & all PASS \\
+\bottomrule
+\end{longtable}
+}
+
+Three remarks on the checks.
+\begin{itemize}
+\item \emph{Mutation tests.} Replacing $(-1)^j$ by $1$ (s03), $-\alpha$ by $+\alpha$ (s06), or $-a_q$ by $+a_q$ (s07) makes the unit-law checks fail, as they should.
+\item \emph{Control laws.} At heights one and three the minimum differs from $A(n)$ at most orders (s07, s09).
+\item \emph{Independence.} The Key Lemma check (s04) computes $\Delta_q$ from Lemma~2.1, cleared of denominators. Lemma~2.1 itself is checked against the bivariate group law in s02, and the recursion $(\ast\ast)$ against direct iteration of $D$ in s04. Earlier, independently written programs, which computed $\Delta_q$ directly from the bivariate law over the full range, are recorded in Appendix A.
+\end{itemize}
+
+\section{Literature and priority}
+
+\subsection{The source of the question}
+
+\textbf{Alderliefste \cite{Al}.} This is a preprint on the Hexagon server (hexagonmath.org), identifier hexagon:2611.00938; it is not on arXiv. Hexagon is a preprint repository without refereeing; its About page states that acceptance ``is not a judgment about its correctness, quality, or novelty''. The preprint's landing page lists it as ``Contributed by Floris Alderliefste'' and labels it ``Primarily AI-generated text; Human understanding: no parts''. Its abstract states that the results and proofs of Versions 1 and 2 were produced by GPT-6 Astra and checked and written up by Claude models, and that no human has checked them. It has three versions. The times below are those of the Hexagon API and Atom feed (UTC).
+\begin{itemize}
+\item \emph{Version 1}: submitted 23 November 2026, 14:31:55; public 23 November 2026, 21:42:07; the PDF is dated 23 November 2026. It already contains Theorems A and B, the sharpness statements and the passages quoted below.
+\item \emph{Version 2}: 24 November 2026, 23:04:46; the PDF reads ``Version 2, 24 November 2026 (first version: 23 November 2026)''. Its note on method says that it adds one paragraph to \S1.5 and three references, and changes nothing else.
+\item \emph{Version 3}: 3 December 2026, 00:08:51; the PDF reads ``Version 3, 2 December 2026 (first version: 23 November 2026)''. It adds the closed form of the height-two recursion to Prop.~3.1 and corrects some quotations of sources; its note on method says that Theorems A--C and all other statements are unchanged.
+\end{itemize}
+The landing page shows 23 November 2026, the date of the first version. On 5 December 2026 there was no Version~4 (the API returned ``not found'' for 2611.00938v4). The preprint is also indexed on aiXiv as aiXiv:2611.02541. The question has been open in print since Version~1, so concurrent work on it is possible.
+
+\cite{Al} poses the exact-minimum question at \textbf{every} height $h$ (\S1.6, \S6). This paper answers it only for $h = 2$. For $h \ge 3$, \cite[\S1.6]{Al} shows that the minimum is not $a_h(n)$ at some orders, because its recursion gives a strictly larger valid lower bound there (first at $p = 2$, $h = 3$, $n = 9$: recursion 7, $a_3(9) = 6$).
+
+What \cite{Al} proves at height two (from Version~1 on, except where stated):
+\begin{itemize}
+\item the affine bound $a_2(n)$ for every integral $f$ under (H2) \cite[Thm~B]{Al}, the height-two case of \cite[Thm~A]{Al} (proof in \cite[\S3, Prop.~3.1]{Al}). \cite[\S1.4]{Al} notes that for Lubin--Tate groups over unramified bases the bound $c_hn - (h-1)$, which is $\lceil np/(p^2-1)\rceil - 1$ at $h = 2$ after rounding, already follows from \cite[Props.~3.3 and~3.5]{BK} (our Remark~2.7);
+\item the statement that the height-two recursion equals $a_2(n)$ at every order (added to Prop.~3.1 in Version~3); the recursion is a lower bound, so this shows that the method of \cite{Al} gives no better lower bound at height two, not that $a_2(n)$ is the minimum;
+\item sharpness at $n = q-1$ and at powers of $p$ \cite[Thm~A(1),(2)]{Al};
+\item failure of Katz's bound at $n = p^2-1$ \cite[abstract and Thm~B]{Al}.
+\end{itemize}
+
+Every version states that the exact minimum is not determined, in the same three passages:
+\begin{itemize}
+\item \S1.6: ``Three things are not proved. The first is the exact minimum of $v_p((D^nf)(0))$ over integral $f$ at every order $n$.'' (p.~5 in Versions 1, 2 and~3.)
+\item \S3.1, after the proof of Prop.~3.1: ``The recursion gives a bound that is in general larger than $\lceil c_hn-(h-1)\rceil$; we do not claim that it is the exact minimum.'' (p.~7 in Versions 1, 2 and~3.)
+\item \S6 (``What remains open''): ``The exact minimum of $v_p((D^nf)(0))$ over integral $f$, for each order $n$, is not determined.'' (p.~11 in Version~1; p.~12 in Versions 2 and~3.) Versions 1 and~2 continue ``at height two no order where it is larger is known''; Version~3 has instead ``at height two Proposition 3.1 proves that the recursion equals $a_2(n)$ at every order''.
+\end{itemize}
+So (a) has been recorded as open in the source since 23 November 2026. Corollary~1 at every multiple of $p^2-1$, and attainment of Katz's bound at every $n$ with $(p^2-1) \nmid n$, are also not in \cite{Al}.
+
+Section and result numbers cited from \cite{Al} (Thms A, B; Lemmas 2.1, 2.2, 2.4; Prop.~3.1; \S\S1.2, 1.4, 1.6, 3.1, 5.1, 5.3, 6) were checked against the Version~3 text; the passages quoted above, and the statements of Theorems A and~B, were checked against the PDFs of all three versions, in which Theorems A and~B have the same text. In particular, the displayed bound $a_2(n)$ is \cite[Thm~B]{Al}, and the sharpness statements are \cite[Thm~A(1), (2)]{Al}.
+
+\subsection{Katz and Chellali: the precursors of (b)}
+
+\textbf{Katz 1977 \cite{K77}} (read in full from Numdam). These are the direct precursors of (b) and of the tie-order phenomenon.
+\begin{itemize}
+\item \S I poses the problem.
+\item \S IV gives the measure bijection at height two over an unramified base, for functions whose translates by $\ker[p]$ sum to zero.
+\item \S V, Lemma 1 and Corollary 2 (pp.~62--63) give $\ord c(n) \ge \lfloor np/(p^2-1)\rfloor$ for such functions.
+\item \textbf{\S V, Lemma 2 (p.~63):} $\ord(a_1(t)^{p^2-1}/(-u\cdot p^p) - 1) \ge 1 - 1/p$, where $u$ is the coefficient of $X^{p^2}$ in $[p](X)$. This is the character-side form of our identity $D^q \approx -a_q p^p D \pmod{p^{p+1}}$.
+\item \textbf{\S V, Corollary 3 (p.~63):} let $v^{p^2-1} \equiv -u \pmod{p}$ and $L(n) = c(n)/(v^n p^{\lfloor np/(p^2-1)\rfloor})$. Then (1) $L(n) \equiv L(m) \bmod p^N$ if $n \equiv m \bmod (p^2-1)p^N$; and \textbf{(2) $L(n) \equiv L(n+p^2-1) \bmod p$ if $n \not\equiv 0, p, 2p, \ldots, (p-1)p \pmod{p^2-1}$.}
+\end{itemize}
+
+Corollary 3(2) is the trace-condition form of our unit law $U(n+q-1) \equiv -a_q U(n)$. Katz's exceptional classes are $\{0, p, 2p, \ldots, (p-1)p\} \bmod (p^2-1)$. Our tie classes are $T = \{1, p, 2p, \ldots, (p-1)p\} \bmod (p^2-1)$. The two sets differ only in 0 versus 1, because Katz normalises by $\lfloor np/(p^2-1)\rfloor$ and we normalise by $\lceil np/(p^2-1)\rceil - 1$ (see the comparison after Claim~2.4). Katz 1977 does not ask for, or determine, the exact minimum over integral $f$.
+
+\textbf{Katz 1981 \cite{K81}} (read in full, from the scan of the journal printing on the author's web page). Its date: zbMATH (Zbl 0559.14032, queried 3 December 2026) records J. Fac. Sci. Univ. Tokyo Sect. IA Math. \textbf{28} (1981), 667--678. The bibliographies of \cite{AB24} and \cite{Be} give ``28 (1981), no.~3, 667--678 (1982)'', i.e.\ volume 28 is dated 1981 and its no.~3 appeared in 1982; \cite{AB24} adds MR 656042. Chellali cites the paper as 1982. We keep the volume year, 1981, and the label [K81]. What we cite from \cite{K81} was checked against that scan: Cor.~1.8 (p.~669); the groups $G(\alpha)$ at (2.1)--(2.2) (pp.~669--670); (2.5.3) (p.~670); Main Thm~3.11 (pp.~672--673); Lemma~3.13 (p.~674); (3.17)--(3.18) (p.~675). \cite{K81} states no exact valuation, attainment or minimum over integral $f$: every statement it makes about the numbers $c(n)$ is a lower bound or a congruence, and only for functions with the trace condition.
+
+\textbf{Chellali 1990 \cite{Ch}} (read in full: all 23 pages, from the open-archive PDF). Chellali \cite{Ch} refined Katz's congruences for the normalised Bernoulli--Hurwitz numbers $L(n)$ attached to a CM elliptic curve at an inert prime $p \ge 3$ \cite[Thm~1.1]{Ch}. He raised the modulus from $p^a$ to $p^{a+1}$, removed Katz's exceptional classes $n \equiv p, 2p, \ldots, (p-1)p \pmod{p^2-1}$, and treated $n \equiv 0$ through $L(n)/n$. His formal-group section \cite[\S2]{Ch} works on Katz's group $G(\alpha)$, $[p]X = pX + \alpha X^{p^2}$, over the integers of a finite extension of $\QQ_p$, and only with functions satisfying the trace condition. There he reproves Katz's bound $\ord (D^nf)(0) \ge \lfloor np/(p^2-1)\rfloor$ \cite[Prop.~2.6]{Ch} and Katz's congruences, with the exceptional classes still present \cite[Thm~2.7]{Ch}. The operator identity $D(p^2) = D^{p^2}/(p^2)! + \theta D$ with $p\theta \equiv \alpha \pmod{p^2}$, which underlies our recursion (Lemma~2.1$'$), is \cite[Prop.~2.3, (2.3.2), and (2.16)--(2.18)]{Ch}, following \cite{K81}. It is stated in the algebra of invariant differential operators, so on all of $R[[X]]$. Our tie orders $T = \{1, p, \ldots, (p-1)p\}$ are the analogue, for integral functions and the exponent $\lceil np/(p^2-1)\rceil - 1$, of Katz's exceptional classes $\{0, p, \ldots, (p-1)p\}$ in the proof of \cite[(2.7.3)]{Ch}. Chellali removes these exceptions only for the Weierstrass function. He proves the first-period congruence through elliptic units, following Robert \cite[\S3, Cor.~3.2]{Ch}, and propagates it with Kummer congruences \cite[(1.4)--(1.6)]{Ch}. Our Key Lemma~3.1 instead removes the ties for the monomial witnesses $t^r$ at every order, by a direct cancellation. Chellali states no exact valuation or minimum over a class of functions, and does not treat integral functions without the trace condition.
+
+Two further points from the full reading:
+\begin{itemize}
+\item \emph{Attainment.} The only attainment-type statements in \cite{Ch} are remarks about the Weierstrass function: the normalised value at $n = p^2-1$ is ``often'' a $p$-unit, on the numerical evidence of Robert \cite[p.~158]{Ch}, and $L(n(p^2-1)) \equiv nL(p^2-1) \pmod{p}$ \cite[p.~159]{Ch}. Neither concerns the minimum over integral functions. The second fits Corollary~1: at multiples of $p^2-1$, trace-zero functions never reach the integral minimum $A(n)$, which is one below Katz's exponent.
+\item \emph{Kummer congruences need the trace condition.} Chellali's propagation step uses $X_0 = D^{q-1}/(\gamma^{q-1}p^p)$, which is integral only on trace-zero functions \cite[(2.10), Prop.~2.6]{Ch}. On $R[[t]]$ it is not integral, since $A(q-1) = p-1 < p$. Our induction therefore proceeds step by step through $(\ast\ast)$ and the Key Lemma.
+\end{itemize}
+
+We therefore present (b) as a new refinement, for integral functions, of Katz 1977, Lemma 2 and Corollary 3(2) (and of Katz's congruence as reproduced in \cite[Thm~2.7 (2.7.3)]{Ch}, at $a = 0$), and of the $a = 0$ case of \cite[Thm~1.1]{Ch}. The congruence form is known in spirit. The Key Lemma is a new method within the Katz--Chellali frame.
+
+\subsection{Other related work}
+
+\begin{itemize}
+\item \textbf{Bannai--Kobayashi \cite{BK}} (arXiv:0804.4338; \S\S2--5 read).
+  \begin{itemize}
+  \item \emph{\S3, the lower bound.} For a Lubin--Tate group over $O_K$, \cite[Prop.~3.5]{BK} bounds the derivatives at $0$ of the powers of the exponential, in any parameter, and \cite[Prop.~3.3]{BK} is a factorial inequality. For $K = \QQ_{p^2}$ together they give $v_p((D^nt^k)(0)) \ge np/(p^2-1) - 1$, hence $\ge A(n)$. For $G_2$ this is the lower bound of Lemma~2.3 on values, and by Remark~2.7(i) it is equivalent to Lemma~2.3 itself. \cite[\S1.4]{Al} notes this, for every height. The proof of \cite[Prop.~3.5]{BK} for the logarithm $\sum t^{q^m}/\pi^m$ gives the sharper bound $v_p X(n,k) \ge v_p(k!) + (n-k)p/(q-1)$. That bound equals $A(n)$ at $k = r(n)$, so Theorem 1 shows it is attained there (Remark~2.7(iii)). \cite{BK} state no attainment result for the derivative bound of Prop.~3.5 (the equality case of Prop.~3.3 concerns the factorial inequality only, and does not transfer), and do not consider the exact minimum. For $G_2$, the lower half of Theorem 1(a) is therefore theirs.
+  \item \emph{\S5, congruences.} \cite[\S5]{BK} reproves Katz's and Chellali's congruences by $p$-adic Fourier theory, for $p$ odd and the height-two Lubin--Tate group $G$ over $K = \QQ_{p^2}$ with $[\pi]T = \pi T + T^q$, $\pi = -\varepsilon p$. For an arbitrary integral power series $\varphi$ they attach a distribution $\mu_\varphi$ on $O_K$ with $\varpi_p^n \int_{O_K} x^n \,d\mu_\varphi = (\partial_G^n\varphi)(0)$. Their \textbf{Prop.~5.3(ii)} says: if $m \equiv n \bmod p^l(q-1)$, then $|\int_{O_K^\times} (x^m - x^n) \,d\mu_\varphi| \le p^{-l+p/(q-1)}$. This is the closest known congruence for arbitrary integral $\varphi$, and it is the measure-theoretic relative of (b). It is an inequality on the restriction of $\mu_\varphi$ to $O_K^\times$, and it gives no exact valuation.
+  \item Neither part implies attainment, so \cite{BK} do not contain (a). This is consistent with Remark~2.7(iv).
+  \end{itemize}
+\item \textbf{GRH workbook, Chapter 15 \cite{WB}.} It proves the floor-sum lower bound for the lemniscate at $p \equiv 3 \bmod 4$ \cite[Thm~15.4.1]{WB}. It uses the identity $D^q = q!(\Delta_q + D/p)$, that is $D^q = p^p \varepsilon(D + p\Delta_q)$ with $\varepsilon = q!/p^{p+1}$ \cite[Problems 15.4.3--15.4.4]{WB}, in a parameter $T$ in which $\ell = T - T^q/p + O(T^{q+1})$. This is our Lemma~2.1$'$ with $pb = -1$, not literally Lemma~2.1, where $pb = +1$. It predates our work. (The problem numbers were checked against the rendered chapter and its LaTeX source.) It gives one exact value as an example, $v_3((D^{29}X)(0)) = 10$, and makes no exact-minimum claim.
+\item \textbf{Ardakov--Berger \cite{AB24}.} Prop.~6.1.2: for the Lubin--Tate group of $\QQ_{p^2}$ with $[p](Z) = pZ + Z^q$, $D = \Omega^{-1}\partial$ and $\lambda = \Omega^{q-1}/(p(q-1)!) \in O_{\mathbb{C}_p}^\times$, every $f \in O_{\mathbb{C}_p}[[Z]]$ satisfies $\varphi\psi_q(f) - \lambda D^{q-1}f \in O_{\mathbb{C}_p}[[Z]]$. The authors say it is ``inspired by computations of Katz''. It is a further precursor of our operator identity (Lemma~2.1), in the $D^{q-1}/\varphi\psi_q$ form, next to \cite[\S V, Lemma~2]{K77}. Thm~1.7.5: if $Q \in L[T]$ is integer-valued on $o_L\Omega$ and $Q = \sum\lambda_nP_n$, then $\lambda_n \in p^{-k}o_L$ for $n \le q^k$, and this is sharp at $n = q^k - 1$. This is a sharp lattice bound of a related, dual-looking kind, for $P_n$-expansions of integer-valued polynomials, with sharpness at the orders $q^k - 1$ only; it does not give (a).
+\item \textbf{Berger \cite{Be}.} Proves the Galois-measure results announced in \cite{K77} for all height-two formal groups over unramified $O_K$. Lemmas 1.2--1.3 give the ``clean coordinate'', $[p](X) = pX + O(X^q)$, $\log = X + \alpha X^q/p + O(X^{q+1})$ with $\alpha$ a unit; this is the closest known normal form to the coordinates of Theorems 2 and 3 (see the note after the proof of Theorem 2). It concerns trace-zero functions and contains no exact-minimum statement.
+\item \textbf{Boxall \cite{Bo}.} For odd $p$, a base field with ramification index $e \le p - 1$, and formal groups isomorphic over $O_{\mathbb{C}_p}$ to a Lubin--Tate group, Boxall \cite[Thm~B, p.~3]{Bo} interpolates $\Omega_p^{-k}$ times the $k$-th invariant derivative at $0$ of twisted averages of \textbf{every} integral $f$, $k\ge 0$, by a locally analytic function on $\Zpc$, where $v(\Omega_p) = 1/(p-1) - 1/(e(q-1))$; for $e = 1$ and $q = p^2$ this is the slope $p/(p^2-1)$. Theorem~B states the interpolation, not a bound; the interpolation implies a lower bound of this slope, with a constant depending on $f$. This is an earlier divisibility result for all integral $f$ (\cite[\S1.4]{Al} also describes it).
+\item \textbf{Katagiri \cite{Ka1}, \cite{Ka2}; Ardakov--Berger \cite[Thm~1.5.2]{AB24}; \cite{AB-M}.} These concern valuations of $P_n(\Omega)$ and norms of $x \mapsto P_n(x\Omega)$ for the Schneider--Teitelbaum polynomials, which is a different quantity (as \cite[\S1.5]{Al} also notes). The abstract of \cite{Ka1} (v2) mentions neither invariant derivatives nor a minimum over integral $f$.
+\item \textbf{Hexagon 2611.01311} \cite{Hx}. Gives exact valuations of specific mixed derivatives on the Jacobian of $y^2 = x^7 - 1$ at $p = 11$, by a recurrence of the same kind as $(\ast\ast)$. It does not concern height-two formal groups or the minimum over integral $f$.
+\item \textbf{Berger--Sprang--Steingart \cite{BSS} and Colovi\'c \cite{Co}.} They prove that the bounded functions on the Schneider--Teitelbaum character variety come from measures, $\Lambda_L(X) = o_L[[o_L]]$ (\cite{BSS} for quadratic $L$, \cite{Co} for all $L$), answering the question of \cite{AB24}. They are related to our question only through $p$-adic Fourier theory (cf.\ \cite{BK}) and contain no statements about valuations of invariant derivatives.
+
+  A structural remark that we did not pursue: by (I4), $(D^nt^k)(0)$ is the coefficient of $P_k$ in the expansion of $X^n$ in the basis $P_k(X)$ defined by $\exp(X\ell(u)) = \sum P_k(X)u^k$. So Theorem 1(a) says that $X^n \in p^{A(n)}\bigoplus_k \Zpl P_k$ and $X^n \notin p^{A(n)+1}\bigoplus_k \Zpl P_k$.
+\item \textbf{Searches.} Web searches and searches of Hexagon, aiXiv, arXiv, Zenodo, DataCite, OpenAlex and GitHub for an exact minimum of invariant derivatives at height two, or for attainment of Katz's bound, found nothing beyond the items above (last run 5 December 2026). aiXiv lists Katz's lower-bound question as ``claimed resolved'' by \cite{Al} (aiXiv:2611.02541); it records no exact-minimum result.
+\end{itemize}
+
+\subsection{Summary of novelty}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.66\textwidth}@{}}
+\toprule
+Item & Assessment \\
+\midrule
+\endhead
+Lemma~2.3 (lower bound $A(n)$) & \textbf{Known.} \cite[Thm~B]{Al} (height-two case of Thm~A) under (H2); for $G_2$, and for Lubin--Tate groups over unramified bases, the bound on values follows from \cite[Props.~3.3, 3.5]{BK} (Remark~2.7), as \cite[\S1.4]{Al} notes. \\
+Theorem 1(a) and Theorem 3 (exact minimum $A(n)$, all $n$, all $p$) & \textbf{New general theorem} (likely): attainment of the known lower bound of \cite[Thm~B]{Al}. Recorded as open in every version of \cite{Al}, from Version~1 (23 November 2026) on. Not in \cite{K77}, nor in \cite{Ch} (read in full), in any form or terminology: \cite{Ch} treats only trace-zero functions on $G(\alpha)$, and its main theorem only Bernoulli--Hurwitz numbers. \cite{K81} (read in full) states only lower bounds and congruences, for trace-zero functions. \\
+Corollary~1 (the minimum equals Katz's bound iff $(p^2-1) \nmid n$; it is one less at every multiple) & \textbf{New} in the every-$n$ form; follows from (a). \cite{Al} has failure of Katz's bound only at $n = p^2-1$, and sharpness only at $n = q-1$ and powers of $p$. \cite[p.~158]{Ch} says only that the Weierstrass value at $n = p^2-1$ is ``often'' a unit, numerically. \\
+Theorem 1(b) and the unit law of Theorems 2--3 & \textbf{New refinement.} Integral-function analogue of \cite[\S V, Lemma~2, Cor.~3(2)]{K77} and of Katz's congruence as reproduced in \cite[Thm~2.7 (2.7.3)]{Ch} at $a = 0$, and of \cite[Thm~1.1]{Ch} at $a = 0$. The congruence form is known in spirit; the statement for $t^{r(n)}$ and $\psi^{r(n)}$ at every $n$, including ties, is new. \\
+Key Lemma~3.1 & \textbf{New method in a known frame.} The frame (error term $p\Delta_qD^{N-1}f$, exceptional classes) is that of the proof of \cite[(2.7.3)]{Ch}. The cancellation is not in \cite{Ch}, which removes the exceptions only for the Weierstrass function, via elliptic units \cite[\S3, Cor.~3.2]{Ch} and Kummer congruences \cite[(1.4)--(1.6)]{Ch}. \\
+Claim~2.4(ii) (tie classes) & \textbf{Known, in different terminology.} The $\lceil\cdot\rceil - 1$ analogue of the exponent check in the proof of \cite[(2.7.3)]{Ch}, which is \cite[Lemma~3.13]{K81}, as Chellali notes. Classes $\{0, p, \ldots, (p-1)p\}$ (Katz--Chellali) against $\{1, p, \ldots, (p-1)p\}$ (ours). \\
+Lemma~2.1 (operator identity) & \textbf{Known.} For $G(\alpha)$: \cite[(2.5.3), (3.17)--(3.18)]{K81} in congruence form, and \cite{K81} as reproduced in \cite[Prop.~2.3 (2.3.2), (2.16)--(2.18)]{Ch} in exact form; \cite[(1)]{Al} under (H2); \cite[Ch.~15]{WB}; related form \cite[Prop.~6.1.2]{AB24}; character-side form \cite[\S V, Lemma~2]{K77}. \\
+(I4), $\sum \Delta_j u^j = \exp(\ell(u)D)$ & \textbf{Known.} \cite[Cor.~1.8]{K81}; \cite[Prop.~2.1]{Ch}. \\
+Theorem 2 & Likely new as a statement; a routine transfer of the proof of Theorem 1. Closest known normal form: \cite[Lemmas 1.2--1.3]{Be}; for $G(\alpha)$, the shape of the logarithm is \cite[Lemma~2.2]{Ch}. \\
+Witness $\psi^{r(n)}$ and counterexample (Remark~6.1) & Not found elsewhere. The proof of Theorem 3 combines Theorem 2 with classical $p$-typification. \\
+Proposition~6.5, Remarks 6.4, 6.6, 6.7 (hypotheses) & New, minor; short consequences of the proofs above. \\
+Height $h \ge 3$ & Not addressed. \cite{Al} poses the question at every height and shows the minimum is not $a_h(n)$ at some orders for $h \ge 3$. \\
+\bottomrule
+\end{longtable}
+}
+\section{What is proved, and what is not}
+
+In every exact-minimum statement below, the lower-bound half is \cite[Thm~B]{Al} (and, for Lubin--Tate groups over unramified bases, follows from \cite{BK}); what this paper proves is the matching attainment.
+
+\textbf{Proved}, modulo the cited classical facts:
+\begin{itemize}
+\item Theorem~1, for all $p$ and all $n\ge 1$, over any $p$-torsion-free $\Zpl$-algebra $R$ with $pR\neq R$.
+\item Theorem~2, for the class (H2) ${}+{}$ $\bar a_q\in(R/p)^\times$ ${}+{}$ (L2). This includes Katz's $G(\alpha)$, $\alpha\in\Zpc^\times$, whose integrality is cited \cite{K81}, not reproved.
+\item Theorem~3 and Corollary~6.0, for all $F$ with (H2) and $\bar a_q\in(R/p)^\times$, in particular every exact-height-two formal group over $W(k)$, $k$ perfect (more generally over any local $p$-torsion-free $\Zpl$-algebra with maximal ideal $pO$).
+\item Corollary~1.
+\item Proposition~6.5 and Remarks 6.4, 6.6 and 6.7 (the role of the hypotheses). The numerical parts of Remarks 6.6--6.7 are observations, not proofs.
+\end{itemize}
+
+The cited facts are:
+\begin{itemize}
+\item integrality of $G_2$ (Hazewinkel's functional-equation lemma);
+\item Katz's exponential formula (proof included);
+\item Cartier $p$-typification (Theorem~3, Step~A), in the torsion-free form of Lemma~6.2, for which a self-contained proof is included;
+\item Lagrange inversion (\S7 only);
+\item Lubin--Tate theory (Remark~5.2 and Remark~2.7(ii) only);
+\item the structure theorem for endomorphisms of formal groups in characteristic $p$ (Corollary~6.0 and Remark~6.6);
+\item universality of Hazewinkel's generators (Step~C remark and Remark~6.7 only);
+\item the nilradical is the intersection of the prime ideals \cite[Prop.~1.8]{AM} (Proposition~6.5).
+\end{itemize}
+
+\textbf{Not proved or not addressed.}
+\begin{itemize}
+\item Ramified bases. There the natural hypothesis is exact height two mod $\pi$, which does not give (H2) mod $p$, and Remark~6.7 shows that the conclusion can then fail. Over a ramified base our theorems apply exactly when (H2) holds mod $p$.
+\item Whether non-nilpotence of $\bar a_q$ in $R/pR$ is necessary for the minimum to be $A(n)$ at every $n$ (Remark~6.6). The nilpotent examples we computed all fail, but we have no proof.
+\item Height $h\ge 3$. The source question \cite[\S1.6, \S6]{Al} is posed for every height; this paper answers $h=2$ only. At $h\ge 3$, \cite[\S1.6]{Al} shows that the minimum is not $a_h(n)$ at some orders: the recursion of \cite[Prop.~3.1]{Al} is a valid lower bound that strictly exceeds $a_h(n)$ there (first at $p=2$, $h=3$, $n=9$, where it gives $7$ and $a_3(9)=6$). Our scheme would also need the tie orders of the analogue of Claim~2.4 to coincide with residues $r$ for which $\Delta_q D t^r\in pR[[t]]$. The exact minimum at $h\ge 3$ remains open, and this paper makes no claim about it.
+
+\emph{Pointer (not a claim of this paper).} Exploratory exact computations by the same AI-assisted process, repeated with a second, independently written program, suggest that at $h\ge 3$ the minimum is the same for all tested laws of a given exact height over $\Zpl$, and that it first exceeds both lower bounds of \cite{Al} ($a_h(n)$ and the recursion of \cite[Prop.~3.1]{Al}) at $n^*=p(q-1)+p^2$, $q=p^h$ ($n^*=18$ for $p=2$, $h=3$), while agreeing with the recursion at $n=9$. These are computations, not proofs, and we make no claim about them. For the Honda group of height $h$, the proof of \cite[Prop.~3.5]{BK} already gives the per-monomial lower bound $v_p X(n,k)\ge v_p(k!)+(n-k)\bigl(1/(p-1)-1/(q-1)\bigr)$, the natural starting point for such a study.
+\item Whether $\theta^{r(n)}$ is always a witness (Remark~6.3; observed, not proved).
+\item No closed form for the witness $\psi=\theta+\ell_p\theta^p$ in general, beyond its dependence on $\theta$ mod $p$.
+\end{itemize}
+
+\subsection{Formal verification status (Lean 4)}
+
+A formalisation in Lean~4 with Mathlib accompanies this paper; its sources, the audit tooling and the audit evidence are in the archive \url{https://doi.org/\archivedoi} (directory \file{lean/}). It was written by AI agents, and no human has reviewed it. It is built on the TauCeti library of formal-group results (TauCeti commit 7b5e8b3, Mathlib commit 9a422c5b, Lean v4.37.0-rc1). TauCeti supplies the integral Honda law, the invariant differential with its invariance identity, coordinate changes and, for Theorem~3, Cartier--Quillen $p$-typification and the universality of Hazewinkel's integral $p$-typical law.
+
+\textbf{Machine-checked: Theorem~1, Theorem~2, and the exact-minimum statement of Theorem~3, each with the exceptions listed in Table~\ref{tab:scope}.} \textbf{The manuscript as a whole is not formally verified}; Table~\ref{tab:scope} lists, statement by statement, exactly what is.
+
+\begin{itemize}
+\item \emph{Theorem~1, parts (a) and (b)}, for the Honda law $G_2$ (TauCeti's \lean{hondaFormalGroup p 2}). It is proved for every prime $p$ and every commutative ring $R$ (in Lean's lowest universe \lean{Type}) in which all primes other than $p$ are invertible, which is $p$-torsion-free, and in which $p$ is not a unit (that is, $pR\neq R$). The statement is: the minimum over $f\in R[[t]]$ of $\ord_p(D^nf)(0)$ is $A(n)$, it is attained at $t^{r(n)}$, and the unit law (b) holds. It is stated both with TauCeti's invariant derivation and with the normalisation $D=\partial_2F(t,0)\cdot d/dt$ of this paper; the two are proved equal for commutative $F$. It is also instantiated at $R=\Zpc$, which shows that the hypotheses are satisfiable. The identity $A(n)=a_2(n)$ in (a) is proved in the fidelity bridge (Remark~2.5 in Table~\ref{tab:scope}). Not formalised: the assertion that the right-hand side of (b) is a unit of $\Zpl$, and the consequence $U(n+q-1)\equiv -U(n)$, which is not stated separately.
+\item \emph{Theorem~2} as stated in \S5, for commutative $F$ over the same rings $R$. Under (H2), $\bar a_q\in(R/pR)^\times$ and (L2), there is a polynomial $z$ of degree $\le q-1$ with $z(0)=0$ and $dz/dt\equiv \ell_F'\pmod{t^{q-1}}$; it is unique and is the $z$ of \S5 (Remark~5.3). For this $z$ the minimum is $A(n)$, $z^{r(n)}$ is a witness, and $U(n)\equiv(-a_q)^{j(n)}r(n)!/p^{\lfloor r(n)/p\rfloor}\pmod p$. Here $\ell_F'$ is encoded as the formal inverse of $v$ over $R$. The consequence $U(n+q-1)\equiv -a_qU(n)$ is not stated separately. The hypotheses are shown to be satisfiable ($G_2$ over $\Zpc$).
+\item \emph{Theorem~3, the exact minimum} (\lean{P2.theorem3 :\ }$\forall\,$\lean{p, Theorem3Spec p}). For every prime $p$, every $R$ as above and every commutative formal group law $F$ over $R$ with (H2) and $\bar a_q\in(R/pR)^\times$: for every $n\ge 1$, $(D^nf)(0)\in p^{A(n)}R$ for all $f\in R[[t]]$, and $(D^nf)(0)\notin p^{A(n)+1}R$ for some $f$. This is the first claim of Theorem~3(2). \textbf{Not formalised:} Theorem~3(1) (the bound $p^k\ell_{p^k}\in p^{\lceil k/2\rceil}R$; only $p\mid p^k\ell_{p^k}$, which gives (L2), is proved), the explicit witness $\psi^{r(n)}$ and the $\psi'$ clause of part (2), the unit law of part (3), part (4) (Remark~6.1), Corollary~6.0, and \S6.3. \lean{Theorem3Spec} asserts only that some $f$ attains the minimum; the witness is not part of the statement. Inside the Lean proof the minimum is transported to $F$ from the $p$-typical law $G=\theta\bullet F$ along $\theta$ (\lean{mainStatement\_of\_smul}, Step~G), where $\theta$ is TauCeti's \lean{FormalGroup.pTypicalCoordinate} and $G$ is identified with Hazewinkel's integral law; the function attaining it is $(z_G\circ\theta)^{r(n)}$, where $z_G$ is the Theorem~2 coordinate of $G$ (\lean{theorem2}, Step~F). This $\theta$ is the $\theta$ of Lemma~6.2. TauCeti defines $\theta^{-1}$ as Cartier's $p$-typical projection of the identity curve, the transported law is $\theta(F(\theta^{-1}(x),\theta^{-1}(y)))$, and over $K$ its logarithm $\ell_F\circ\theta^{-1}$ keeps exactly the terms of $\ell_F$ of degree $p^k$ (TauCeti's \lean{log\_pTypicalFormalGroup} and \lean{coeff\_log\_pTypicalFormalGroup\_of\_prime}; both lie outside the \lean{nanoda} closure of the 14 audited roots, and \lean{\#print axioms} reports exactly \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} for each). Since $\ell_F$ is invertible over $K$, this determines $\theta^{-1}=\delta$ uniquely. Since $G$ is $p$-typical, $z_G=t+\ell_pt^p$, so $z_G\circ\theta=\psi$ and the function attaining the minimum in the Lean proof is $\psi^{r(n)}$. These two identifications are made here, on paper; no Lean theorem states them, and the witness clause of Theorem~3(2) remains unformalised.
+\item \emph{Corollary~1} is not formalised. No Lean statement compares $A(n)$ with Katz's exponent $\lfloor np/(p^2-1)\rfloor$, and its witness $\psi^{q-1}$ for the laws of Theorem~3 is not formalised. On paper it follows from the exact minimum, which is formalised (Theorem~1(a) and the first claim of Theorem~3(2)), by the arithmetic of $A(n)$ in its proof.
+\item \emph{Other statements.} Also not formalised (Table~\ref{tab:scope}): Lemmas 5.1, 6.2 (replaced by TauCeti's $p$-typification) and 7.1; Remarks 2.7, 3.2, 4.1--4.3, 5.2, 6.1, 6.3, 6.4, 6.6 and 6.7, and Proposition~6.5; the ``In particular'' consequences $U(n+q-1)\equiv -U(n)$ of Theorem~1 and $U(n+q-1)\equiv -a_qU(n)$ of Theorems 2 and~3; and Step~G for isomorphisms with $c\neq 1$. Formalised beyond the three theorems, in the forms given in Table~\ref{tab:scope}: Lemmas 2.1, 2.1$'$, 2.2 and 2.3 and the Key Lemma (in abstract or denominator-free form), parts of Claim~2.4, Remark~2.5 ($E_2(n)\le A(n)$, hence $a_2(n)=A(n)$, in the fidelity bridge), and parts of Remarks 2.6 and~5.3.
+\item \emph{Route for Theorem~3.} Steps B, D, E, F and G of \S6.1 are formalised, with the restrictions recorded in Table~\ref{tab:scope}: Step~B is done modulo $p$; Steps D and E are carried out for Hazewinkel's generators, and Step~E only up to $p\mid p^k\ell_{p^k}$; Step~G is formalised for strict changes of coordinate only ($c=1$), which is the only case the proof of Theorem~3 uses, since $\theta$ is strict (TauCeti's \lean{FormalGroup.coeff\_one\_pTypicalCoordinate}); so this restriction does not narrow the formalised statement. Steps A and C (Lemma~6.2 and the integrality of the generators) are taken from TauCeti: its $p$-typification is Cartier's projector applied to the identity curve, and integrality of the generators is its universality theorem for Hazewinkel's law, proved via the Lazard ring. So Lemma~6.2 in the form proved here, and the argument of Step~C, are not themselves formalised. TauCeti's generators are Hazewinkel's, not Araki's (both serve; see the remark after Step~C).
+\item \emph{Axioms.} \lean{\#print axioms} for the 59 declarations in the project's audit file, including the three theorems, lists exactly \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The library contains no \lean{sorry}, no \lean{native\_decide} and no custom axiom. (A separate work-in-progress folder, not imported by the library, contains a \lean{sorry}; it is outside every closure below.)
+\item \emph{Full verification} (\file{lean-verify/VERIFICATION.md}, AI agents with scripts, 3 December 2026; result: all checks passed, in place and in a clean-room rebuild).
+  \begin{itemize}
+  \item \emph{Closure audit of 14 roots}: the five main P2 theorems (Theorem~1 in two forms and at $\Zpc$, Theorem~2, Theorem~3), four earlier fidelity-bridge theorems, and five new corollaries (below). For every root the axioms in the closure are exactly \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}; there is no \lean{sorryAx}, no \lean{native\_decide} (\lean{ofReduceBool}, \lean{ofReduceNat}), no \lean{trustCompiler}, no \lean{partial} or \lean{unsafe} constant, and no \lean{extern}, \lean{implemented\_by} or \lean{opaque} constant outside Lean's core. The union closure has 34094 constants. Library scans of every declaration in the P2 library (347 declarations), the fidelity bridge (306) and the 216 imported TauCeti modules (6976) found no axiom declarations and no use of \lean{sorry} or \lean{native\_decide}.
+  \item \emph{Second kernel}: the 14 roots were exported with \lean{lean4export} and re-checked by the independent kernel \lean{nanoda} in P1's hard-error configuration: ``Checked 34684 declarations with no errors''.
+  \item \emph{Negative controls}: a module with \lean{axiom bogus :\ False} and a \lean{sorry} was rejected by the compiler warning, the source scan, the closure audit and \lean{nanoda}.
+  \item \emph{Clean-room rebuild}: a fresh clone of TauCeti from GitHub at commit 7b5e8b3 (tree identical to the audited clone), fresh copies of the sources without build artefacts, a fresh toolchain, and an empty environment. 216 TauCeti modules, 19 P2 modules and 14 bridge modules were compiled from source, and the audit passed again. The export hash, the source hashes, the TauCeti tree and the \lean{nanoda} result were identical to the in-place run.
+  \end{itemize}
+\item \emph{The dependency.} An earlier audit of the TauCeti declarations used by Theorems 1 and~2 found no trust problem (\file{tauceti-audit/REPORT.md}). It checked their axioms and the absence of forbidden constructs, audited the statements of the Honda law, the invariant derivation and the logarithm, and had the closure of 21742 declarations checked by \lean{nanoda}. The full verification above extends the closure audit and the \lean{nanoda} check to the complete closure of all three theorems, including the TauCeti modules used for Theorem~3 and the project's own declarations.
+\item \emph{Route.} The Lean proofs of Theorems 1 and~2 follow Remarks 2.6 and~5.3. They do not formalise (I3), (I4) or the logarithm over $K$.
+\end{itemize}
+
+\textbf{Statement fidelity.}
+\begin{itemize}
+\item \emph{Theorem~1.} The Lean statement has been proved equivalent, over $\Zpc$, to two formal statements of the same result written independently of the proof by separate AI agents (\file{fidelity-bridge/REPORT.md}).
+\item \emph{Theorem~2.} An AI statement-fidelity review compared the Lean statement with \S5 and found it faithful (\file{thm2-fidelity/REPORT.md}). Its notes do not change the meaning: $R$ ranges over \lean{Type} only; $U(n+q-1)\equiv -a_qU(n)$ is not stated separately; commutativity of $F$ is an explicit hypothesis. This review is the only fidelity check of Theorem~2; the fidelity bridge does not cover it.
+\item \emph{Theorem~3.} The Lean statement \lean{Theorem3Spec} has been proved equivalent to the two independent formal statements of the general question: to the first for every $p$ (at universe level~0 only) and to the second for every prime $p$ (\file{fidelity-bridge/REPORT.md}). The full verification adds Lean corollaries that derive, from \lean{P2.theorem3}, the first statement for all $p$ (universe~0) and its Witt-vector form, and the second statement for every prime $p$ together with its specialisations; the second statement at composite $p$ is not covered, since it has no primality hypothesis. \lean{Theorem3Spec} expresses only the exact-minimum claim of Theorem~3 (see above).
+\end{itemize}
+
+\textbf{Caveats.}
+\begin{itemize}
+\item Not checked by the full verification: no second kernel other than \lean{nanoda} was run (\lean{lean4lean} and \lean{leanchecker} are available but were not used); the Mathlib build artefacts came from the Mathlib cache (\lean{lake exe cache get}), although \lean{nanoda} re-checks the Mathlib declarations in the closure, and a later rebuild from source found them byte-identical (next item); Mathlib and core sources were not scanned; statement fidelity was not re-reviewed there.
+\item \emph{Mathlib rebuilt from source} (\file{CLEANROOM-v3.4.md}, AI agent with scripts, 3 December 2026). A clean-room rebuild from a fresh clone of the repository, with a fresh toolchain and every Lean command in an empty environment, used two Lake roots. In one, the Mathlib cache was downloaded; in the other, no cache was used, and Mathlib and all its dependencies were compiled from source. All 8750 Mathlib oleans compiled from source are byte-identical to the cached ones, as are the 417 oleans of its dependencies present in both roots; none differs. In that run the audit passed again, with the same export hash and the same \lean{nanoda} result. Mathlib and core sources were still not scanned.
+\item The fidelity checks above were made by AI agents, not by a human.
+\end{itemize}
+
+% Formalisation scope, statement by statement.  Added in the LaTeX edition;
+% replaces no mathematics. Five-category form: v3.4.  Source of truth: lean-p2/P2/*.lean (library P2),
+% fidelity-bridge/FidelityBridge/Corollaries.lean, lean-verify/VERIFICATION.md.
+\textbf{Formalisation scope, statement by statement.} Table~\ref{tab:scope} places every numbered statement of the paper (and the lettered steps of the proof of Theorem~3) in one of five categories. \emph{Fully formalised}: a Lean theorem in the audited library states the claim, possibly in an equivalent or more general (abstract) form described in the fourth column. \emph{Partially formalised}: some clauses are formalised, and the others are named. \emph{Special case formalised}: only the special case named is formalised. \emph{Alternative route}: what the statement contributes to the formalised theorems is established in Lean by a different statement or proof, described in the fourth column (for example TauCeti's $p$-typification in place of Lemma~6.2); the statement as written is a Lean theorem only where the fourth column says so. \emph{Not formalised}: nothing in the library states it. The table does not say that every result or every proof step is machine-checked; the manuscript as a whole is not. The last column gives the audit status of the declarations named. ``Axioms: the standard three'' means that \lean{\#print axioms}, run on each of them in a rebuild of the repository copy (3 December 2026), reports exactly \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. ``Nanoda'' says which of them lie in the union closure (34094 constants) of the 14 audited roots, and so were re-checked by the independent kernel \lean{nanoda} from the \lean{lean4export} export; declarations outside that closure are covered by \lean{\#print axioms} and the library scans only. File names are relative to \file{lean-p2/P2/} unless they start with \file{fidelity-bridge/}. Common to every entry: $R$ ranges over Lean's universe \lean{Type}; ``$\Zpl$-algebra'' is encoded as \lean{IsZpLocal p R} (every prime $\ell\ne p$ is a unit in $R$); commutativity of $F$ (\lean{[F.IsComm]}) is an explicit hypothesis; $(D^nf)(0)\in p^mR$ is $p^m\mid(D^nf)(0)$.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+% The other longtables carry no caption but still step the table counter;
+% this is the only captioned table, so number it 1 (as in the Markdown).
+% v3.4.1: give it its own hyperref anchor namespace and restore the counter
+% afterwards, so that no PDF destination name (table.N) is defined twice.
+\newcounter{ptwosavedtable}\setcounter{ptwosavedtable}{\value{table}}
+\renewcommand{\theHtable}{scope.\arabic{table}}
+\setcounter{table}{0}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.12\textwidth}
+                  >{\raggedright\arraybackslash}p{0.12\textwidth}
+                  >{\raggedright\arraybackslash}p{0.25\textwidth}
+                  >{\raggedright\arraybackslash}p{0.32\textwidth}
+                  >{\raggedright\arraybackslash}p{0.13\textwidth}@{}}
+\caption{Formalisation scope of the numbered statements.}\label{tab:scope}\\
+\toprule
+Statement & Category & Lean declaration(s) and file & What exactly is covered & Audit\\
+\midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{\emph{Table~\ref{tab:scope}, continued}}\\
+\toprule
+Statement & Category & Lean declaration(s) and file & What exactly is covered & Audit\\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r@{}}{\emph{continued on next page}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Lemma 2.1 & Alternative route (equivalent, denominator-free) & \lean{factorial\_smul\_of\_shape}, \lean{factorial\_smul\_top\_of\_shape}, \lean{identity\_of\_shape} (\file{KatzGeneral.lean}); \lean{hasShape\_honda} (\file{HondaKatz.lean}); $\Delta_j$ is \lean{translationOp} (\file{Translation.lean}) & For commutative $F$ over $R$ with $P\equiv 1+pc\,t^{q-1}\pmod{t^q}$: $n!\,\Delta_n=D^n$ for $n<q$, $q!\,\Delta_q=D^q+(q-1)!\,pc\,D$, and $D^q=p^p(-wc)D+p^{p+1}w\Delta_q$. For $G_2$, $c=1$. The form over $K$ ($\Delta_q=D^q/q!+D/p$) and the proof via (I4) are not formalised; the route is that of Remark~2.6. & axioms: the standard three; nanoda: all listed\\
+Lemma 2.1$'$ (\S5) & Alternative route (same form) & as Lemma~2.1, with \lean{hasShape\_smul\_goodCoord} (\file{Theorem2.lean}) & The same identities in the coordinate $z$, with $c=B_{q-1}$ where $\ell_F'=1+pB$ (so $pc=P_{q-1}$, Remark~5.3). & axioms: the standard three; nanoda: all listed\\
+Lemma 2.2 & Fully formalised & \lean{factorial\_sq\_eq}, \lean{factorial\_sq\_pred\_mul}, \lean{wConst\_cast\_zmod} (\file{Lemma22.lean}) & $(p^2)!=p^{p+1}w$, $(p^2-1)!\,p=p^pw$, and $w\equiv 1\pmod p$. & axioms: the standard three; nanoda: all listed\\
+Lemma 2.3 & Fully formalised (abstract form) & \lean{lower\_bound} (\file{LowerBound.lean}); \lean{lowerBound\_all} (\file{Operator.lean}) & $D^nR[[t]]\subseteq p^{A(n)}R[[t]]$ for every $R$-linear $D$, $\Delta$ that commute and satisfy the base range ($D^n\in n!\End$ for $n<q$) and $D^q=p^pu_0D+p^{p+1}w\Delta$; applied to $G_2$ (Theorem~1) and to every law of the height-two shape (Theorem~2). & axioms: the standard three; nanoda: all listed\\
+Claim 2.4 & Partially formalised & \lean{A\_shift}, \lean{A\_le\_tie}, \lean{tie\_r} (\file{Arith.lean}); \lean{A\_eq\_ceil} (\file{Statements/Basic.lean}) & (i) $A(m+q-1)=A(m)+p$ for $m\ge1$. (ii) The inequality $A(n)\le p+1+A(n-q)$, and one direction of the tie characterisation: a tie ($A(m+1)=A(m)+1$, equivalent to equality in (ii) by (i)) forces $r(n)\in\{1\}\cup p\ZZ$, i.e.\ $n \bmod (q-1)\in T$. The converse, and the case $n=q$, are not stated. Lean's $A$ is defined by a natural-number quotient and proved equal to $\lceil np/(p^2-1)\rceil-1$. & axioms: the standard three; nanoda: all listed\\
+Remark 2.5 & Partially formalised & \lean{E2\_le\_A}, \lean{a2\_eq\_A}, \lean{a2Source\_eq\_A} (\file{fidelity-bridge/FidelityBridge/Basic.lean}) & $E_2(n)\le A(n)$ and hence $a_2(n)=A(n)$, for every $n$ and every $p\ge2$ (with $E_2$ and $a_2$ as defined in the two independent formal statements). The closed form $E_2(n)=c_2n-\delta(n)$ and its digit regrouping are not stated. & axioms: the standard three; nanoda: all except \lean{a2Source\_eq\_A}\\
+Remark 2.6 & Partially formalised & \lean{pderiv\_one\_subst\_eq}, \lean{translationOp\_succ}, \lean{translationOp\_zero}, \lean{translationOp\_apply\_one} (\file{Translation.lean}); \lean{commute\_of\_shape} (\file{KatzGeneral.lean}); \lean{constantCoeff\_iterate\_X\_pow\_self} (\file{Diag.lean}) & (2.6.1) in the form $\partial_u[g(F(t,u))]=(Dg)(F(t,u))\cdot P(u)$; (2.6.2); the derived identities of Lemmas~2.1/2.1$'$; $\Delta_qD=D\Delta_q$; $\Delta_j(1)=0$; $(D^nt^n)(0)=n!$. The closing statements about which tools the proofs need are not formal claims. & axioms: the standard three; nanoda: all listed\\
+Remark 2.7 & Not formalised & --- & --- & ---\\
+Key Lemma 3.1 & Fully formalised (abstract form) & \lean{keyLemma}, \lean{keyLemma\_step1} (\file{Operator.lean}) & For $D=v\,d/dt$ with $v\in 1+pR[[t]]$, $\Delta$ commuting with $D$, $\Delta(1)=0$ and the lower bound: $p^{A(m+1)}\mid(D^m\Delta t^{r})(0)$ with $r=r(m+1)$, for every $m$. At a tie order $n=m+q$ this is $Y(n)\in p^{A(n-q)+1}R$. Steps 1--3 are proved in this generality. & axioms: the standard three; nanoda: all listed\\
+Remark 3.2 & Not formalised & --- & --- & ---\\
+Theorem 1 & Partially formalised (all but two clauses) & \lean{theorem1Honda} (\file{HondaKatz.lean}), statement \lean{Theorem1HondaSpec} (\file{Statements/Basic.lean}); \lean{theorem1\_honda}\allowbreak\lean{FormalGroup}, \lean{mainStatement\_honda}, \lean{mainStatement\_honda\_padicInt}, \lean{invD\_eq\_invariantDerivation}, \lean{invV\_eq\_of\_isComm} (\file{Theorem1.lean}); \lean{attainment}, \lean{operator\_theorem} (\file{Operator.lean}) & (a) the minimum is $A(n)$ for every $n\ge1$, attained at $t^{r(n)}$; (b) $(D^nt^{r(n)})(0)=p^{A(n)}U(n)$ with $U(n)\equiv(-1)^{j(n)}r(n)!/p^{\lfloor r(n)/p\rfloor}\pmod p$. Stated for $D=\ell'^{-1}d/dt$ with $\ell'=\sum_kp^kt^{q^k-1}$, for TauCeti's invariant derivation of \lean{honda}\allowbreak\lean{FormalGroup p 2}, and with $D=\partial_2F(t,0)\,d/dt$ (proved equal); instantiated at $\Zpc$. The clause $A(n)=a_2(n)$ is \lean{a2\_eq\_A} (Remark~2.5), and over $\Zpc$ the bridge theorem \lean{B\_Q\_Honda} (\file{fidelity-bridge/FidelityBridge/Honda.lean}) states the minimum as $a_2(n)$ directly. \emph{Not formalised:} ``the right-hand side is a unit of $\Zpl$''; $U(n+q-1)\equiv -U(n)$. & axioms: the standard three; nanoda: all except \lean{theorem1\_honda}\allowbreak\lean{FormalGroup}\\
+Corollary 1 & Not formalised & --- & Not formalised (neither the comparison with $\lfloor np/(p^2-1)\rfloor$ nor the witness $\psi^{q-1}$). & ---\\
+Remarks 4.1--4.3 & Not formalised & --- & --- & ---\\
+Theorem 2 & Partially formalised (all but one clause) & \lean{theorem2} (\file{Theorem2.lean}), statement \lean{Theorem2Spec}; \lean{exists\_isGoodCoord}, \lean{isGoodCoord\_unique}, \lean{dvd\_coeff\_sub\_aq}, \lean{exactMin\_of\_shape}; non-vacuity \lean{theorem2\_honda\_padicInt} & Existence in $R[[t]]$ and uniqueness of $z$, characterised by $z(0)=0$ and $dz/dt=$ truncation of $\ell_F'$ below degree $q-1$ (with $\ell_F':=1/v$), which is the $z$ of \S5; minimum $A(n)$; witness $z^{r(n)}$; $U(n)\equiv(-a_q)^{j(n)}r(n)!/p^{\lfloor r(n)/p\rfloor}\pmod p$. \emph{Not formalised:} $U(n+q-1)\equiv -a_qU(n)$; the formula $z=t+\sum_{2\le m<q}\ell_mt^m$ with $\ell_m\in K$ (replaced by the characterisation above). & axioms: the standard three; nanoda: all except \lean{isGoodCoord\_unique}, \lean{theorem2\_honda\_padicInt}\\
+Lemma 5.1 & Not formalised & --- & --- & ---\\
+Remark 5.2 & Not formalised & --- & --- & ---\\
+Remark 5.3 & Partially formalised & \lean{exists\_isGoodCoord}, \lean{isGoodCoord\_unique} (first item); \lean{dvd\_coeff\_sub\_aq} (second item); \lean{invariantDifferential\_smul\_goodCoord}, \lean{hasShape\_smul\_goodCoord} (third item) (\file{Theorem2.lean}) & Integrality and uniqueness of $z$; $pb\equiv a_q\pmod p$ (as $B_{q-1}\equiv a_q$); the shape $P^{(z)}\in 1+pR[[z]]$, $P^{(z)}\equiv 1+P_{q-1}z^{q-1}\pmod{z^q}$. The Lean proof of the third item is its own; the text's argument is not claimed to match it. & axioms: the standard three; nanoda: all except \lean{isGoodCoord\_unique}\\
+Theorem 3(1) & Partially formalised (weaker divisibility) & \lean{invariantDifferential\_hazewinkelIntegral}, \lean{dvd\_hzMu}, \lean{L2\_hazewinkelIntegral} (\file{HazewinkelDiff.lean}) & Only $p\mid p^k\ell_{p^k}$ ($k\ge1$) for the $p$-typical law, which gives (L2). The bound $p^{\lceil k/2\rceil}$, and the consequences $\ell_p\in R$ and $\psi\in t+t^2R[[t]]$, are not formalised. & axioms: the standard three; nanoda: all listed\\
+Theorem 3(2) & Partially formalised (first claim only) & \lean{theorem3}, \lean{typicalizationHyp} (\file{Theorem3.lean}), statement \lean{Theorem3Spec} (\file{Statements/Basic.lean}); \lean{theorem3\_of\_typicalization} (\file{Theorem3Reduction.lean}) & For every $n\ge1$: $(D^nf)(0)\in p^{A(n)}R$ for all $f$, and $(D^nf)(0)\notin p^{A(n)+1}R$ for some $f$. The witness is not part of the statement; the witnesses $\psi^{r(n)}$ and $\psi'^{r(n)}$ are not formalised. The on-paper identification of the Lean witness with $\psi^{r(n)}$ (\S9.1) also cites TauCeti's \lean{log\_pTypicalFormalGroup} and \lean{coeff\_log\_pTypicalFormalGroup\_of\_prime}; no formal claim depends on them. & axioms: the standard three (also for the two TauCeti lemmas); nanoda: all listed except the two TauCeti lemmas\\
+Theorem 3(3), 3(4) & Not formalised & --- & The unit law for $\psi^{r(n)}$, and the failure of $t^{r(n)}$ (Remark~6.1). & ---\\
+Corollary 6.0 & Not formalised & --- & Not formalised. (\lean{A\_katzMinQuestion\_W\_proved} in \file{fidelity-bridge/FidelityBridge/Corollaries.lean} concerns $W(k)$ under (H2)-type hypotheses and $\bar a_q$ a unit, not exact height two; it is a consequence of Theorem~3(2), not of Corollary~6.0.) & ---\\
+Lemma 6.2 & Alternative route (replaced by TauCeti) & \lean{typicalizationHyp} (\file{Theorem3.lean}) uses TauCeti's \lean{FormalGroup.pTypicalCoordinate} and \lean{IsPTypical.exists\_eq\_hazewinkelIntegral}\allowbreak\lean{FormalGroup} & The statement and proof of Lemma~6.2 are not formalised; Lean obtains a strict isomorphism to Hazewinkel's integral $p$-typical law from TauCeti instead (Steps A and C). & axioms: the standard three; nanoda: all listed\\
+Step A & Alternative route (TauCeti) & as Lemma~6.2 & Cartier's projector applied to the identity curve (TauCeti), not the construction of Lemma~6.2. & as Lemma 6.2\\
+Step B & Fully formalised & \lean{H2\_smul\_of\_strict} (\file{Theorem3Reduction.lean}) & (H2) and $a_q\bmod p$ are preserved by a strict change of coordinate; proved modulo $p$. & axioms: the standard three; nanoda: all listed\\
+Step C & Alternative route (TauCeti; Hazewinkel's generators) & \lean{typicalizationHyp} (\file{Theorem3.lean}) & Integrality via TauCeti's universality theorem for Hazewinkel's generators (not Araki's). & axioms: the standard three; nanoda: all listed\\
+Step D & Alternative route (Hazewinkel's generators) & \lean{dvd\_v\_one\_of\_H2} (\file{HazewinkelDiff.lean}) & (H2) for Hazewinkel's law $F_v$ forces $p\mid v_1$. & axioms: the standard three; nanoda: all listed\\
+Step E & Partially formalised & \lean{dvd\_hzMu}, \lean{L2\_hazewinkelIntegral} (\file{HazewinkelDiff.lean}) & Only $p\mid p^k\lambda_k$ for $k\ge1$ (hence (L2)), not $\lambda_k\in p^{-\lfloor k/2\rfloor}R$. & axioms: the standard three; nanoda: all listed\\
+Step F & Fully formalised & \lean{theorem2} used in \lean{theorem3\_of\_typicalization} & Theorem~2 applied to the $p$-typical law. & axioms: the standard three; nanoda: all listed\\
+Step G & Special case formalised (strict, $c=1$) & \lean{mainStatement\_of\_smul} (\file{Theorem3Reduction.lean}); \lean{subst\_invariantDerivation\_smul}, \lean{constantCoeff\_iterate\_invariantDerivation\_smul}, \lean{forall\_constantCoeff\_iterate\_smul\_iff} (\file{CoordChange.lean}) & Transport of the values $(D^nf)(0)$ and of the exact minimum along a strict isomorphism ($c=1$). The case $c\in R^\times$, $c\ne1$ (used in Remark~5.2), is not formalised. & axioms: the standard three; nanoda: all listed\\
+Remarks 6.1, 6.3, 6.4 & Not formalised & --- & --- & ---\\
+Proposition 6.5 & Not formalised & --- & --- & ---\\
+Remarks 6.6, 6.7 & Not formalised & --- & --- & ---\\
+Lemma 7.1 & Not formalised & --- & --- & ---\\
+\end{longtable}
+\setcounter{table}{\value{ptwosavedtable}}
+}
+
+In short, Theorems 1 and~2 and the exact-minimum claim of Theorem~3 are machine-checked, with the exceptions listed in Table~\ref{tab:scope}, subject to the fidelity of the formal statements (reviewed by AI for all three, as described above) and to trust in Lean's kernel, \lean{nanoda}, and the Mathlib and TauCeti dependencies. The other parts of Theorem~3, Corollary~1, Corollary~6.0, \S6.3, every statement in the category ``Not formalised'' of Table~\ref{tab:scope} and every clause that Table~\ref{tab:scope} names as not formalised are not formally verified; the manuscript as a whole is not formally verified.
+
+\bibliographystyle{p2refs}
+\bibliography{refs}
+
+% ==== begin parts/s10-A.tex ====
+\section{How this paper was produced; use of AI tools}
+
+\emph{Status: preprint, not peer reviewed.} This version has not been submitted to a journal.
+
+\emph{Use of AI.} The mathematics, computations and formalisation were generated by AI agents (Anthropic's Claude models, run as multiple cooperating agents) under human direction. This covers the proofs, the computations package, the Lean formalisation, the literature search and this manuscript. The author did not carry out the computations or derive the proofs by hand.
+
+\emph{Verification performed.} All verification was done by AI agents, or by software that they ran (Appendix~A):
+\begin{itemize}
+\item Independent AI referees (two on Draft v1, then four further referees on Drafts v2--v3.2) re-derived the proofs line by line and wrote their own code. None found a fatal error; the gaps and presentation issues they reported were addressed, as recorded in Appendix~A.
+\item Every numerical claim in \S\S1--9, except one count in Remark~4.3, is reproduced by the exact-arithmetic computations package of \S7 (289 checks).
+\item Theorems 1 and~2, and the exact-minimum claim of Theorem~3, were formalised in Lean~4 by AI agents, building on Mathlib and the TauCeti library, with the exceptions listed in Table~\ref{tab:scope}. The proofs use only the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}; they were re-checked by the independent kernel \lean{nanoda} and rebuilt in a clean room, with Mathlib compiled from source (\S9.1). The parts of Theorem~3 beyond the exact minimum (the $\lceil k/2\rceil$ bound, the explicit witness $\psi^{r(n)}$ and the unit law), Corollary~1, Corollary~6.0 and \S6.3 are not formalised.
+\item The fidelity of the formal statements to the paper was reviewed by AI agents only, and for Theorems 1 and~3 also by Lean proofs of equivalence with independently written formal statements (\S9.1).
+\item Quotations from and claims about the literature were checked by AI agents against the sources listed as read in the References; sources not read are marked as such. Chellali \cite{Ch} and Katz \cite{K81} were read in full.
+\end{itemize}
+
+\emph{What has not been done.} No human expert has reviewed the mathematics, the code or the formalisation; in particular, no human has checked the Key Lemma, the proof of Theorem~3, or the Lean statements. The computations and the Lean verification have not been rerun by anyone other than the AI agents that wrote them. The novelty assessment rests on a literature search that may be incomplete; citation-index searches (MathSciNet, Google Scholar ``cited by'') were not completed.
+
+\emph{Role of the author.} The author designed and directed the research process: the choice of problem, the orchestration of the independent agents, the verification requirements, and the decisions on which directions to pursue. The author takes full responsibility for the entire content of this paper, including the correctness of its proofs, irrespective of how they were produced, as well as for its transparency, attribution and reproducibility.
+
+The source of the question, \cite{Al}, is itself a preprint labelled by its contributor as primarily AI-generated. We reprove everything we use from it (Lemma~2.3, Remark~2.5, and the coefficient identity behind \cite[Lemma~2.4]{Al} used in \S5), so its correctness affects attribution only.
+
+\subsection*{Acknowledgements}
+This paper answers, at height two, the exact-minimum question recorded as open by Floris Alderliefste \cite{Al}, whose Theorem~B, public since 23 November 2026, gives the lower bound that we show to be attained; we acknowledge its priority for that bound. For Lubin--Tate groups over unramified bases the bound already follows from the work of Kenichi Bannai and Shinichi Kobayashi \cite{BK}. The question goes back to Nicholas Katz \cite{K77}, and the operator identity at the centre of the proof is his \cite{K81}, in the exact form reproduced by Mohamed Chellali \cite{Ch}. We thank the developers of Lean, Mathlib and TauCeti.
+
+\appendix
+
+\section{Verification record}
+
+\textbf{No human expert has checked the proofs.} All checks listed here were carried out by AI referees (independent model instances asked to refute the arguments) and by machine computation written and run by AI agents. They are evidence of internal consistency, not a substitute for expert refereeing.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}
+                  >{\raggedright\arraybackslash}p{0.27\textwidth}
+                  >{\raggedright\arraybackslash}p{0.17\textwidth}
+                  >{\raggedright\arraybackslash}p{0.32\textwidth}@{}}
+\toprule
+Object & Check & Means & Outcome\\
+\midrule
+\endfirsthead
+\toprule
+Object & Check & Means & Outcome\\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r@{}}{\emph{continued on next page}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Lemmas 2.1--2.3, Claim~2.4, Key Lemma~3.1 (including the $p=2$ Step~3), \S4 induction, Theorem~2, Lemma~5.1, Remark~5.2 & Line-by-line re-derivation & Two independent AI referee reports (on Draft v1) & Correct; minor wording issues, fixed in v2 ($\Zpl$-coefficients of $G_2$; no closed form for $\Delta_q$ mod $p$)\\
+Theorem~1 numerics & Independent code, not using Lemma~7.1: $X(n,k)$ for all $k\le n$ by series reversion and by direct application of $D$; $\Delta_q$ computed from the bivariate group law, not from Lemma~2.1 & AI referees' own scripts, exact arithmetic & 0 failures for $p=2$ ($n\le400$), 3 ($n\le360$), 5 ($n\le300$), 7 and 11 ($n\le250$); Key Lemma 0 failures at all ties for $p=2,3,5,7$ within $n\le154$\\
+Arithmetic lemmas & Claim~2.4, the tie characterisation, Step~2/3 identities, Lemma~2.2, base case, $E_2\le A$ & Machine check, all primes $p<60$, $n\le3000$ & 0 failures\\
+Theorem~3, Steps A--G, Corollary~6.0, Remark~6.1 & Step-by-step refutation attempt; the counterexample at $p=2$ recomputed by hand & AI referee report & Correct. Requested fixes: pin the Cartier citation (done in v3 by the self-contained Lemma~6.2); state Theorem~2 with $\bar a_q\in(R/p)^\times$; tighten the wording of Step~G (both done in v2)\\
+Theorem~3 numerics & Non-$p$-typical laws built from Hazewinkel's functional-equation lemma (not in the drafting agent's test set): integrality of $\theta$; $p^k\ell_{p^k}\in p^{\lceil k/2\rceil}R$; minimum $A(n)$; witness $\psi^{r(n)}$; unit law; failure of $t^{r(n)}$ & AI referee's own script, exact rationals; $p=2$ ($n\le64$), $p=3$ ($n\le56$), $p=5$ ($n\le54$) & 0 failures; $t^{r(n)}$ fails exactly as described in Remark~6.1; the $+a_q$ mutation is detected\\
+\textbf{Whole of Draft v2} (Theorems 1--3, all lemmas, Corollaries 1 and~6.0, Remarks) & Independent adversarial review: every lemma re-derived by hand; new code (not importing or copying earlier scripts); laws over ramified, non-reduced and non-prime-field base rings & AI referee (Claude), 3 December 2026 & \textbf{No fatal error, no substantive gap.} Seven presentation errors reported, all addressed in v3 (see below and the change log).\\
+Draft v2, adversarial review: main test & 10 height-two laws per prime (Honda; Honda in three other coordinates; Lubin--Tate laws $pt+t^q$, $pt+pt^p+t^q$, $pt+u\cdot t^q$ and one in a dense coordinate; two non-$p$-typical functional-equation laws): $\min_k\ord X(n,k)=A(n)$; lower bound; $\ord(D^n\psi^{r(n)})(0)=A(n)$; unit law; $p^k\ell_{p^k}\in p^{\lceil k/2\rceil}R$ & Exact arithmetic in $\ZZ/p^M$, cross-checked against exact rationals (0 mismatches) and repeated at higher precision & 0 failures for $p=2$ and 3 ($n\le300$), $p=5$ ($n\le150$), $p=7$ ($n\le100$), $p=11$ ($n\le250$, reaching $j(n)=2$). Residues $a_q$ mod $p$ include 2 ($p=3$); 2, 3, 4 ($p=5$); 2, 5, 6 ($p=7$); 2, 9, 10 ($p=11$)\\
+Draft v2, adversarial review: operator identity, ($**$), Key Lemma & $\Delta_q$ computed from the bivariate group law & Exact arithmetic & 0 identity mismatches and 0 Key Lemma failures: $p=2$ Honda ($n\le300$, 197 ties, 98 sharp), $p=2$ LT $2t+3t^4$ ($n\le200$, 131 ties, 66 sharp), $p=3$ Honda and LT $3t+2t^9$ ($n\le200$, 71 ties, 24 sharp each), $p=5$ Honda ($n\le200$, 36 ties, 21 sharp), $p=5$ LT $5t+2t^{25}$ ($n\le100$, 15 ties, 9 sharp), $p=7$ Honda ($n\le80$, 4 ties, 3 sharp)\\
+Draft v2, adversarial review: other base rings & $R=\ZZ_2[i]$, $\ZZ_3[\sqrt3]$ (ramified), $\ZZ_3[x]/(x^2-9)$ (not a domain), $\ZZ_3[i]=W(\FF_9)$, $\ZZ_5[\sqrt2]=W(\FF_{25})$; $n\le120$ ($n\le80$ for $p=5$) & Exact arithmetic & 0 failures (minimum, $\psi$-witness, unit law in $R/pR$)\\
+Draft v2, adversarial review: Remark~6.1 and controls & Counterexamples at $p=2,3,5$ in exact rationals; naive-witness search over 537--567 coordinates per prime; negative controls at height~1 and height~3; mutation tests (sign of $a_q$; perturbed operator identity) & Exact arithmetic & Counterexamples reproduced exactly; every naive failure has $r(n)=1$; controls fail as expected (at height~3 the lower bound holds but $\min\ne A(n)$ at most $n\ge q$, so $\bar a_q\in(R/p)^\times$ is needed); mutations detected\\
+Remark~6.3 ($\theta^{r(n)}$ as a witness) & Observation from the adversarial review & Exact arithmetic, 30 (law, prime) combinations & $\theta^{r(n)}$ a witness in all 30. \textbf{Not proved.}\\
+Drafting agent's computations & \S7 & Exact arithmetic & 0 failures; mutation tests and precision checks pass\\
+Priority & Katz 1977 read in full; \cite{Al} v2 and v3 read (v1 read for v3.5); \cite{BK} read; GRH workbook Ch.~15 read; \cite{AB24}, \cite{Be}, \cite{BSS}, \cite{Co}, \cite{Ka1}, \cite{Ka2} read at the relevant sections; zbMATH and Crossref metadata for \cite{Ch}; web and Hexagon searches & AI literature audits (two) & (a) not found in the literature; (b) known in spirit (\S8.2). \cite{K81} not read first-hand; \cite{Bo} known only second-hand. (Both were read for v3.4; see the row ``Final literature check''.)\\
+Priority: Chellali \cite{Ch} & Full reading of all 23 pages (page images, with text extraction used only to confirm wording); every quotation tagged as verified on the page or as interpretation & AI literature audit, 3 December 2026 & Theorem~1(a), Theorem~3 and Corollary~1 are not in \cite{Ch} in any form. The operator identity is \cite[Prop.~2.3 (2.3.2), (2.16)]{Ch} (credited to Katz). Claim~2.4(ii) is the $\lceil\cdot\rceil-1$ analogue of the exponent check in \cite[(2.7.3)]{Ch}. The Key Lemma cancellation is not in \cite{Ch}. Novelty categories updated (\S1.3, \S8.4). [Rob2] and \cite{K81} not read. (\cite{K81} was read for v3.4.)\\
+Priority: date of \cite{K81} & zbMATH API record Zbl 0559.14032; bibliographies of \cite{AB24}, \cite{Be} & AI check, 3 December 2026 & Vol.~28 (1981), no.~3, pp.~667--678; the issue appeared in 1982 (hence Chellali's ``1982'').\\
+\textbf{Whole of Draft v2}, second referee (formal-rigor lens) & Every step re-derived; audit of every passage between $R$ and $K=R[1/p]$ and of every interchange of limits; own code (exact rationals, series reversion, $\Delta_q$ from the Taylor expansion of $e$, not from Lemma~2.1), written before reading the first review & AI referee (Claude), 3 December 2026; independent of the drafting agent and of the first review & \textbf{No fatal error, no gap needing a new argument.} Recursion ($**$) exact ($p=2$, $n\le60$; $p=3$, $n\le50$); Key Lemma 0 failures at 37 ties ($p=2$) and 15 ties ($p=3$); Theorem~3 on non-$p$-typical functional-equation laws ($p=2$, $n\le70$; $p=3$, $n\le60$): 0 failures; integrality of $G(\alpha)$ to total degree 14 ($p=2,3$) and 30 ($p=5$). Ten presentation items. Items 1, 5, 6 were already fixed in v3; items 2, 3, 4, 7, 9, 10 are addressed in v3.1; item 8 confirms the v3 text of Lemma~5.1.\\
+Counterexample hunt (independent; did not read the reviews or earlier checks) & Search for counterexamples to the minimum, the witness $\psi^{r(n)}$ and the unit law, and for over-strong hypotheses & AI agent, 3 December 2026; own code, exact arithmetic, validated (series reversion against $D$-iteration: 0 mismatches out of 1312; brute-force group-law checks; mutation test detected) & \textbf{No counterexample.} 121 laws (counted per coordinate), about 13,600 $(\text{law},n)$ pairs, 14 rings, $p=2,3,5,7$: random Hazewinkel $p$-typical laws over $\Zpl$ in random coordinates ($n\le120$ for $p=2,3$; $n\le110$ for $p=5,7$); long runs to $n\le500$ ($p=2$), 450 ($p=3$), 300 ($p=7$); 36 supersingular elliptic curves; unramified, ramified, product and non-reduced rings. Hypothesis findings: congruence holds without the unit hypothesis (Remark~6.4); non-nilpotent $a_q$ suffices (Proposition~6.5); nilpotent examples fail (Remark~6.6); ramified counterexample when (H2) fails (Remark~6.7). $G(\alpha)$ integral to total degree 23, 19, 29 ($p=2,3,5$).\\
+Lean~4 formalisation, Stage~1 & Abstract operator theorem, Key Lemma, lower bound, attainment with abstract unit law, arithmetic of $A(n)$ & Lean~4 + Mathlib; \lean{\#print axioms} & Proved with only \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}; 0 \lean{sorry} in the library. At that stage the formal-group identities were not formalised.\\
+Lean~4 formalisation, Stage~2 (Theorem~1) & Katz operators $\Delta_j$ defined over $R$ by coefficient extraction; the recurrence (2.6.2) from TauCeti's invariance identity; Lemmas 2.1--2.2 cleared of denominators; identification of $D$ with TauCeti's invariant derivation and with $\partial_2F(t,0)\,d/dt$ & Lean~4 + Mathlib + TauCeti (commit 7b5e8b3, Mathlib 9a422c5b); \lean{\#print axioms} & Theorem~1 (a), (b) for TauCeti's Honda law proved, with axioms \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound} only; instantiated at $\Zpc$. The general form of Lemma~2.1$'$ (shape of $\ell'$) is also proved. Route of Remark~2.6.\\
+Lean~4 formalisation, Stage~2$'$ (Theorem~2) & Coordinate invariance of the minimum (strict changes); good coordinate $z$; shape of $\ell'$ in $z$; $pb\equiv a_q$ via $P([p])[p]'=pP$ & Same & Theorem~2 proved, same three axioms. Its formal statement was newly written; its fidelity review is recorded below. Route of Remark~5.3.\\
+TauCeti dependency audit & Axioms of 44 audited roots; forbidden constructs; statements of the Honda law, invariant derivation, logarithm; whole closure (21742 declarations) re-checked by the \lean{nanoda} kernel & AI audit with scripts, rerun by the orchestrator, 3 December 2026 (\file{tauceti-audit/REPORT.md}) & No trust problem found. Not a clean-room rebuild; no second kernel other than \lean{nanoda}.\\
+Statement fidelity of Theorem~1 (Lean) & The Lean statement compared with two formal statements written independently of the proof & Lean proofs of equivalence (\file{fidelity-bridge/REPORT.md}) & Equivalent over $\Zpc$; hypotheses jointly satisfiable; dropping the unit condition makes the general statement false.\\
+Lean~4 formalisation, Stage~3 (Theorem~3) & Steps B, D, E, F, G of \S6.1 formalised (Step~B modulo $p$; Step~E only to $p\mid p^k\ell_{p^k}$, which gives (L2)); Steps A and C taken from TauCeti ($p$-typification; universality of Hazewinkel's integral law) & Same, plus TauCeti's $p$-typical modules; \lean{\#print axioms} (\file{lean-stage3.md}, \file{lean-p2/axiom-audit.log}) & \lean{P2.theorem3 :\ }$\forall\,$\lean{p, Theorem3Spec p} proved; all 59 audited declarations use exactly \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}; 0 \lean{sorry} in the library. \lean{Theorem3Spec} is the exact-minimum claim only: Theorem~3(1), the $\psi$-witness and $\psi'$ clauses, the unit law (3), part (4), Corollary~6.0 and \S6.3 are \textbf{not formalised}.\\
+Statement fidelity of Theorem~2 (Lean) & \lean{Theorem2Spec} and every definition it uses compared item by item with \S5; sanity checks in Lean (\file{thm2-fidelity/Check.lean}) & AI review, no proof files read (\file{thm2-fidelity/REPORT.md}) & Faithful, with notes that do not change the meaning ($R$ in \lean{Type} only; $U(n+q-1)$ consequence not stated separately; commutativity explicit). Not covered by the fidelity bridge.\\
+Statement fidelity of Theorem~3 (Lean) & \lean{Theorem3Spec} compared with the two independent formal statements of the general question & Lean proofs of equivalence (\file{fidelity-bridge/REPORT.md}) & Equivalent to the first statement for all $p$ (universe~0 only) and to the second for prime $p$; hypotheses jointly satisfiable; dropping the unit condition makes the statement false.\\
+Full Lean verification (P1 standard) & Closure audit of 14 roots (P2's Theorems 1--3, four bridge theorems, five new corollaries deriving both independent general statements from \lean{P2.theorem3}); library and source scans; \lean{lean4export} + \lean{nanoda}; negative controls; clean-room rebuild from a fresh TauCeti clone & AI agents with scripts, 3 December 2026 (\file{lean-verify/VERIFICATION.md}) & \textbf{All checks passed.} Only \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound} in every closure; no \lean{sorry} or \lean{native\_decide}; \lean{nanoda}: ``Checked 34684 declarations with no errors''; negative controls rejected; clean-room export, source and TauCeti hashes identical to the in-place run. Not checked: no kernel other than Lean's and \lean{nanoda}; Mathlib build artefacts from the Mathlib cache, not rebuilt from source in this run (rebuilt from source for v3.4.1, byte-identical: see the row ``Clean-room rebuild with Mathlib from source'' below); Mathlib and core sources not scanned; statement fidelity not re-reviewed (Theorem~2 is covered only by the separate review above).\\
+\textbf{Whole of Draft v3.1}, third referee & Every proof in \S\S2--6 re-derived line by line (including Lemma~6.2, Remark~6.4, Proposition~6.5, Remarks 6.6--6.7, the coordinate bullet of Theorem~2, the restriction principle, the Key Lemma and the unit law); own code (\file{fg.py}, \file{test\_main.py}, \file{test\_aux.py}, \file{test\_quadratic.py}); the referee read no earlier reviews, checks, change logs or drafts & AI referee (Claude), 3 December 2026 & \textbf{No fatal error; no gap needing a new argument.} Four implicit steps to make explicit (G1--G4), five minor items (M1--M5), one nit; all addressed in v3.2 (see the change log). Computation: 0 discrepancies, for Honda, Lubin--Tate laws $pt+t^q$ and $pt+pt^2+t^q$, $G(\alpha)$, the Hazewinkel law $(3p,2,5)$ and random dense coordinates, with $p=2$ up to $n\le90$ (some laws 150), $p=3$ up to $n\le120$, $p=5$ up to $n\le100$. Key Lemma tie and sharp counts 197/98, 71/24, 36/21 reproduced; Remarks 3.2, 4.2, 6.1, 6.7 reproduced; $W(\FF_9)$ with non-$\FF_3$ residue: all claims hold; $\ZZ_3[\sqrt3]$: congruence holds, minimum first fails at $n=18$.\\
+Literature check for v3.2 & \cite{BK} \S\S2--5 read from the arXiv PDF (v3), in particular Props.~3.3, 3.5 and the proof of 3.5; \cite{Al} v3 PDF, Thms A, B and \S1.4; \cite{WB} Ch.~15 LaTeX source (problem numbering) & AI agent, 3 December 2026 & \cite[Props.~3.3, 3.5]{BK} imply the value form of Lemma~2.3 for $G_2$ (Remark~2.7), as \cite[\S1.4]{Al} already says; $a_2$ is \cite[Thm~B]{Al}; the \cite{WB} identity is Lemma~2.1$'$ with $pb=-1$, Problems 15.4.3--15.4.4.\\
+Computations package (\S7) & Every numerical claim of \S\S1--9, written afresh, pure Python, exact arithmetic, PASS/FAIL against stated values & \lean{bash run\_all.sh}, Python 3.14.4, about 30\,s & All 289 checks PASS (see \file{computations/README.md} for outputs and SHA-256 checksums).\\
+\textbf{Changes made in v3 and v3.1} & Self-contained proof of Lemma~6.2; Remark~6.3; literature integration; \S6.3 (Remark~6.4, Proposition~6.5, Remarks 6.6--6.7) & Reviewed by the third referee (above) & Correct.\\
+\textbf{Changes made in v3.2} & Remarks 2.6, 2.7 and 5.3 (new); Corollary~6.0 restated for local rings with maximal ideal $pO$; Remark~5.2 made explicit; \S7 replaced by the package; \S9.1 updated & Drafting agent; Remarks 2.6 and 5.3 checked by hand against the Lean proofs' route, Remark~2.7 against the text of \cite{BK} & Reviewed by the fourth referee (below).\\
+\textbf{Material new in v3.2}, fourth referee & Remarks 2.6, 2.7, 4.3, 5.2, 5.3; Corollary~6.0; the \S2 example with $\ord=\infty$; the citations \cite{Si} and [Fr]; \cite{BK} read at \S\S1--3 and \S5; own exact-arithmetic script (\file{referee4/check\_r4.py}); the referee did not read the change log, earlier reports or Lean files & AI referee (Claude), 3 December 2026 & \textbf{No mathematical error.} One gap (the inputs of Remark~2.6) and two errors about the literature (the attainment wording on \cite{BK}; ``measure'' for ``distribution''); seven requested changes, all applied in v3.3. Checks pass: (2.6.1), (2.6.2) and $q!\,\Delta_q=D^q+(q-1)!\,P_{q-1}D$ for $G_2$, a Lubin--Tate law, $G(\alpha)$ and $G_2$ in a non-trivial coordinate (negative control fails as expected); $P([p])[p]'=pP$; per-monomial bound of Remark~2.7(iii), 0 violations, equality at $k=r(n)$ at 60/60 orders ($p=2,3$); Remark~4.3: 93 orders without a leading-term witness at $p=2$ ($n\le300$), none at $p=3$ ($n\le200$), rerun by the drafting agent with the same result. \cite[Ch.~IV, \S7, Prop.~7.2]{Si} verified; [Fr] not verified (dropped in v3.3).\\
+\textbf{Changes made in v3.3} & The seven changes requested by the fourth referee, an in-$R$ derivation of the shape of $P$ in the coordinate $z$ (Remark~5.3), and the Lean status (\S9.1, \S10, this appendix) & Drafting agent; Lean status checked against \file{lean-stage3.md}, the axiom log and the reports cited & \textbf{Not yet independently reviewed.}\\
+Final literature check (v3.4) & \cite{K81} read in full (12-page scan of the journal printing, on the author's web page); concurrency screens for June 2025 -- 3 December 2026 (arXiv, Hexagon, DataCite, zbMATH, Semantic Scholar, OpenCitations, HAL); remaining citations checked first-hand where accessible (\cite{AB24}, \cite{AB-M}, \cite{BK}, \cite{Bo}, \cite{Hz78}, \cite{Hz79}, \cite{LT65}, \cite{Ra}, \cite{Hx}, \cite{WB}) & AI literature audit, 3 December 2026 & \cite{K81} states no exact valuation, attainment or minimum over integral $f$, so it does not anticipate Theorem~1(a), Theorem~3, Corollary~1 or the Key Lemma. Two attributions corrected in v3.4: the existence of $G(\alpha)$ is \cite[(2.2)]{K81}, and the operator identity is credited to \cite[(3.17)--(3.18)]{K81} in congruence form. No concurrent statement of the exact minimum or of attainment found. Bibliographic corrections applied. Gaps: the OpenAlex citing-works query was rate-limited, and zbMATH has no citation index.\\
+\textbf{Changes made in v3.4} & Attribution and bibliography corrections from the final literature check; in \S9.1, the formalisation-scope table of the LaTeX edition, the Lean status of Corollary~1, a precise description of the Lean witness of Theorem~3, the credit for Remark~2.5, and the further statements that are not formalised & Drafting agent; Lean status checked against the Lean and TauCeti sources & \textbf{Not yet independently reviewed.} No mathematical statement or proof was changed.\\
+Clean-room rebuild with Mathlib from source (v3.4.1) & Fresh clone of the repository at the v3.4 commit; fresh elan and toolchain; every Lean command in an empty environment; Mathlib cache downloaded in one Lake root, Mathlib and its dependencies compiled from source in the other; byte comparison of the oleans; the audit script; \lean{\#print axioms} on 64 declarations cited in Table~\ref{tab:scope}, \S9.1 and the repository's \file{SCOPE.md} & AI agent with scripts, 3 December 2026 (\file{CLEANROOM-v3.4.md}) & \textbf{All checks passed.} All 8750 Mathlib oleans compiled from source are byte-identical to the cached ones, and so are the 417 dependency oleans present in both roots; export hash, source hashes and \lean{nanoda} result (``Checked 34684 declarations with no errors'') identical to the in-place run; all 64 declarations use exactly \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}. Not checked: no kernel other than Lean's and \lean{nanoda}; Mathlib and core sources not scanned.\\
+\textbf{Changes made in v3.4.1} & Presentation only: in \S9.1, the closing paragraph worded by Table~\ref{tab:scope}'s categories, the audit status of the two TauCeti lemmas cited for the $\psi$ identification, and the Mathlib-cache caveat; the Theorem~3(2) row of Table~\ref{tab:scope}; this appendix & Drafting agent; checked against \file{CLEANROOM-v3.4.md} and the clean-room audit output & \textbf{Not yet independently reviewed.} No mathematical statement or proof was changed.\\
+Novelty re-check and source dating (v3.5) & All three versions of \cite{Al} (PDFs and Hexagon API records) compared; the passages on the exact minimum located in each; searches of Hexagon (including Version~4 of 2611.00938), aiXiv, arXiv, Zenodo, DataCite, OpenAlex and GitHub & AI agent with scripts, 5 December 2026 & Theorems A and~B of \cite{Al} have the same text in Versions 1--3; every version states that the exact minimum is not determined (\S8.1); no Version~4; no exact-minimum or attainment result found elsewhere. Lean source hashes, export hash and the cited TauCeti and Mathlib commits re-checked against \file{VERIFICATION.md} and GitHub; no rebuild was needed.\\
+\textbf{Changes made in v3.5} & Attribution and dating of \cite{Al}; the lower bound credited to \cite[Thm~B]{Al} (Version~1) and \cite{BK} in the abstract, \S\S1, 8, 9; \S9.1 and Appendix~A items N1, N2 of the review of v3.4.1; \S10 in the house format; archive DOI & Drafting agent; checked against the PDFs and API records of \cite{Al} & \textbf{Not yet independently reviewed.} No mathematical statement or proof was changed.\\
+\end{longtable}
+}
+
+\textbf{Checks not yet made:}
+\begin{enumerate}[label=\arabic*.]
+\item A human expert reading of the proofs.
+\item A first-hand reading of Katz \cite{K81}: done for v3.4 (see the row ``Final literature check'' above).
+\item Independent reruns of the computations package, and of the Lean verification, by someone other than their author.
+\item An independent check of the v3.3, v3.4, v3.4.1 and v3.5 changes (Remarks 2.6, 2.7, 4.3, 5.2, 5.3 as revised, \S9.1, and the v3.4 attribution corrections).
+\item Optionally, for the Lean formalisation: a human reading of the formal statements; a check by a further kernel (\lean{lean4lean} or \lean{leanchecker}); a rebuild of Mathlib from source (done for v3.4.1: see the row ``Clean-room rebuild with Mathlib from source'' above); formalisation of the parts of Theorem~3 beyond the exact minimum, of Corollary~1, of Corollary~6.0 and of \S6.3.
+\end{enumerate}
+
+\subsection{Revision history and provenance notes}
+
+Internal labels such as ``referee \#2'' or ``counterexample hunt'' refer to the AI checks in the table above. They have been removed from the body of the paper and are recorded here.
+\begin{itemize}
+\item \emph{Draft v1 $\to$ v2.} Two AI referee reports on v1 led to $\Zpl$-coefficients for $G_2$, the remark that no closed form for $\Delta_q$ mod $p$ is needed, the hypothesis $\bar a_q\in(R/p)^\times$ in Theorem~2, and the tightened Step~G. In v2, Remark~4.1 was stated only over $W(\FF_q)$, and Lemma~5.1 used $g(0)=0$ ($u=1-p^i$) explicitly.
+\item \emph{v2 $\to$ v3.} Self-contained proof of Lemma~6.2 (Cartier $p$-typification); Remark~6.3; copy-edit after the first adversarial review of v2.
+\item \emph{v3 $\to$ v3.1.} Chellali \cite{Ch} read in full; dating of \cite{K81}; presentation items from the second referee of v2; new \S6.3 (Remark~6.4, Proposition~6.5, Remarks 6.6--6.7); first version of \S9.1. The product-ring example of Remark~6.6 is due to the second referee of v2. In v3.1 the numerical statements of the $G(\alpha)$ example and of Remarks 6.1, 6.4, 6.6 and 6.7 cited the counterexample hunt and the second referee: integrality of $G(\alpha)$ to total degrees 14 and 30 (second referee) and to 23, 19, 29 for $p=2,3,5$ (counterexample hunt); random-coordinate counts for Remark~6.1 without a stated sampling scheme; first failures $n=8,18,8$ and the Remark~6.7 gaps from the counterexample hunt.
+\item \emph{v3.1 $\to$ v3.2}. All items of the third referee's report were applied: G1--G4, M1--M5 and the nit. \cite[Props.~3.3, 3.5]{BK} are now credited with the value form of the lower bound for $G_2$ (Remark~2.7). In v3.1 we had described them only as inequalities, which understated their relevance. Remarks 2.6 and 5.3 record proof simplifications found during the Lean formalisation. \S7 is replaced by the computations package, and every numerical claim in the body now refers to it; the earlier records stay in the table above. \S9.1 is updated to the current Lean status. The full justification of each change is in \file{proof-v3.2-changes.md}.
+\item \emph{v3.2 $\to$ v3.3}. All seven changes requested by the fourth referee were applied: the two inputs of Remark~2.6 ($P\in1+pR[[t]]$ and the shape of $P$ mod $t^q$, with $P:=1/v$), and the matching list of $p$-adic inputs in Remark~4.3; the attainment wording on \cite{BK} restricted to the derivative bound of Prop.~3.5 (Remark~2.7(iii), (iv), \S8.3); ``distribution'' for ``measure'' and ``($p$ odd)'' for \cite[\S5]{BK}; ``unique polynomial of degree $\le q-1$'' for $z$ (Remark~5.3, \S9.1); ``supersedes'' in Remark~5.2 restricted to Lubin--Tate groups, with the referee's example; the $p=3$ data in Remark~4.3; \cite{Si} pinned to Ch.~IV, \S7, Prop.~7.2 and [Fr] dropped. Remark~5.3 gained an in-$R$ derivation of the shape of $P$ in the coordinate $z$. \S9.1, \S10 and this appendix were updated to the current Lean status: Theorem~3's exact-minimum claim machine-checked, fidelity reviews of Theorems 2 and~3, and the full verification. The full justification of each change is in \file{proof-v3.3-changes.md}.
+\item \emph{LaTeX edition of v3.3.} Conversion of the Markdown manuscript to LaTeX, with no change to the mathematics. \S9.1 gains the statement-by-statement formalisation table (Table~\ref{tab:scope}) and states the exceptions it records; \S10 refers to it.
+\item \emph{v3.3 $\to$ v3.4}. Corrections from the final literature check, in which \cite{K81} was read in full: the existence of $G(\alpha)$ is credited to \cite[(2.2)]{K81} (\S5, Examples), where v3.3 said we had not located it; the operator identity is credited to Katz in its congruence form \cite[(2.5.3), (3.17)--(3.18)]{K81} (abstract, \S1.3, \S2, \S8.4); \cite[Lemma~3.13]{K81} is cited first-hand; \cite{K81} and \cite{Bo} are marked as read, and \cite[Thm~B]{Bo} is described as an interpolation from which the bound follows; bibliographic data for \cite{AB24}, \cite{AB-M}, \cite{BK}, \cite{Ca67}, \cite{Hx}, \cite{Hz78}, \cite{Hz79}, \cite{LT65}, \cite{Ra} and \cite{WB} corrected or completed. \S9.1 now contains the formalisation-scope table of the LaTeX edition (Table~\ref{tab:scope}), states the Lean status of Corollary~1, describes the function attaining the minimum in the Lean proof of Theorem~3, credits Remark~2.5 to the fidelity bridge, and lists the further statements that are not formalised. No mathematical statement or proof was changed. The full list of edits is in \file{proof-v3.4-changes.md}.
+\item \emph{v3.4 $\to$ v3.4.1}. Presentation only; no mathematical statement, proof, formula or numerical claim was changed. In \S9.1 the closing paragraph now refers to the categories of Table~\ref{tab:scope} (it referred to ``no marks, which the five-category table of v3.4 no longer has); the Theorem~3 bullet and the Theorem~3(2) row of Table~\ref{tab:scope} state that TauCeti's \lean{log\_pTypicalFormalGroup} and \lean{coeff\_log\_pTypicalFormalGroup\_of\_prime} lie outside the \lean{nanoda} closure; the Mathlib-cache caveat records the clean-room rebuild in which Mathlib was compiled from source and its oleans were found byte-identical to the cached ones (\file{CLEANROOM-v3.4.md}), which is also recorded in the table above. The full list of edits is in \file{proof-v3.4.1-changes.md}.
+\item \emph{v3.4.1 $\to$ v3.5} (this version). Attribution, dating and presentation only; no mathematical statement, proof, formula or numerical claim was changed. The abstract, \S1.1, \S1.2, \S8.1, \S8.4 and \S9 now credit the lower bound explicitly to \cite[Thm~B]{Al} as published in its Version~1 (23 November 2026), and to \cite{BK} for Lubin--Tate groups over unramified bases, and state that this paper proves equality and attainment. \S8.1 gives the dates of all three versions of \cite{Al} from the Hexagon API and quotes, with page numbers for each version, the passages stating that the exact minimum is not determined; v3.4.1 had quoted Version~3 only. \S9.1 no longer says that the formalisation is unpublished, since it is archived with the paper, and Appendix~A points from the full-verification row to the rebuild of Mathlib from source (items N1 and N2 of the independent review of v3.4.1). \S10 follows the house format of the author's other papers, including the statement of the author's responsibility, and an Acknowledgements paragraph is added. The archive DOI is given on the first page. The Markdown drafts and the split LaTeX sources are no longer distributed; this file is the source of record.
+\end{itemize}
+% ==== end parts/s10-A.tex ====
+
+\end{document}

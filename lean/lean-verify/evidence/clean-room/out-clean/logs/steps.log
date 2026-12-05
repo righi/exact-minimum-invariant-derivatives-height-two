@@ -1,0 +1,21 @@
+[2026-12-03T07:28:05Z] WORKDIR=<VERIFY_DIR> SRC_P2=<RESEARCH_ROOT>/lean-p2 SRC_FB=<RESEARCH_ROOT>/fidelity-bridge
+[2026-12-03T07:28:05Z] == 0 fresh clone of TauCeti from GitHub
+[2026-12-03T07:29:36Z] 0-clone: exit 0, 91 s
+[2026-12-03T07:29:37Z] TauCeti HEAD 7b5e8b3fe214415f72518501b9849f00d27d83ab, tree 321cd64fdc393da03b2e6d67338035d67c86def3 (matches the audited local clone)
+[2026-12-03T07:29:37Z] == 1 fresh copy of the sources (no .lake)
+[2026-12-03T07:29:37Z] == a fresh elan + leanprover/lean4:v4.37.0-rc1
+[2026-12-03T07:29:38Z] a-elan-download: exit 0, 1 s
+[2026-12-03T07:30:43Z] a-toolchain: exit 0, 65 s
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+[2026-12-03T07:30:43Z] == b lake exe cache get + build (both Lake roots)
+[2026-12-03T07:32:37Z] b-lean-p2-cache-get: exit 0, 114 s
+[2026-12-03T07:34:03Z] b-fidelity-bridge-cache-get: exit 0, 86 s
+[2026-12-03T07:35:20Z] b-lean-p2-build: exit 0, 77 s
+[2026-12-03T07:36:55Z] b-fb-build: exit 0, 95 s
+[2026-12-03T07:36:55Z] TauCeti modules compiled from source in the fresh build: 216 (lean-p2 root), 216 (fidelity-bridge root)
+[2026-12-03T07:36:55Z] P2 / bridge modules compiled: 19 / 14
+[2026-12-03T07:36:55Z] == c audit (scripts/run-audit.sh on the fresh tree)
+[2026-12-03T07:38:50Z] c-run-audit: exit 0, 115 s
+[2026-12-03T07:38:50Z] == h comparison with the in-place run (<RESEARCH_ROOT>/lean-verify/out)
+[2026-12-03T07:38:50Z] total wall time: 645 s
+[2026-12-03T07:38:50Z] == s evidence -> <RESEARCH_ROOT>/lean-verify/out-clean

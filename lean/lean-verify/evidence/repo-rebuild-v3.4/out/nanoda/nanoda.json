@@ -1,0 +1,15 @@
+{
+ "export_file_path": "<REBUILD_DIR>/out/export/p2.ndjson",
+ "use_stdin": false,
+ "num_threads": 16,
+ "stack_size_bytes": 268435456,
+ "permitted_axioms": ["propext","Classical.choice","Quot.sound"],
+ "unpermitted_axiom_hard_error": true,
+ "nat_extension": true,
+ "string_extension": true,
+ "pp_declars": ["P2.theorem1Honda","P2.mainStatement_honda","P2.mainStatement_honda_padicInt","P2.theorem2","P2.theorem3","FidelityBridge.A_general_iff","FidelityBridge.B_general_iff","FidelityBridge.A_katzMinQuestion_Honda_Zp","FidelityBridge.B_Q_Honda","FidelityBridge.A_katzMinQuestion_general_proved","FidelityBridge.B_Q_general_proved","FidelityBridge.A_katzMinQuestion_W_proved","FidelityBridge.B_Q_proved","FidelityBridge.B_Q_Zp_proved"],
+ "pp_output_path": "<REBUILD_DIR>/out/nanoda/pp.txt",
+ "pp_to_stdout": false,
+ "pp_options": {"all": false,"explicit": false,"universes": false,"notation": true,"proofs": false,"indent": 2,"width": 100,"declar_sep": "\n\n"},
+ "print_success_message": true
+}

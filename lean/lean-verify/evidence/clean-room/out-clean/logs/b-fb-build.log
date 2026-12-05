@@ -1,0 +1,363 @@
+⚠ [18362/18624] Replayed P2.Arith
+⚠ [18363/18624] Replayed P2.Valuation
+⚠ [18364/18624] Replayed P2.Diag
+⚠ [18365/18624] Replayed P2.Lemma22
+✔ [18366/18624] Built TauCeti.Algebra.Module.Rat (2.0s)
+⚠ [18367/18632] Ran P2.Arith:irArts
+⚠ [18368/18632] Ran P2.Valuation:irArts
+⚠ [18369/18632] Replayed P2.Statements.Basic
+⚠ [18370/18632] Replayed P2.LowerBound
+⚠ [18371/18632] Ran P2.Diag:irArts
+✔ [18372/18632] Built TauCeti.Algebra.GroupWithZero.Fin.Tuple (2.1s)
+⚠ [18374/18632] Ran P2.Lemma22:irArts
+✔ [18376/18632] Built TauCeti.Data.Finset.Finsupp (2.1s)
+⚠ [18378/18634] Ran P2.Statements.Basic:irArts
+⚠ [18379/18634] Ran P2.LowerBound:irArts
+⚠ [18380/18634] Replayed P2.Operator
+⚠ [18381/18634] Ran P2.Operator:irArts
+✔ [18382/18634] Built TauCeti.GroupTheory.OrderOfElement.Cauchy (2.3s)
+✔ [18384/18634] Built TauCeti.Order.Fin.Tuple (2.3s)
+⚠ [18386/18652] Replayed P2.HondaReduction
+⚠ [18387/18652] Ran P2.HondaReduction:irArts
+✔ [18388/18652] Built TauCeti.RingTheory.Ideal.Quotient.Defs (2.3s)
+✔ [18390/18658] Built TauCeti.Algebra.Ring.FrobeniusLift (2.5s)
+✔ [18392/18658] Built TauCeti.Algebra.GCDMonoid.Finset (2.5s)
+✔ [18394/18666] Built TauCeti.RingTheory.MvPowerSeries.Dvd (2.7s)
+✔ [18396/18666] Built TauCeti.Data.Nat.Choose.Lucas (2.7s)
+✔ [18398/18666] Built TauCeti.Algebra.MvPolynomial.Coeff (2.8s)
+✔ [18400/18686] Built TauCeti.Algebra.Group.Hom.Lift (2.0s)
+✔ [18402/18686] Built TauCeti.Data.Nat.Choose.Bounds (2.0s)
+✔ [18404/18686] Built TauCeti.RingTheory.Ideal.Quotient.Coprime (2.9s)
+✔ [18406/18686] Built TauCeti.RingTheory.MvPowerSeries.Jacobson (2.9s)
+✔ [18408/18686] Built TauCeti.Topology.Discrete (2.0s)
+✔ [18410/18686] Built TauCeti.Algebra.Algebra.NatCast (2.9s)
+✔ [18412/18706] Built TauCeti.RingTheory.Nullstellensatz (3.0s)
+✔ [18414/18706] Built TauCeti.Algebra.Ring.Subgroup (3.0s)
+✔ [18416/18706] Built TauCeti.RingTheory.Ideal.Span.Pair (3.0s)
+✔ [18418/18706] Built TauCeti.Algebra.Module.Submodule.Map (2.0s)
+✔ [18420/18706] Built TauCeti.Algebra.Ring.Hom (3.0s)
+✔ [18422/18706] Built TauCeti.Data.Nat.Carry (3.0s)
+✔ [18424/18720] Built TauCeti.Algebra.MvPolynomial.Division (3.2s)
+✔ [18426/18720] Built TauCeti.Algebra.MvPolynomial.Degrees (3.2s)
+✔ [18428/18720] Built TauCeti.RingTheory.Polynomial.Truncated.Basic (3.1s)
+✔ [18430/18720] Built TauCeti.RingTheory.Ideal.Maps (3.2s)
+✔ [18432/18720] Built TauCeti.RingTheory.Polynomial.Distinguished (3.1s)
+✔ [18434/18720] Built TauCeti.RingTheory.Artinian.Module (3.1s)
+✔ [18436/18720] Built TauCeti.Algebra.Ring.GeomSum (3.1s)
+✔ [18438/18720] Built TauCeti.Data.Nat.ModEq (3.1s)
+✔ [18440/18720] Built TauCeti.Algebra.MvPolynomial.Monomial (3.3s)
+✔ [18442/18728] Built TauCeti.RingTheory.MvPolynomial.Rescale (3.4s)
+✔ [18444/18728] Built TauCeti.Algebra.Module.Equiv.Basic (3.4s)
+✔ [18446/18728] Built TauCeti.GroupTheory.Index.Exact (3.3s)
+✔ [18448/18728] Built TauCeti.Algebra.MvPolynomial.Eval (3.5s)
+✔ [18450/18728] Built TauCeti.Data.Finsupp.Order (3.5s)
+✔ [18452/18728] Built TauCeti.RingTheory.MvPowerSeries.Basic (3.4s)
+✔ [18454/18728] Built TauCeti.RingTheory.FormalGroup.BaseChange (3.5s)
+✔ [18456/18754] Built TauCeti.RingTheory.PowerSeries.Basic (3.6s)
+✔ [18458/18754] Built TauCeti.RingTheory.RingHom.Basis (3.5s)
+✔ [18460/18758] Built TauCeti.RingTheory.MvPolynomial.Symmetric.Defs (1.5s)
+✔ [18462/18758] Built TauCeti.RingTheory.PowerSeries.SubstInv (3.8s)
+✔ [18464/18762] Built TauCeti.Logic.Equiv.Pi (814ms)
+✔ [18466/18776] Built TauCeti.RingTheory.MvPowerSeries.Equiv (4.1s)
+✔ [18468/18776] Built TauCeti.RingTheory.MvPolynomial.Symmetric.Homogeneous (1.7s)
+✔ [18470/18776] Built TauCeti.Algebra.Order.Antidiag.Finsupp.Basic (1.0s)
+✔ [18472/18776] Built TauCeti.LinearAlgebra.Pi.Detection (1.0s)
+✔ [18474/18776] Built TauCeti.Algebra.Order.Ring.IsPowMul (1.2s)
+✔ [18476/18784] Built TauCeti.RingTheory.PowerSeries.Jacobson (1.5s)
+✔ [18478/18798] Built TauCeti.Data.Finsupp.Fin (2.4s)
+✔ [18480/18798] Built TauCeti.Data.Nat.Choose.Basic (4.6s)
+✔ [18482/18798] Built TauCeti.Combinatorics.Enumerative.Lah (1.9s)
+✔ [18484/18861] Built TauCeti.Data.Finsupp.DivMod (1.7s)
+✔ [18486/18861] Built TauCeti.Analysis.Normed.Monoid.MulUnit (2.2s)
+✔ [18488/18861] Built TauCeti.Analysis.Normed.MulAction (1.7s)
+✔ [18490/18861] Built TauCeti.LinearAlgebra.Submodule.Independent (1.7s)
+✔ [18492/18861] Built TauCeti.Logic.Equiv.Set (1.2s)
+✔ [18495/18863] Built TauCeti.Algebra.Group.Hom.Instances (1.8s)
+✔ [18497/18863] Built TauCeti.Algebra.Group.BackwardDiff (1.0s)
+✔ [18499/18863] Built TauCeti.Data.Finset.Pi (1.7s)
+✔ [18501/18863] Built TauCeti.Algebra.Order.Antidiag.Finsupp.Equiv (1.0s)
+✔ [18503/18863] Built TauCeti.RingTheory.MvPowerSeries.Primitive.Basic (2.1s)
+✔ [18505/18863] Built TauCeti.RingTheory.GradedAlgebra.Polynomial (2.6s)
+✔ [18507/18863] Built TauCeti.Analysis.Normed.Group.Ultra (2.3s)
+✔ [18509/18863] Built TauCeti.RingTheory.Regular.IsSMulRegular (2.1s)
+✔ [18511/18863] Built TauCeti.Algebra.Group.Equiv.Pi (1.3s)
+✔ [18513/18863] Built TauCeti.Data.Finset.Sum (2.1s)
+✔ [18515/18863] Built TauCeti.RingTheory.GradedAlgebra.Quotient (2.3s)
+✔ [18517/18863] Built TauCeti.Analysis.Normed.Ring.Basic (2.5s)
+✔ [18519/18863] Built TauCeti.LinearAlgebra.Span.Basic (2.2s)
+✔ [18521/18863] Built TauCeti.LinearAlgebra.Alternating.Basic (2.0s)
+✔ [18523/18863] Built TauCeti.GroupTheory.MonoidLocalization.Basic (946ms)
+✔ [18525/18863] Built TauCeti.Data.Finsupp.Filter (1.7s)
+✔ [18527/18863] Built TauCeti.Topology.Algebra.Nonarchimedean.AdicTopology.Basic (2.6s)
+✔ [18529/18863] Built TauCeti.LinearAlgebra.Matrix.Module (3.7s)
+✔ [18531/18863] Built TauCeti.LinearAlgebra.Multilinear.Span (2.4s)
+✔ [18533/18863] Built TauCeti.Algebra.MvPolynomial.Lift (1.8s)
+✔ [18535/18863] Built TauCeti.LinearAlgebra.Determinant.Prod (2.5s)
+✔ [18537/18863] Built TauCeti.RingTheory.PowerSeries.Derivative (6.1s)
+✔ [18539/18863] Built TauCeti.Data.Nat.Pow (1.3s)
+✔ [18541/18863] Built TauCeti.RingTheory.GradedAlgebra.Localization (1.3s)
+✔ [18543/18863] Built TauCeti.RingTheory.Regular.Pair (3.1s)
+✔ [18545/18863] Built TauCeti.Algebra.Polynomial.Eval.Nonarchimedean (1.7s)
+✔ [18547/18863] Built TauCeti.Data.Matrix.Mul (2.8s)
+✔ [18549/18863] Built TauCeti.RingTheory.Spectrum.Prime.Point (4.2s)
+✔ [18551/18863] Built TauCeti.RingTheory.PowerSeries.Dvd (1.6s)
+✔ [18553/18863] Built TauCeti.Algebra.MvPolynomial.Rename (1.7s)
+✔ [18555/18863] Built TauCeti.RingTheory.MvPowerSeries.Expand (3.2s)
+✔ [18557/18863] Built TauCeti.RingTheory.Localization.Annihilator (2.6s)
+✔ [18559/18863] Built TauCeti.Algebra.BigOperators.Finset.Range (6.4s)
+✔ [18561/18863] Built TauCeti.Data.Fin.Basic (6.5s)
+✔ [18563/18863] Built TauCeti.Data.Finsupp.MonomialOrder.Refinement (2.5s)
+✔ [18565/18863] Built TauCeti.RingTheory.GradedAlgebra.Nakayama (2.4s)
+✔ [18567/18863] Built TauCeti.LinearAlgebra.QuadraticForm.Basic (3.3s)
+✔ [18569/18863] Built TauCeti.LinearAlgebra.Alternating.LinearDependent (1.1s)
+✔ [18571/18863] Built TauCeti.RingTheory.GradedAlgebra.Basic (1.8s)
+✔ [18573/18863] Built TauCeti.Data.Finsupp.Weight (3.3s)
+✔ [18575/18863] Built TauCeti.Algebra.Module.Submodule.Pointwise (3.5s)
+✔ [18577/18863] Built TauCeti.RingTheory.MvPolynomial.DualNumber (2.9s)
+✔ [18579/18863] Built TauCeti.RingTheory.PowerSeries.Primitive (1.9s)
+✔ [18581/18863] Built TauCeti.RingTheory.GradedAlgebra.Homogeneous.Maps (2.8s)
+✔ [18583/18863] Built TauCeti.RingTheory.Localization.Defs (1.3s)
+✔ [18585/18863] Built TauCeti.Algebra.Module.Torsion.Basic (3.8s)
+✔ [18587/18863] Built TauCeti.Algebra.Group.Subgroup.Ker (2.3s)
+✔ [18589/18863] Built TauCeti.Algebra.MvPolynomial.PDeriv (3.7s)
+✔ [18591/18863] Built TauCeti.Algebra.Group.Pi.Finset (1.9s)
+✔ [18593/18863] Built TauCeti.RingTheory.RootsOfUnity.Basic (2.5s)
+✔ [18595/18863] Built TauCeti.RingTheory.MvPowerSeries.NormCoeff (1.8s)
+✔ [18597/18863] Built TauCeti.Algebra.MvPolynomial.Variables (1.6s)
+✔ [18599/18863] Built TauCeti.LinearAlgebra.Matrix.Adjugate.Basic (1.6s)
+✔ [18601/18863] Built TauCeti.RingTheory.Polynomial.Pochhammer (2.6s)
+✔ [18603/18863] Built TauCeti.Algebra.DirectSum.Internal (2.9s)
+✔ [18605/18863] Built TauCeti.LinearAlgebra.Matrix.Block (1.6s)
+✔ [18607/18863] Built TauCeti.RingTheory.PowerSeries.Geometric.Basic (1.3s)
+✔ [18609/18863] Built TauCeti.LinearAlgebra.BilinearMap.Multilinear (1.3s)
+✔ [18611/18863] Built TauCeti.RingTheory.MvPowerSeries.Evaluation.Basic (1.4s)
+✔ [18613/18863] Built TauCeti.RingTheory.Ideal.Operations (2.2s)
+✔ [18615/18863] Built TauCeti.Algebra.BigOperators.Intervals (1.8s)
+✔ [18617/18863] Built TauCeti.LinearAlgebra.BilinearForm.Basic (1.6s)
+✔ [18619/18863] Built TauCeti.Algebra.Group.ForwardDiff (1.1s)
+✔ [18621/18863] Built TauCeti.RingTheory.MvPolynomial.Expand (3.0s)
+✔ [18623/18863] Built TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous (2.1s)
+✔ [18625/18863] Built TauCeti.RingTheory.GradedAlgebra.Homogeneous.Quotient (1.2s)
+✔ [18627/18863] Built TauCeti.RingTheory.Finiteness.Nakayama.Basic (1.7s)
+✔ [18629/18863] Built TauCeti.RingTheory.MvPolynomial.MonomialOrder (1.0s)
+✔ [18631/18863] Built TauCeti.RingTheory.PowerSeries.CoeffProd (1.1s)
+✔ [18633/18863] Built TauCeti.RingTheory.PowerSeries.Evaluation (1.6s)
+✔ [18635/18863] Built TauCeti.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem (986ms)
+✔ [18637/18863] Built TauCeti.RingTheory.MvPolynomial.Initial.Weight (1.0s)
+✔ [18639/18863] Built TauCeti.RingTheory.QuotSMulTop (3.1s)
+✔ [18641/18863] Built TauCeti.LinearAlgebra.Determinant.Basic (1.8s)
+✔ [18643/18863] Built TauCeti.Analysis.Normed.Ring.Ultra (1.7s)
+✔ [18645/18863] Built TauCeti.RingTheory.PowerSeries.PiTopology (942ms)
+✔ [18647/18863] Built TauCeti.RingTheory.AdjoinRoot.Basic (2.5s)
+✔ [18649/18863] Built TauCeti.RingTheory.PowerSeries.Ideal (1.1s)
+✔ [18651/18863] Built TauCeti.Analysis.Normed.Ring.MulUnit (910ms)
+✔ [18653/18863] Built TauCeti.RingTheory.MvPolynomial.Symmetric.Eval (1.6s)
+✔ [18655/18863] Built TauCeti.RingTheory.PowerSeries.Expand (1.2s)
+✔ [18657/18863] Built TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic (1.8s)
+✔ [18659/18863] Built TauCeti.RingTheory.MvPowerSeries.Rescale (892ms)
+✔ [18661/18863] Built TauCeti.RingTheory.MvPolynomial.Dehomogenization (1.2s)
+✔ [18663/18863] Built TauCeti.RingTheory.PowerSeries.Jet (2.2s)
+✔ [18665/18863] Built TauCeti.LinearAlgebra.Pi (2.0s)
+✔ [18667/18863] Built TauCeti.RingTheory.MvPolynomial.LinearSubst (1.7s)
+✔ [18669/18863] Built TauCeti.RingTheory.KrullDimension.PowerSeries (2.4s)
+✔ [18671/18863] Built TauCeti.RingTheory.PowerSeries.Cartier (2.6s)
+⚠ [18673/18863] Built P2FidelityA.Defs (12s)
+⚠ [18674/18863] Ran P2FidelityA.Defs:irArts
+⚠ [18675/18863] Built P2FidelityB.Question (13s)
+⚠ [18676/18863] Ran P2FidelityB.Question:irArts
+✔ [18677/18863] Built TauCeti.RingTheory.RegularLocalRing.PowerSeries (1.1s)
+✔ [18679/18863] Built TauCeti.Algebra.MvPolynomial.Fin.Two (2.0s)
+✔ [18681/18863] Built TauCeti.RingTheory.PowerSeries.AdicComplete (1.0s)
+✔ [18683/18863] Built TauCeti.RingTheory.Length (2.4s)
+✔ [18685/18863] Built TauCeti.Algebra.MvPolynomial.Fin.Three (1.2s)
+✔ [18687/18863] Built TauCeti.RingTheory.PowerSeries.OneAddXPow (983ms)
+✔ [18689/18863] Built TauCeti.RingTheory.Support.Basic (1.0s)
+⚠ [18691/18863] Built P2FidelityA.Sanity (2.0s)
+⚠ [18692/18863] Ran P2FidelityA.Sanity:irArts
+⚠ [18693/18863] Built P2FidelityB.Sanity (3.1s)
+⚠ [18694/18863] Ran P2FidelityB.Sanity:irArts
+✔ [18695/18863] Built TauCeti.RingTheory.Localization.Ideal (1.1s)
+✔ [18697/18863] Built TauCeti.RingTheory.FormalGroup.SymmetricCocycle.Basic (1.6s)
+✔ [18699/18863] Built TauCeti.RingTheory.MvPowerSeries.Substitution (2.7s)
+✔ [18701/18863] Built TauCeti.RingTheory.FormalGroup.SymmetricCocycle.Classification (1.5s)
+⚠ [18703/18863] Built P2FidelityB (1.0s)
+⚠ [18704/18863] Ran P2FidelityB:irArts
+✔ [18706/18863] Built TauCeti.RingTheory.Polynomial.Ideal (1.8s)
+⚠ [18708/18863] Built P2FidelityA (2.3s)
+⚠ [18709/18863] Ran P2FidelityA:irArts
+✔ [18711/18863] Built TauCeti.RingTheory.MvPowerSeries.Derivative (1.2s)
+✔ [18713/18863] Built TauCeti.RingTheory.MvPowerSeries.Order (1.7s)
+✔ [18715/18863] Built TauCeti.RingTheory.MvPolynomial.Ideal (1.7s)
+✔ [18717/18863] Built TauCeti.RingTheory.PowerSeries.Order (871ms)
+✔ [18719/18863] Built TauCeti.RingTheory.FormalGroup.Basic (1.0s)
+✔ [18721/18863] Built TauCeti.RingTheory.MvPolynomial.RegularSequence (1.1s)
+✔ [18723/18863] Built TauCeti.RingTheory.MvPowerSeries.Symmetric (1.9s)
+✔ [18725/18863] Built TauCeti.RingTheory.FormalGroup.SymmetricCocycle.SquareZero (1.4s)
+✔ [18727/18863] Built TauCeti.RingTheory.PowerSeries.Substitution (1.7s)
+✔ [18729/18863] Built TauCeti.RingTheory.FormalGroup.AddInv (1.2s)
+✔ [18731/18863] Built TauCeti.RingTheory.FormalGroup.Point.Order (1.2s)
+✔ [18733/18863] Built TauCeti.RingTheory.PowerSeries.Coordinate.Basic (2.4s)
+✔ [18735/18863] Built TauCeti.RingTheory.FormalGroup.TopNilpotentPoint.Basic (1.6s)
+✔ [18737/18863] Built TauCeti.RingTheory.FormalGroup.Hom.Basic (2.1s)
+✔ [18739/18863] Built TauCeti.RingTheory.PowerSeries.Coordinate.Universal (859ms)
+✔ [18741/18863] Built TauCeti.RingTheory.PowerSeries.Coordinate.Graded (1.7s)
+✔ [18743/18863] Built TauCeti.RingTheory.FormalGroup.Logarithm.Basic (1.4s)
+⚠ [18745/18863] Replayed P2.Translation
+⚠ [18746/18863] Ran P2.Translation:irArts
+⚠ [18747/18863] Replayed P2.KatzGeneral
+⚠ [18748/18863] Ran P2.KatzGeneral:irArts
+✔ [18749/18863] Built TauCeti.RingTheory.FormalGroup.Frobenius.Basic (993ms)
+✔ [18751/18863] Built TauCeti.RingTheory.FormalGroup.Logarithm.LeadingDifference (970ms)
+✔ [18753/18863] Built TauCeti.RingTheory.FormalGroup.NSMul.Basic (1.3s)
+✔ [18755/18863] Built TauCeti.RingTheory.FormalGroup.NSMul.BaseChange (756ms)
+✔ [18757/18863] Built TauCeti.RingTheory.FormalGroup.ZSMul (878ms)
+✔ [18759/18863] Built TauCeti.RingTheory.FormalGroup.Obstruction (2.1s)
+✔ [18761/18863] Built TauCeti.RingTheory.FormalGroup.CoordinateChange.Basic (1.5s)
+⚠ [18763/18863] Replayed P2.CoordChange
+⚠ [18764/18863] Ran P2.CoordChange:irArts
+✔ [18765/18863] Built TauCeti.RingTheory.FormalGroup.Hom.Defect (1.2s)
+✔ [18767/18863] Built TauCeti.RingTheory.FormalGroup.Logarithm.Naturality (995ms)
+✔ [18769/18863] Built TauCeti.RingTheory.FormalGroup.Height.Basic (1.2s)
+✔ [18771/18863] Built TauCeti.RingTheory.FormalGroup.Rescale.Basic (1.7s)
+✔ [18773/18863] Built TauCeti.RingTheory.FormalGroup.FunctionalEquation (1.8s)
+✔ [18775/18863] Built TauCeti.RingTheory.FormalGroup.LeadingDifference (857ms)
+✔ [18777/18863] Built TauCeti.RingTheory.FormalGroup.Hazewinkel.Basic (1.2s)
+✔ [18779/18863] Built TauCeti.RingTheory.FormalGroup.Frobenius.Factorization (1.0s)
+✔ [18781/18863] Built TauCeti.RingTheory.FormalGroup.Logarithm.InfiniteHeight (1.2s)
+✔ [18783/18863] Built TauCeti.RingTheory.FormalGroup.Height.Ideal (1.4s)
+✔ [18785/18863] Built TauCeti.RingTheory.FormalGroup.CoordinateChange.Graded (952ms)
+✔ [18787/18863] Built TauCeti.RingTheory.FormalGroup.Hazewinkel.FunctionalEquation (1.1s)
+✔ [18789/18863] Built TauCeti.RingTheory.FormalGroup.Height.Classification (1.6s)
+✔ [18791/18863] Built TauCeti.RingTheory.FormalGroup.LazardRing.Basic (2.4s)
+✔ [18793/18863] Built TauCeti.RingTheory.FormalGroup.Hazewinkel.Integral (1.0s)
+✔ [18795/18863] Built TauCeti.RingTheory.FormalGroup.CoordinateChange.Lazard (952ms)
+✔ [18797/18863] Built TauCeti.RingTheory.FormalGroup.LazardRing.Localization (889ms)
+✔ [18799/18863] Built TauCeti.RingTheory.FormalGroup.LazardRing.Indecomposable (1.8s)
+✔ [18801/18863] Built TauCeti.RingTheory.FormalGroup.LazardRing.Hurewicz (1.3s)
+✔ [18803/18863] Built TauCeti.RingTheory.FormalGroup.LazardRing.Independence (913ms)
+✔ [18805/18863] Built TauCeti.RingTheory.FormalGroup.LazardRing.Polynomial (1.1s)
+✔ [18807/18863] Built TauCeti.RingTheory.FormalGroup.Curve.Basic (2.5s)
+✔ [18809/18863] Built TauCeti.RingTheory.FormalGroup.Curve.Arithmetic (1.1s)
+✔ [18811/18863] Built TauCeti.RingTheory.FormalGroup.Curve.Homothety (1.2s)
+✔ [18813/18863] Built TauCeti.RingTheory.FormalGroup.Hazewinkel.NSMul (1.6s)
+✔ [18815/18863] Built TauCeti.RingTheory.FormalGroup.Curve.Projector (1.2s)
+✔ [18817/18863] Built TauCeti.RingTheory.FormalGroup.Hazewinkel.LeadingDifference (1.3s)
+✔ [18819/18863] Built TauCeti.RingTheory.FormalGroup.Hazewinkel.HeightIdeal (1.3s)
+✔ [18821/18863] Built TauCeti.RingTheory.FormalGroup.Honda (1.1s)
+⚠ [18823/18863] Replayed P2.HondaInvariant
+⚠ [18824/18863] Ran P2.HondaInvariant:irArts
+⚠ [18825/18863] Replayed P2.HondaKatz
+⚠ [18826/18863] Ran P2.HondaKatz:irArts
+⚠ [18827/18863] Replayed P2.Theorem1
+⚠ [18828/18863] Ran P2.Theorem1:irArts
+⚠ [18829/18863] Replayed P2.Theorem2
+⚠ [18830/18863] Ran P2.Theorem2:irArts
+⚠ [18831/18863] Replayed P2.HazewinkelDiff
+⚠ [18832/18863] Ran P2.HazewinkelDiff:irArts
+⚠ [18833/18863] Replayed P2.Theorem3Reduction
+⚠ [18834/18863] Ran P2.Theorem3Reduction:irArts
+✔ [18835/18863] Built TauCeti.RingTheory.FormalGroup.Curve.Typical (1.8s)
+✔ [18837/18863] Built TauCeti.RingTheory.FormalGroup.Typical (1.2s)
+✔ [18839/18863] Built TauCeti.RingTheory.FormalGroup.Typical.Lazard (1.3s)
+✔ [18841/18863] Built TauCeti.RingTheory.FormalGroup.Typical.Universal (1.3s)
+⚠ [18843/18863] Replayed P2.Theorem3
+⚠ [18844/18863] Ran P2.Theorem3:irArts
+⚠ [18845/18863] Replayed P2
+⚠ [18846/18863] Ran P2:irArts
+⚠ [18847/18863] Built FidelityBridge.Basic (3.2s)
+⚠ [18848/18863] Ran FidelityBridge.Basic:irArts
+⚠ [18849/18863] Built FidelityBridge.Hyp (2.9s)
+warning: FidelityBridge/Hyp.lean:102:48: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FidelityBridge/Hyp.lean:111:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FidelityBridge/Hyp.lean:111:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FidelityBridge/Hyp.lean:113:10: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FidelityBridge/Hyp.lean:113:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [18850/18863] Ran FidelityBridge.Hyp:irArts
+⚠ [18851/18863] Built FidelityBridge.General (3.5s)
+warning: FidelityBridge/General.lean:32:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [18852/18863] Ran FidelityBridge.General:irArts
+⚠ [18853/18863] Built FidelityBridge.Honda (3.9s)
+warning: FidelityBridge/Honda.lean:50:38: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FidelityBridge/Honda.lean:57:38: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FidelityBridge/Honda.lean:65:39: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FidelityBridge/Honda.lean:70:39: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FidelityBridge/Honda.lean:68:0: automatically included section variable(s) unused in theorem `FidelityBridge.coeff_A_log_zero`:
+  hp
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hp in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FidelityBridge/Honda.lean:290:32: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FidelityBridge/Honda.lean:296:32: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [18854/18863] Ran FidelityBridge.Honda:irArts
+⚠ [18855/18863] Built FidelityBridge.Extra (5.1s)
+warning: FidelityBridge/Extra.lean:31:0: automatically included section variable(s) unused in theorem `FidelityBridge.witt_hyps`:
+  [PerfectRing k p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [PerfectRing k p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: FidelityBridge/Extra.lean:56:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: FidelityBridge/Extra.lean:62:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [18856/18863] Ran FidelityBridge.Extra:irArts
+⚠ [18857/18863] Built FidelityBridge.Audit (9.8s)
+⚠ [18858/18863] Ran FidelityBridge.Audit:irArts
+⚠ [18859/18863] Built FidelityBridge (2.7s)
+⚠ [18860/18863] Ran FidelityBridge:irArts
+⚠ [18862/18863] Built FidelityBridge.Corollaries (6.0s)
+⚠ [18863/18863] Ran FidelityBridge.Corollaries:irArts
+Build completed successfully (18863 jobs).

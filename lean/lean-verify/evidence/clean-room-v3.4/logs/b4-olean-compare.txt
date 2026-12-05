@@ -1,0 +1,8 @@
+mathlib: from-source oleans 8750; byte-identical to cached 8750; different 0; missing in cached root 0
+batteries: from-source oleans 200; byte-identical to cached 200; different 0; missing in cached root 0
+aesop: from-source oleans 132; byte-identical to cached 132; different 0; missing in cached root 0
+Qq: from-source oleans 14; byte-identical to cached 14; different 0; missing in cached root 0
+plausible: from-source oleans 13; byte-identical to cached 13; different 0; missing in cached root 0
+proofwidgets: from-source oleans 27; byte-identical to cached 16; different 0; missing in cached root 11
+importGraph: from-source oleans 53; byte-identical to cached 38; different 0; missing in cached root 15
+LeanSearchClient: from-source oleans 4; byte-identical to cached 4; different 0; missing in cached root 0

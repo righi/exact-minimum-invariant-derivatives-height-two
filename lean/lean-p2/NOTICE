@@ -1,0 +1,15 @@
+P2 Lean development (lean/lean-p2 in this repository)
+
+This project depends on, and some files adapt definitions and proof patterns from,
+TauCeti (https://github.com/TauCetiProject/TauCeti), pinned at commit
+7b5e8b3fe214415f72518501b9849f00d27d83ab.
+
+TauCeti: Copyright (c) 2026 The Tau Ceti contributors.
+Licensed under the Apache License, Version 2.0 (see LICENSE-TauCeti).
+
+TauCeti also depends on Mathlib (https://github.com/leanprover-community/mathlib4),
+Apache License 2.0, Copyright the Mathlib contributors.
+
+No TauCeti source file is modified or redistributed here; TauCeti is consumed as a
+Lake dependency. Code in P2/ is original to this project (Apache-2.0, author
+Michael Amor Righi) except where a file header notes adaptation.

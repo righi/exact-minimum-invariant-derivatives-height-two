@@ -1,0 +1,49 @@
+== control 1: compile (expect exactly 1 'declaration uses sorry' warning)
+<RESEARCH_ROOT>/lean-verify/out/control/NegControl.lean:10:8: warning: declaration uses `sorry`
+== control 2: source scan (expect 2 hits: axiom line 5, sorry line 10)
+# 2 hit(s) in code, 1 file(s) scanned
+NegControl.lean:5:axiom:axiom bogus : False
+NegControl.lean:10:sorry:theorem uses_sorry : P2FidelityB.Q_general 4 := sorry
+== control 3: closure audit / library scan of the scratch module
+closure of NegControl.uses_bogus (theorem, module NegControl): 14287 constants in 597 modules
+  axioms exactly [Classical.choice, Quot.sound, propext]: false
+  unpermitted axioms in closure: [bogus]
+  sorryAx in closure: false
+closure of NegControl.uses_sorry (theorem, module NegControl): 15799 constants in 636 modules
+  axioms exactly [Classical.choice, Quot.sound, propext]: false
+  unpermitted axioms in closure: [sorryAx]
+  sorryAx in closure: true
+control: unpermitted axioms in closure of NegControl.uses_bogus (expect [bogus]): [bogus]
+control: axiom set of NegControl.uses_bogus accepted (expect false): false
+control: sorryAx in closure of NegControl.uses_sorry (expect true): true
+control: axiom set of NegControl.uses_sorry accepted (expect false): false
+control: scratch module NegControl: 1 modules, 3 declarations (2 theorems, 0 private names)
+control: scratch module NegControl: theorems with a trivial/absent proof term: 0
+control: scratch module NegControl: axiom declarations: [bogus]
+control: scratch module NegControl: declarations whose type or value uses sorryAx: [NegControl.uses_sorry]
+control: scratch module NegControl: declarations using Lean.ofReduceBool/ofReduceNat: []
+control: scratch module NegControl: unsafe declarations (0): []
+control: scratch module NegControl: partial declarations (0): []
+control: scratch module NegControl: opaque declarations (0): []
+control: scratch module NegControl: @[extern] declarations (0): []
+control: scratch module NegControl: @[implemented_by] declarations (0): []
+control: scratch module NegControl: closure of all declarations: 15825 constants
+control: scratch module NegControl: axioms in closure: [Classical.choice, Quot.sound, bogus, propext, sorryAx]
+control: scratch module NegControl: axioms in closure within [Classical.choice, Quot.sound, propext]: false
+control: scratch module NegControl: sorryAx in closure: true
+control: scratch module NegControl: native_decide (ofReduceBool/ofReduceNat) in closure: false
+'NegControl.uses_bogus' depends on axioms: [bogus, propext, Classical.choice, Quot.sound]
+'NegControl.uses_sorry' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+== control 4-bogus: nanoda (hard_error) on export of NegControl.uses_bogus (expect rejection naming bogus)
+export sha256: 2d3023050b038f65e552f8be8ac415db4bfef3135082feaa26d23ea23b3a4ab9, lines: 1338337
+exit status: 1
+Error: export file declares unpermitted axiom "bogus"
+
+run with `-h` or `--help` for help
+== control 4-sorry: nanoda (hard_error) on export of NegControl.uses_sorry (expect rejection naming sorryAx)
+export sha256: e5aa750628b90079e28fab9c7e4ee5fc89900aa572c4ea647bab598af379352d, lines: 1458132
+exit status: 1
+Error: export file declares unpermitted axiom "sorryAx"
+
+run with `-h` or `--help` for help
+== all negative controls rejected as required

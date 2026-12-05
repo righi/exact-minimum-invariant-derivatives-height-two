@@ -1,0 +1,40 @@
+⚠ [18791/18829] Built P2.CoordChange (6.7s)
+⚠ [18792/18829] Ran P2.CoordChange:irArts
+⚠ [18793/18829] Built P2.Valuation (6.8s)
+⚠ [18794/18829] Ran P2.Valuation:irArts
+⚠ [18795/18829] Built P2.Lemma22 (6.9s)
+⚠ [18796/18829] Ran P2.Lemma22:irArts
+⚠ [18797/18829] Built P2.Diag (7.2s)
+⚠ [18798/18829] Ran P2.Diag:irArts
+⚠ [18799/18829] Built P2.Translation (7.3s)
+⚠ [18800/18829] Ran P2.Translation:irArts
+⚠ [18801/18829] Built P2.Arith (10s)
+⚠ [18802/18829] Ran P2.Arith:irArts
+⚠ [18803/18829] Built P2.LowerBound (2.6s)
+⚠ [18804/18829] Ran P2.LowerBound:irArts
+⚠ [18805/18829] Built P2.Statements.Basic (2.8s)
+⚠ [18806/18829] Ran P2.Statements.Basic:irArts
+⚠ [18807/18829] Built P2.Operator (3.4s)
+⚠ [18808/18829] Ran P2.Operator:irArts
+⚠ [18809/18829] Built P2.HondaReduction (2.7s)
+⚠ [18810/18829] Ran P2.HondaReduction:irArts
+⚠ [18811/18829] Built P2.HondaInvariant (2.6s)
+⚠ [18812/18829] Ran P2.HondaInvariant:irArts
+⚠ [18813/18829] Built P2.KatzGeneral (3.1s)
+⚠ [18814/18829] Ran P2.KatzGeneral:irArts
+⚠ [18815/18829] Built P2.HondaKatz (2.5s)
+⚠ [18816/18829] Ran P2.HondaKatz:irArts
+⚠ [18817/18829] Built P2.Theorem1 (2.6s)
+⚠ [18818/18829] Ran P2.Theorem1:irArts
+⚠ [18819/18829] Built P2.Theorem2 (3.8s)
+⚠ [18820/18829] Ran P2.Theorem2:irArts
+⚠ [18821/18829] Built P2.HazewinkelDiff (2.7s)
+⚠ [18822/18829] Ran P2.HazewinkelDiff:irArts
+⚠ [18823/18829] Built P2.Theorem3Reduction (2.6s)
+⚠ [18824/18829] Ran P2.Theorem3Reduction:irArts
+⚠ [18825/18829] Built P2.Theorem3 (2.5s)
+⚠ [18826/18829] Ran P2.Theorem3:irArts
+⚠ [18827/18829] Built P2 (2.3s)
+⚠ [18828/18829] Ran P2:irArts
+Build completed successfully (18829 jobs).
+LAKE_EXIT=0

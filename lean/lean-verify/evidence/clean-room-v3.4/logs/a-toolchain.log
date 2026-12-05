@@ -1,0 +1,6 @@
+info: Version 4.5.0 of elan is available! Use `elan self update` to update.
+info: downloading https://releases.lean-lang.org/lean4/v4.37.0-rc1/lean-4.37.0-rc1-linux.tar.zst
+info: installing <CLEANROOM_DIR>/elan/toolchains/leanprover--lean4---v4.37.0-rc1
+
+leanprover/lean4:v4.37.0-rc1 installed - Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+

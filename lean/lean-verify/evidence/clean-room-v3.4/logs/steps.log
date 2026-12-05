@@ -1,0 +1,23 @@
+[2026-12-03T17:55:37Z] W=<CLEANROOM_DIR> repo HEAD 362e271110de851107773f92b60657951664acf6 tree 3bd8a7efd0cbd7ccd90fea99363f1a9d841e4a93
+[2026-12-03T17:55:37Z] == a fresh elan v4.4.0 + leanprover/lean4:v4.37.0-rc1
+[2026-12-03T17:55:37Z] a-elan-download: exit 0, 0 s
+[2026-12-03T17:55:37Z] a-elan-init: exit 0, 0 s
+elan 4.4.0 (3cc76985a 2026-11-18)
+[2026-12-03T17:56:47Z] a-toolchain: exit 0, 70 s
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+[2026-12-03T17:56:47Z] == b1 lean-p2: lake exe cache get (official Mathlib cache), trace check, build P2
+[2026-12-03T17:59:47Z] b1-p2-cache-get: exit 0, 180 s
+[2026-12-03T17:59:53Z] b1-p2-nobuild-mathlib: exit 0, 6 s
+[2026-12-03T18:01:08Z] b1-p2-build: exit 0, 75 s
+[2026-12-03T18:01:08Z] lean-p2 root: TauCeti modules built: 216, Mathlib modules built: 0, P2 modules built: 19
+[2026-12-03T18:01:08Z] == b2 fidelity-bridge: NO cache get; everything compiled from source
+[2026-12-03T18:21:27Z] b2-fb-build: exit 0, 1219 s
+[2026-12-03T18:21:27Z] fidelity-bridge root: Mathlib modules built from source: 8749, TauCeti: 216, bridge: 14
+[2026-12-03T18:21:27Z] == b3 manifest pins: every checked-out package at its manifest revision
+[2026-12-03T18:21:27Z] == b4 cached Mathlib oleans (lean-p2 root) vs from-source oleans (fidelity-bridge root)
+[2026-12-03T18:21:40Z] == c run-audit.sh (repository copy) on the fresh tree
+[2026-12-03T18:24:59Z] c-run-audit: exit 0, 199 s
+[2026-12-03T18:24:59Z] == d #print axioms on the SCOPE.md declarations
+[2026-12-03T18:25:02Z] d-scope-axioms: exit 0, 3 s
+[2026-12-03T18:25:02Z] scope: 64 lines, 63 exactly standard
+[2026-12-03T18:25:02Z] total wall time 1765 s

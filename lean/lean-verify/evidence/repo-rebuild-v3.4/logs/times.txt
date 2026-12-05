@@ -1,0 +1,8 @@
+clone 2s
+cache-get lean-p2 rc=0 138s
+cache-get fidelity-bridge rc=0 137s
+build p2 96s
+build fb 123s
+audit rc=1 31s
+DONE
+audit2 rc=0 129s
